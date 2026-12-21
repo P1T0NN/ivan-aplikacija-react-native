@@ -1,0 +1,487 @@
+{
+    "CustomComponents": {
+        "ConfirmActionButton": {
+            "cancel": "Cancel"
+        },
+        "LanguageSelector": {
+            "title": "Language",
+            "phoneLanguage": "Phone language ({{language}})"
+        },
+        "LegendListOffset": {
+            "pageOfTotal": "Page {{page}} / {{totalPages}}",
+            "pageNumber": "Page {{page}}"
+        },
+        "Logo": {
+            "alt": "{{name}} logo"
+        },
+        "Pagination": {
+            "pagination": "Pagination",
+            "previousPage": "Previous page",
+            "nextPage": "Next page",
+            "pageNumber": "Page {{item}}"
+        },
+        "SearchInput": {
+            "search": "Search",
+            "clearSearch": "Clear search"
+        },
+        "Spinner": {
+            "loading": "Loading"
+        },
+        "CopyButton": {
+            "tapToCopy": "Tap to copy",
+            "copied": "Copied",
+            "copyValue": "Copy {{value}}"
+        },
+        "ShareButton": {
+            "share": "Share"
+        }
+    },
+    "ErrorsFeature": {
+        "ErrorComponent": {
+            "couldnTLoadThis": "Couldn't load this",
+            "tryAgain": "Try again"
+        }
+    },
+    "AuthFeature": {
+        "AuthDivider": {
+            "or": "or"
+        },
+        "LogoutButton": {
+            "label": "Sign out"
+        },
+        "GoogleSignInButton": {
+            "continueWithGoogle": "Continue with Google",
+            "signUpWithGoogle": "Sign up with Google"
+        },
+        "MagicLinkSent": {
+            "checkYourEmail": "Check your email: we sent a sign-in link to {{email}}. Open it on this phone to continue."
+        }
+    },
+    "OrganizationsFeature": {
+        "OrganizationErrorOrNoPermission": {
+            "noPermissionTitle": "You don't have access",
+            "noPermissionDescription": "Your role in this organization doesn't include this. Ask the owner if you need it."
+        },
+        "OrganizationOwnerBadge": {
+            "owner": "Owner"
+        },
+        "OrganizationYouIndicator": {
+            "you": "You"
+        }
+    },
+    "MyOrganizationLayout": {
+        "home": "Home",
+        "members": "Members",
+        "settings": "Settings",
+        "addMember": "Add a member",
+        "inviteByEmail": "Invite by email",
+        "inviteByEmailDescription": "Send an invitation link to someone's email."
+    },
+    "OrganizationsData": {
+        "viewMembers": "See members",
+        "inviteMembers": "Invite members",
+        "removeMembers": "Remove members",
+        "changeMemberRoles": "Change members' roles",
+        "manageRoles": "Manage roles",
+        "editOrganization": "Edit the organization",
+        "manageJoinRequests": "Accept or decline join requests",
+        "sortByName": "Name",
+        "sortByNewest": "Newest",
+        "sortByOldest": "Oldest",
+        "sortByRole": "Role"
+    },
+    "ExplorePage": {
+        "title": "Explore",
+        "description": "Nothing here yet."
+    },
+    "HomePage": {
+        "title": "Home",
+        "description": "You're signed in."
+    },
+    "LoginPage": {
+        "noAccount": "Don't have an account?",
+        "signUp": "Sign up",
+        "LoginForm": {
+            "title": "Welcome back",
+            "subtitle": "Sign in to your {{companyName}} account.",
+            "emailLabel": "Email",
+            "emailPlaceholder": "you@example.com"
+        },
+        "LoginFormButton": {
+            "sendMagicLink": "Email me a sign-in link"
+        }
+    },
+    "MagicLinkPage": {
+        "signingIn": "Signing you in…",
+        "invalidLink": "This sign-in link is invalid or has expired.",
+        "backToLogin": "Back to sign in"
+    },
+    "MyOrganizationMembersPage": {
+        "memberOne": "member",
+        "memberOther": "members",
+        "noPermissionTitle": "You can't see the members",
+        "noPermissionDescription": "Your role doesn't include seeing who's in this organization. Ask the owner if you need it.",
+        "MyOrganizationMembersHeader": {
+            "title": "Members",
+            "searchPlaceholder": "Search by name or email"
+        },
+        "MyOrganizationMembersPendingAlert": {
+            "joinRequestsTitle": "People want to join",
+            "joinRequestsDescription": "Someone asked to join with the join code. Tap to accept or decline.",
+            "invitationsTitle": "Invitations sent",
+            "invitationsDescription": "Waiting for invited people to accept. Tap to see the invitations.",
+            "bothTitle": "Join requests and invitations",
+            "bothDescription": "Join requests are waiting for your answer, and invitations for theirs. Tap to see them."
+        },
+        "MyOrganizationMembersSort": {
+            "title": "Sort members by",
+            "sortBy": "Sort by {{sort}}"
+        },
+        "MyOrganizationMembersNoResults": {
+            "title": "No members found",
+            "description": "No one's name or email starts with \"{{search}}\"."
+        },
+        "MyOrganizationMemberCard": {
+            "joined": "Joined {{date}}"
+        }
+    },
+    "MyOrganizationPage": {
+        "MyOrganizationDetails": {
+            "title": "Details",
+            "yourRole": "Your role",
+            "created": "Created"
+        },
+        "MyOrganizationPermissions": {
+            "title": "What you can do",
+            "everything": "Everything",
+            "ownerDescription": "You're the owner, so every action is open to you.",
+            "none": "Your role can see this organization, but can't change anything yet."
+        }
+    },
+    "MyOrganizationSettingsPage": {
+        "noPermissionTitle": "You can't change settings",
+        "noPermissionDescription": "Your role in this organization doesn't include editing it. Ask the owner if you need it.",
+        "MyOrganizationSettingsHeader": {
+            "title": "Settings"
+        },
+        "MyOrganizationSettingsNameForm": {
+            "title": "Name",
+            "nameLabel": "Organization name",
+            "slugHint": "Its link stays @{{slug}}, even after a rename.",
+            "nameSaved": "Name saved"
+        },
+        "MyOrganizationSettingsSaveButton": {
+            "save": "Save"
+        },
+        "MyOrganizationSettingsJoinCode": {
+            "title": "Join code",
+            "description": "Anyone with this code can ask to join. You decide who gets in.",
+            "copyAccessibilityLabel": "Join code {{joinCode}}. Copy",
+            "shareMessage": "Join {{organizationName}}: open the app, go to Organizations, tap \"Join with a code\" and enter {{joinCode}}"
+        },
+        "MyOrganizationSettingsRegenerateJoinCodeButton": {
+            "newCode": "New code",
+            "newCodeTitle": "Get a new join code?",
+            "newCodeDescription": "The old code stops working. Anyone who hasn't used it yet will need the new one.",
+            "newCodeCreated": "New join code ready"
+        },
+        "MyOrganizationSettingsArchiveButton": {
+            "dangerTitle": "Danger zone",
+            "deleteOrganization": "Delete organization",
+            "deleteOrganizationTitle": "Delete {{organizationName}}?",
+            "deleteOrganizationDescription": "Nobody can open it anymore. You can restore it for 30 days, then it's deleted for good.",
+            "organizationDeleted": "{{organizationName}} was deleted. You can restore it for 30 days."
+        }
+    },
+    "MyOrganizationsPage": {
+        "title": "Organizations",
+        "organizationOne": "organization",
+        "organizationOther": "organizations",
+        "MyOrganizationCardIsArchived": {
+            "deletesToday": "Deletes today",
+            "deletesInDays_one": "Deletes in {{count}} day",
+            "deletesInDays_other": "Deletes in {{count}} days"
+        },
+        "MyOrganizationsEmpty": {
+            "title": "No organizations yet",
+            "description": "Create your own organization, or join one with a code you got from its owner.",
+            "createOrganization": "Create organization",
+            "joinWithCode": "Join with a code"
+        },
+        "MyOrganizationsHeader": {
+            "addOrganization": "Create or join an organization"
+        },
+        "MyOrganizationsAddOptions": {
+            "title": "Add an organization",
+            "createTitle": "Create organization",
+            "createDescription": "Start a new one and invite people to it.",
+            "joinTitle": "Join with a code",
+            "joinDescription": "Ask to join an organization with its join code."
+        },
+        "MyOrganizationsPendingAlert": {
+            "invitationTitle": "You're invited",
+            "invitationDescription": "An organization wants you to join. Tap to accept or decline.",
+            "joinRequestTitle": "Join request pending",
+            "joinRequestDescription": "Waiting for the owner to accept you. Tap to see your requests.",
+            "bothTitle": "Invitations and requests",
+            "bothDescription": "An invitation is waiting for your answer, and a join request for the owner's. Tap to see them."
+        },
+        "MyOrganizationCardRestoreButton": {
+            "restore": "Restore",
+            "organizationRestored": "{{organizationName}} was restored"
+        }
+    },
+    "MyOrganizationsCreateOrganizationPage": {
+        "title": "Create organization",
+        "heading": "Name your organization",
+        "description": "You'll be its owner, and you can invite people once it's created.",
+        "nameLabel": "Organization name",
+        "namePlaceholder": "Acme Labs",
+        "createOrganization": "Create organization",
+        "organizationCreated": "Organization created"
+    },
+    "MyOrganizationsInvitationsAndRequestsPage": {
+        "title": "Invitations & requests",
+        "invitations": "Invitations",
+        "invitationsWithCount_one": "Invitations · {{count}}",
+        "invitationsWithCount_other": "Invitations · {{count}}",
+        "myRequests": "My requests",
+        "UserInvitationsAndRequestsInvitationsList": {
+            "invitationOne": "invitation",
+            "invitationOther": "invitations",
+            "emptyTitle": "No invitations right now",
+            "emptyDescription": "When an organization invites your email, it shows up here."
+        },
+        "UserInvitationsAndRequestsInvitationCard": {
+            "invitedBy": "Invited by {{inviterName}}",
+            "expiresToday": "Expires today",
+            "expiresInDays_one": "Expires in {{count}} day",
+            "expiresInDays_other": "Expires in {{count}} days",
+            "accept": "Accept",
+            "decline": "Decline",
+            "joined": "You joined {{organizationName}}",
+            "declined": "Invitation declined"
+        },
+        "UserInvitationsAndRequestsJoinList": {
+            "requestOne": "request",
+            "requestOther": "requests"
+        },
+        "UserInvitationsAndRequestsJoinListEmpty": {
+            "title": "No join requests",
+            "description": "Got a code from an organization's owner? Use it to ask to join.",
+            "joinWithCode": "Join with a code"
+        },
+        "UserInvitationsAndRequestsJoinCard": {
+            "requestedOn": "Requested {{date}}",
+            "answeredOn": "Answered {{date}}",
+            "pending": "Pending",
+            "accepted": "Accepted",
+            "declined": "Declined",
+            "cancelRequest": "Cancel request",
+            "cancelTitle": "Cancel your request to {{organizationName}}?",
+            "cancelDescription": "The owner won't see it anymore. You can ask again later with the join code.",
+            "cancelled": "Request cancelled",
+            "openOrganization": "Open organization"
+        }
+    },
+    "MyOrganizationsJoinOrganizationPage": {
+        "title": "Join organization",
+        "heading": "Join with a code",
+        "description": "Enter the 8-character code you got from the organization's owner. They'll get your request and can accept it.",
+        "joinCodeLabel": "Join code",
+        "joinCodePlaceholder": "K7QM4XPA",
+        "sendJoinRequest": "Send join request",
+        "joinRequestSent": "Request sent. The organization shows up here once the owner accepts it."
+    },
+    "OrganizationMemberPage": {
+        "OrganizationMemberDetails": {
+            "title": "Details",
+            "role": "Role",
+            "owner": "Owner",
+            "joined": "Joined",
+            "email": "Email"
+        },
+        "OrganizationMemberNotFound": {
+            "title": "Not a member anymore",
+            "description": "This person left the organization or was removed from it.",
+            "backToMembers": "Back to members"
+        },
+        "OrganizationMemberActions": {
+            "manageTitle": "Manage",
+            "dangerTitle": "Danger zone"
+        },
+        "OrganizationMemberChangeRole": {
+            "changeRole": "Change role",
+            "roleChanged": "Role changed"
+        },
+        "OrganizationMemberTransferOwnership": {
+            "transferOwnership": "Transfer ownership",
+            "transferOwnershipTitle": "Make {{memberName}} the owner?",
+            "transferOwnershipDescription": "They'll be able to do everything in this organization, including removing you. You'll get the default role, and only the new owner can give ownership back.",
+            "ownershipTransferred": "{{memberName}} is now the owner"
+        },
+        "OrganizationMemberRemoveButton": {
+            "removeMember": "Remove from organization",
+            "removeMemberTitle": "Remove {{memberName}} from {{organizationName}}?",
+            "removeMemberDescription": "They'll lose access right away. They can only come back with a new invitation or join request.",
+            "memberRemoved": "{{memberName}} was removed"
+        },
+        "OrganizationMemberLeaveButton": {
+            "leaveOrganization": "Leave organization",
+            "leaveOrganizationTitle": "Leave {{organizationName}}?",
+            "leaveOrganizationDescription": "You'll lose access right away. To come back, you'll need a new invitation or join request.",
+            "leftOrganization": "You left {{organizationName}}"
+        },
+        "OrganizationMemberRolePicker": {
+            "title": "Change role",
+            "defaultRole": "{{roleName}} (default)"
+        }
+    },
+    "OrganizationMembersInviteMemberPage": {
+        "title": "Invite member",
+        "OrganizationMembersInviteMemberHeader": {
+            "heading": "Invite by email",
+            "description": "Only people who already have an account can be invited. They'll get an email with a link to join, valid for 7 days."
+        },
+        "OrganizationMembersInviteMemberForm": {
+            "emailLabel": "Email",
+            "emailPlaceholder": "name@example.com",
+            "sendInvitation": "Send invitation",
+            "invitationSent": "If this email has an account, the invitation is on its way."
+        }
+    },
+    "OrganizationMembersJoinRequestsAndInvitationsPage": {
+        "title": "Requests & invitations",
+        "joinRequests": "Join requests",
+        "joinRequestsWithCount_one": "Join requests · {{count}}",
+        "joinRequestsWithCount_other": "Join requests · {{count}}",
+        "invitations": "Invitations",
+        "OrganizationJoinRequestsList": {
+            "requestOne": "request",
+            "requestOther": "requests"
+        },
+        "OrganizationJoinRequestsListEmpty": {
+            "title": "No join requests",
+            "description": "When someone asks to join with the join code, they show up here."
+        },
+        "OrganizationJoinRequestCard": {
+            "requestedOn": "Asked {{date}}"
+        },
+        "OrganizationJoinRequestCardAccept": {
+            "accept": "Accept",
+            "acceptTitle": "Accept {{name}}?",
+            "acceptDescription": "They'll join the organization with the default role. You can change their role or remove them later.",
+            "accepted": "{{name}} joined the organization"
+        },
+        "OrganizationJoinRequestCardDecline": {
+            "decline": "Decline",
+            "declineTitle": "Decline {{name}}'s request?",
+            "declineDescription": "They'll see that their request was declined. They can ask again later with the join code.",
+            "declined": "Request declined"
+        },
+        "OrganizationInvitationsList": {
+            "invitationOne": "invitation",
+            "invitationOther": "invitations"
+        },
+        "OrganizationInvitationsListEmpty": {
+            "title": "No open invitations",
+            "description": "Invitations you send show up here until they're accepted."
+        },
+        "OrganizationInvitationCard": {
+            "invitedBy": "Invited by {{inviterName}}",
+            "expiresToday": "Expires today",
+            "expiresInDays_one": "Expires in {{count}} day",
+            "expiresInDays_other": "Expires in {{count}} days",
+            "expired": "Expired"
+        },
+        "OrganizationInvitationCardRevokeButton": {
+            "revoke": "Revoke invitation",
+            "revokeTitle": "Revoke the invitation to {{email}}?",
+            "revokeDescription": "Their invitation link stops working. You can invite them again later.",
+            "revoked": "Invitation revoked"
+        }
+    },
+    "RegisterPage": {
+        "haveAccount": "Already have an account?",
+        "signIn": "Sign in",
+        "RegisterForm": {
+            "title": "Create your account",
+            "subtitle": "Join {{companyName}} in a few seconds. No password needed.",
+            "nameLabel": "Name",
+            "namePlaceholder": "Your name",
+            "emailLabel": "Email",
+            "emailPlaceholder": "you@example.com"
+        },
+        "RegisterFormButton": {
+            "createAccount": "Create account"
+        }
+    },
+    "ErrorMessages": {
+        "AppErrors": {
+            "NETWORK": "No internet connection. Check your connection and try again.",
+            "RATE_LIMITED": "Too many requests. Wait a moment and try again.",
+            "SESSION_EXPIRED": "Your session has ended. Please sign in again.",
+            "NOT_FOUND": "This doesn't exist anymore.",
+            "UNEXPECTED": "Something went wrong. Please try again."
+        },
+        "Auth": {
+            "GOOGLE_SIGN_IN_FAILED": "Google sign-in didn't work. Please try again.",
+            "MAGIC_LINK_NOT_SENT": "We couldn't send the link. Check your email address and try again.",
+            "ACCOUNT_NOT_CREATED": "We couldn't create your account. Check your details and try again."
+        },
+        "Organizations": {
+            "JOIN_CODE_NOT_FOUND": "No organization has this code. Check it and try again.",
+            "ALREADY_MEMBER_OR_REQUESTED": "You're already in this organization, or you've already asked to join it.",
+            "INVITATION_NOT_AVAILABLE": "This invitation isn't available anymore.",
+            "INVITATION_CANNOT_BE_ACCEPTED": "This invitation has expired, or you're already in this organization.",
+            "INVITATION_ALREADY_ACCEPTED": "This invitation was already accepted.",
+            "JOIN_REQUEST_NOT_FOUND": "This request doesn't exist anymore.",
+            "JOIN_REQUEST_ALREADY_DECIDED": "The owner already answered this request.",
+            "JOIN_REQUEST_ALREADY_ANSWERED": "Someone already answered this request.",
+            "JOIN_REQUEST_ANSWERED_OR_ALREADY_MEMBER": "Someone already answered this request, or this person is already a member.",
+            "ACTION_NOT_ALLOWED": "Your role doesn't allow this anymore.",
+            "MEMBER_NOT_FOUND": "This person isn't a member anymore.",
+            "MEMBER_OR_ROLE_NOT_FOUND": "This person or role isn't in the organization anymore.",
+            "OWNER_CHANGE_NEEDS_TRANSFER": "Only an ownership transfer can change the owner.",
+            "OWNERSHIP_TRANSFER_CONFLICT": "Something changed in the organization meanwhile. Refresh and try again.",
+            "NOT_A_MEMBER_ANYMORE": "You're not a member of this organization anymore.",
+            "OWNER_CANNOT_LEAVE": "The owner can't leave. Transfer ownership to someone else first.",
+            "CANNOT_RESTORE": "This organization was already restored, or its 30 days to restore it have passed.",
+            "EMAIL_ALREADY_MEMBER": "Someone in this organization already uses this email."
+        }
+    },
+    "ValidationMessages": {
+        "Zod": {
+            "thisFieldIsRequired": "This field is required.",
+            "mustBeValue": "Must be {{value}}.",
+            "mustBeAtLeastValueCharacters": "Must be at least {{min}} characters.",
+            "mustBeAtMostValueCharacters": "Must be at most {{max}} characters.",
+            "selectAtLeastValue": "Select at least {{min}}.",
+            "selectAtMostValue": "Select at most {{max}}.",
+            "mustBeAtLeastValue": "Must be at least {{min}}.",
+            "mustBeGreaterThanValue": "Must be greater than {{min}}.",
+            "mustBeAtMostValue": "Must be at most {{max}}.",
+            "mustBeLessThanValue": "Must be less than {{max}}.",
+            "chooseOneOfTheAvailableOptions": "Choose one of the available options.",
+            "mustBeAMultipleOfValue": "Must be a multiple of {{value}}.",
+            "invalidFormat": "Invalid format.",
+            "enterAValidEmailAddress": "Enter a valid email address.",
+            "enterAValidURL": "Enter a valid URL.",
+            "invalidID": "Invalid ID.",
+            "enterAValidPhoneNumber": "Enter a valid phone number.",
+            "enterAValidDateAndTime": "Enter a valid date and time.",
+            "enterAValidDate": "Enter a valid date.",
+            "enterAValidTime": "Enter a valid time.",
+            "text": "text",
+            "aNumber": "a number",
+            "aWholeNumber": "a whole number",
+            "trueOrFalse": "true or false",
+            "aDate": "a date",
+            "aList": "a list"
+        },
+        "createOrganizationSchema": {
+            "allowedCharacters": "Use only letters, digits, spaces and hyphens.",
+            "letterOrDigit": "Include at least one letter or digit."
+        }
+    }
+}
