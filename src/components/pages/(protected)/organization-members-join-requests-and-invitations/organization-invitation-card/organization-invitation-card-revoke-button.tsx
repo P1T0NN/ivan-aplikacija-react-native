@@ -16,7 +16,7 @@ type OrganizationInvitationCardRevokeButtonProps = {
     invitation: OrganizationInvitation;
 };
 
-// "Revoke invitation": red, after an "Are you sure?". The email link stops working. The card goes away at once,
+// "Revoke invitation": red, after an "Are you sure?". They can no longer accept it in the app. The card goes away at once,
 // while Rust revokes it; if Rust refuses, it comes back with an error toast.
 export function OrganizationInvitationCardRevokeButton({
     organizationId,

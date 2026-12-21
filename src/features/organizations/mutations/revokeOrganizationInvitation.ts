@@ -18,7 +18,7 @@ type RevokeOrganizationInvitationInput = {
 };
 
 /**
- * Cancels an open invitation: its email link stops working (204). Needs invite_members.
+ * Cancels an open invitation: the invited person can no longer accept it (204). Needs invite_members.
  * Rust answers 404 if the invitation is gone, 403 without the permission, 409 if it was already accepted.
  * Optimistic: the invitation leaves the list at once.
  */

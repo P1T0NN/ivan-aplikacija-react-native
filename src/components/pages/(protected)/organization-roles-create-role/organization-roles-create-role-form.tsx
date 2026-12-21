@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
 import { FormInput } from "@/components/ui/custom-components/form/form-input";
 import { Spinner } from "@/components/ui/custom-components/spinner/spinner";
+import { HeaderSubmitButton } from "@/components/ui/custom-components/header-submit-button/header-submit-button";
 import { ErrorMessage } from "@/features/errors/components/error-message/error-message";
 import { OrganizationPermissionChecklist } from "@/features/organizations/components/organization-permission-checklist/organization-permission-checklist";
 
@@ -49,12 +50,17 @@ export function OrganizationRolesCreateRoleForm() {
         );
     };
 
+    // Shared by the button at the bottom and the one in the header (HeaderSubmitButton).
+    const isSubmitDisabled = createOrganizationRoleMutation.isPending;
+
     const handleCreateRole = () => {
         createOrganizationRoleMutation.mutate({ organizationId, name, permissions });
     };
 
     return (
         <View className="gap-6">
+            <HeaderSubmitButton action="create" disabled={isSubmitDisabled} onPress={handleCreateRole} />
+
             <FormInput
                 label={t("OrganizationRolesCreateRolePage.OrganizationRolesCreateRoleForm.nameLabel")}
                 error={createOrganizationRoleMutation.fieldErrors.name}
@@ -78,7 +84,7 @@ export function OrganizationRolesCreateRoleForm() {
             <View className="gap-4">
                 <Button
                     size="lg"
-                    disabled={createOrganizationRoleMutation.isPending}
+                    disabled={isSubmitDisabled}
                     onPress={handleCreateRole}
                 >
                     {createOrganizationRoleMutation.isPending && <Spinner />}

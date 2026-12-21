@@ -47,6 +47,13 @@ export default function AppLayout() {
                 name="organization-roles/[organizationId]/[roleId]"
                 options={{ headerBackButtonDisplayMode: "minimal" }}
             />
+
+            {/* Opened from "Edit" on the organization's Settings tab, pushed over the organization the same way. It sets
+            its own translated title; "<" pops back to Settings. */}
+            <Stack.Screen
+                name="organization-settings/[organizationId]/edit-organization"
+                options={{ headerBackButtonDisplayMode: "minimal" }}
+            />
         </Stack>
     );
 }

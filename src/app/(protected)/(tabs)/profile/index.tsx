@@ -9,11 +9,13 @@ import EditIcon from "@expo/material-symbols/edit.xml";
 import { useTranslation } from "react-i18next";
 
 // COMPONENTS
+import { ProfileDangerZone } from "@/components/pages/(protected)/profile/profile-danger-zone";
 import { ProfileHeader } from "@/components/pages/(protected)/profile/profile-header";
 import { ProfileLanguage } from "@/components/pages/(protected)/profile/profile-language";
 import { ProfileSignOut } from "@/components/pages/(protected)/profile/profile-sign-out";
 
-// The Profile tab: who is signed in (photo, name, email, read-only), the app's language, and sign out. "Edit" in the
+// The Profile tab: who is signed in (photo, name, email, read-only), the app's language, sign out, and
+// a Danger zone to delete the account. "Edit" in the
 // header opens Edit Profile (name, photo). Everything goes through Better Auth and the phone, so it asks Rust for
 // nothing.
 export default function ProfilePage() {
@@ -45,6 +47,7 @@ export default function ProfilePage() {
                 <View className="gap-8 px-5">
                     <ProfileLanguage />
                     <ProfileSignOut />
+                    <ProfileDangerZone />
                 </View>
             </ScrollView>
         </View>

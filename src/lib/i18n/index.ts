@@ -1,5 +1,5 @@
 // LIBRARIES
-import i18n from "i18next";
+import { createInstance } from "i18next";
 import { initReactI18next } from "react-i18next";
 
 // CONFIG
@@ -18,6 +18,10 @@ export const defaultNS = "translation";
 export const resources = {
     en: { translation: en },
 } as const satisfies Record<AppLanguage, { translation: unknown }>;
+
+// The app's own i18next instance (not i18next's shared default one), handed to react-i18next by initReactI18next.
+// Everything imports it from here: `useTranslation()` in components, `import i18n from "@/lib/i18n"` elsewhere.
+const i18n = createInstance();
 
 i18n.use(initReactI18next).init({
     resources,

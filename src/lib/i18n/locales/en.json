@@ -34,6 +34,15 @@
         },
         "ShareButton": {
             "share": "Share"
+        },
+        "DangerZone": {
+            "title": "Danger zone",
+            "description": "Actions here are permanent and can't be undone. Only continue if you're sure."
+        },
+        "HeaderSubmitButton": {
+            "save": "Save",
+            "create": "Create",
+            "send": "Send"
         }
     },
     "ErrorsFeature": {
@@ -53,8 +62,12 @@
             "continueWithGoogle": "Continue with Google",
             "signUpWithGoogle": "Sign up with Google"
         },
-        "MagicLinkSent": {
-            "checkYourEmail": "Check your email: we sent a sign-in link to {{email}}. Open it on this phone to continue."
+        "SignInCodeForm": {
+            "codeSent": "We sent a {{length}}-digit code to {{email}}. Enter it below. It works for {{minutes}} minutes.",
+            "codeLabel": "Verification code",
+            "codePlaceholder": "000000",
+            "sendNewCode": "Send a new code",
+            "useDifferentEmail": "Use a different email"
         }
     },
     "OrganizationsFeature": {
@@ -83,14 +96,17 @@
         "settings": "Settings",
         "addMember": "Add a member",
         "inviteByEmail": "Invite by email",
-        "inviteByEmailDescription": "Send an invitation link to someone's email.",
+        "inviteByEmailDescription": "Email someone an invitation to join.",
         "roles": "Roles",
         "createRole": "Create a role",
-        "you": "You"
+        "you": "You",
+        "edit": "Edit",
+        "editOrganization": "Edit organization"
     },
     "ProfileLayout": {
         "profile": "Profile",
-        "editProfile": "Edit profile"
+        "editProfile": "Edit profile",
+        "deleteAccount": "Delete account"
     },
     "OrganizationsData": {
         "viewMembers": "See members",
@@ -103,7 +119,10 @@
         "sortByName": "Name",
         "sortByNewest": "Newest",
         "sortByOldest": "Oldest",
-        "sortByRole": "Role"
+        "sortByRole": "Role",
+        "permissionGroupMembers": "Members",
+        "permissionGroupRoles": "Roles",
+        "permissionGroupOrganization": "Organization"
     },
     "HomePage": {
         "title": "Home",
@@ -116,16 +135,12 @@
             "title": "Welcome back",
             "subtitle": "Sign in to your {{companyName}} account.",
             "emailLabel": "Email",
-            "emailPlaceholder": "you@example.com"
+            "emailPlaceholder": "you@example.com",
+            "signIn": "Sign in"
         },
         "LoginFormButton": {
-            "sendMagicLink": "Email me a sign-in link"
+            "continueWithEmail": "Continue with email"
         }
-    },
-    "MagicLinkPage": {
-        "signingIn": "Signing you in…",
-        "invalidLink": "This sign-in link is invalid or has expired.",
-        "backToLogin": "Back to sign in"
     },
     "MyOrganizationMembersPage": {
         "memberOne": "member",
@@ -191,14 +206,10 @@
         "MyOrganizationSettingsHeader": {
             "title": "Settings"
         },
-        "MyOrganizationSettingsNameForm": {
-            "title": "Name",
-            "nameLabel": "Organization name",
-            "slugHint": "Its link stays @{{slug}}, even after a rename.",
-            "nameSaved": "Name saved"
-        },
-        "MyOrganizationSettingsSaveButton": {
-            "save": "Save"
+        "MyOrganizationSettingsDetails": {
+            "title": "Details",
+            "name": "Name",
+            "link": "Link"
         },
         "MyOrganizationSettingsJoinCode": {
             "title": "Join code",
@@ -212,8 +223,8 @@
             "newCodeDescription": "The old code stops working. Anyone who hasn't used it yet will need the new one.",
             "newCodeCreated": "New join code ready"
         },
-        "MyOrganizationSettingsArchiveButton": {
-            "dangerTitle": "Danger zone",
+        "MyOrganizationSettingsDangerZone": {
+            "description": "Deleting the organization closes it for every member. You can restore it for 30 days, then it's deleted for good.",
             "deleteOrganization": "Delete organization",
             "deleteOrganizationTitle": "Delete {{organizationName}}?",
             "deleteOrganizationDescription": "Nobody can open it anymore. You can restore it for 30 days, then it's deleted for good.",
@@ -368,7 +379,7 @@
         "title": "Invite member",
         "OrganizationMembersInviteMemberHeader": {
             "heading": "Invite by email",
-            "description": "Only people who already have an account can be invited. They'll get an email with a link to join, valid for 7 days."
+            "description": "Only people who already have an account can be invited. They'll get an email and can accept it in the app, under Invitations and requests, for 7 days."
         },
         "OrganizationMembersInviteMemberForm": {
             "emailLabel": "Email",
@@ -424,7 +435,7 @@
         "OrganizationInvitationCardRevokeButton": {
             "revoke": "Revoke invitation",
             "revokeTitle": "Revoke the invitation to {{email}}?",
-            "revokeDescription": "Their invitation link stops working. You can invite them again later.",
+            "revokeDescription": "They won't be able to accept it anymore. You can invite them again later.",
             "revoked": "Invitation revoked"
         }
     },
@@ -467,6 +478,40 @@
             "roleCreated": "Role created"
         }
     },
+    "OrganizationSettingsEditOrganizationPage": {
+        "title": "Edit organization",
+        "OrganizationEditForm": {
+            "nameLabel": "Organization name",
+            "slugHint": "Its link stays @{{slug}}, even after a rename.",
+            "save": "Save",
+            "nameSaved": "Name saved"
+        }
+    },
+    "ProfileDeleteAccountPage": {
+        "ProfileDeleteAccountHeader": {
+            "heading": "Delete your account",
+            "description": "Your account, your memberships in organizations, and your invitations and join requests are deleted for good. This can't be undone."
+        },
+        "ProfileDeleteAccountOwnedOrganizations": {
+            "title": "First, hand over your organizations",
+            "description": "You own these organizations. Transfer ownership to another member or delete each one, then come back.",
+            "goToOrganizations": "Go to organizations"
+        },
+        "ProfileDeleteAccountArchivedWarning": {
+            "title": "Deleted organizations go too",
+            "description": "You deleted these organizations, and they could still be restored. Deleting your account removes them for good."
+        },
+        "ProfileDeleteAccountForm": {
+            "sendCode": "Email me a code",
+            "codeSent": "Code sent",
+            "codeSentHint": "We sent a 6-digit code to {{email}}. It works for {{minutes}} minutes.",
+            "codeLabel": "Code from the email",
+            "codePlaceholder": "000000",
+            "deleteAccount": "Delete my account",
+            "sendNewCode": "Send a new code",
+            "accountDeleted": "Your account was deleted"
+        }
+    },
     "ProfileEditProfilePage": {
         "ProfileEditProfilePhoto": {
             "title": "Photo",
@@ -491,6 +536,9 @@
         },
         "ProfileSignOut": {
             "title": "Account"
+        },
+        "ProfileDangerZone": {
+            "deleteAccount": "Delete account"
         }
     },
     "RegisterPage": {
@@ -502,10 +550,11 @@
             "nameLabel": "Name",
             "namePlaceholder": "Your name",
             "emailLabel": "Email",
-            "emailPlaceholder": "you@example.com"
+            "emailPlaceholder": "you@example.com",
+            "createAccount": "Create account"
         },
         "RegisterFormButton": {
-            "createAccount": "Create account"
+            "continue": "Continue"
         }
     },
     "ErrorMessages": {
@@ -518,7 +567,9 @@
         },
         "Auth": {
             "GOOGLE_SIGN_IN_FAILED": "Google sign-in didn't work. Please try again.",
-            "MAGIC_LINK_NOT_SENT": "We couldn't send the link. Check your email address and try again.",
+            "SIGN_IN_CODE_NOT_SENT": "We couldn't send the code. Check your email address and try again.",
+            "SIGN_IN_CODE_INVALID": "This code is wrong or has expired. Check it, or send a new code.",
+            "SIGN_IN_CODE_TOO_MANY_ATTEMPTS": "Too many wrong codes. Send a new code and try again.",
             "ACCOUNT_NOT_CREATED": "We couldn't create your account. Check your details and try again."
         },
         "Organizations": {
@@ -543,6 +594,10 @@
             "ROLE_NOT_FOUND": "This role doesn't exist anymore.",
             "ROLE_NAME_TAKEN": "Another role already has this name.",
             "ROLE_IN_USE": "Members still have this role. Give them another role first."
+        },
+        "Profile": {
+            "OWNS_ORGANIZATIONS": "Transfer or delete the organizations you own first.",
+            "DELETION_CODE_INVALID": "This code is wrong or has expired. Check it, or send a new code."
         }
     },
     "ValidationMessages": {
@@ -577,6 +632,12 @@
         "createOrganizationSchema": {
             "allowedCharacters": "Use only letters, digits, spaces and hyphens.",
             "letterOrDigit": "Include at least one letter or digit."
+        },
+        "deleteUserAccountSchema": {
+            "sixDigits": "Enter the 6-digit code from the email."
+        },
+        "signInWithCodeSchema": {
+            "codeDigits": "Enter the {{length}}-digit code from the email."
         }
     }
 }

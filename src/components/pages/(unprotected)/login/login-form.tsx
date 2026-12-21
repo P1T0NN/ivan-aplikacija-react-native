@@ -17,29 +17,38 @@ import { ErrorMessage } from "@/features/errors/components/error-message/error-m
 import { AuthDivider } from "@/features/auth/components/auth-divider/auth-divider";
 import { AuthTitle } from "@/features/auth/components/auth-title/auth-title";
 import { GoogleSignInButton } from "@/features/auth/components/google-sign-in-button/google-sign-in-button";
-import { MagicLinkSent } from "@/features/auth/components/magic-link-sent/magic-link-sent";
+import { SignInCodeForm } from "@/features/auth/components/sign-in-code-form/sign-in-code-form";
 import { LoginFormButton } from "@/components/pages/(unprotected)/login/login-form-button";
 
 // MUTATIONS
-import { sendLoginMagicLink } from "@/features/auth/mutations/sendMagicLink";
+import { sendLoginSignInCode } from "@/features/auth/mutations/sendSignInCode";
 
-// The sign-in form: Google, or an email for a magic link. Once the link is sent it shows MagicLinkSent in its place.
+// The sign-in form, in two steps: Google, or an email to send a sign-in code to; then, once it's sent, the code
+// (SignInCodeForm) in place of the email step.
 export function LoginForm() {
     const { t } = useTranslation();
 
     const [email, setEmail] = useState("");
 
-    const sendMagicLinkMutation = useAppMutation(sendLoginMagicLink, {
-        // MagicLinkSent under the button is the feedback.
+    const sendSignInCodeMutation = useAppMutation(sendLoginSignInCode, {
+        // The code step appearing is the feedback.
         successMessage: null,
     });
 
-    // The validated input the link was sent with (email trimmed and lowercased).
-    const sentMagicLinkValidatedInput = sendMagicLinkMutation.variables;
+    // The validated input the code was sent with (email trimmed and lowercased).
+    const sentSignInCodeValidatedInput = sendSignInCodeMutation.variables;
 
-    const handleSendMagicLink = () => {
-        sendMagicLinkMutation.mutate({ email });
+    const handleSendSignInCode = () => {
+        sendSignInCodeMutation.mutate({ email });
     };
+
+    // Back to the email step: forgetting the sent code's input does it.
+    const handleChangeEmail = () => {
+        sendSignInCodeMutation.reset();
+    };
+
+    // Stays on the code step while a new code is being sent.
+    const isCodeStep = sentSignInCodeValidatedInput !== undefined && !sendSignInCodeMutation.isError;
 
     return (
         <View className="gap-6">
@@ -48,46 +57,53 @@ export function LoginForm() {
                 subtitle={t("LoginPage.LoginForm.subtitle", { companyName: COMPANY_DATA.NAME })}
             />
 
-            <GoogleSignInButton mode="signIn" />
-
-            <AuthDivider />
-
-            <View className="gap-3">
-                <FormInput
-                    label={t("LoginPage.LoginForm.emailLabel")}
-                    error={sendMagicLinkMutation.fieldErrors.email}
-                    className="h-11"
-                    value={email}
-                    onChangeText={setEmail}
-                    placeholder={t("LoginPage.LoginForm.emailPlaceholder")}
-                    autoCapitalize="none"
-                    autoComplete="email"
-                    autoCorrect={false}
-                    keyboardType="email-address"
-                    textContentType="emailAddress"
-                    returnKeyType="send"
-                    editable={!sendMagicLinkMutation.isPending}
-                    onSubmitEditing={handleSendMagicLink}
+            {isCodeStep ? (
+                <SignInCodeForm
+                    email={sentSignInCodeValidatedInput.email}
+                    submitLabel={t("LoginPage.LoginForm.signIn")}
+                    onResendCode={handleSendSignInCode}
+                    isResendCodePending={sendSignInCodeMutation.isPending}
+                    onChangeEmail={handleChangeEmail}
                 />
+            ) : (
+                <>
+                    <GoogleSignInButton mode="signIn" />
 
-                <LoginFormButton
-                    isPending={sendMagicLinkMutation.isPending}
-                    onPress={handleSendMagicLink}
-                />
+                    <AuthDivider />
 
-                {/* The magic link request failed. */}
-                {sendMagicLinkMutation.isError && (
-                    <ErrorMessage
-                        message={t("ErrorMessages.Auth.MAGIC_LINK_NOT_SENT")}
-                        className="text-center"
-                    />
-                )}
+                    <View className="gap-3">
+                        <FormInput
+                            label={t("LoginPage.LoginForm.emailLabel")}
+                            error={sendSignInCodeMutation.fieldErrors.email}
+                            className="h-11"
+                            value={email}
+                            onChangeText={setEmail}
+                            placeholder={t("LoginPage.LoginForm.emailPlaceholder")}
+                            autoCapitalize="none"
+                            autoComplete="email"
+                            autoCorrect={false}
+                            keyboardType="email-address"
+                            textContentType="emailAddress"
+                            returnKeyType="send"
+                            editable={!sendSignInCodeMutation.isPending}
+                            onSubmitEditing={handleSendSignInCode}
+                        />
 
-                {/* The link was sent: pressing the button again sends a new one. */}
-                {sendMagicLinkMutation.isSuccess && sentMagicLinkValidatedInput && (
-                    <MagicLinkSent email={sentMagicLinkValidatedInput.email} />
-                )}
-            </View>
+                        <LoginFormButton
+                            isPending={sendSignInCodeMutation.isPending}
+                            onPress={handleSendSignInCode}
+                        />
+
+                        {/* The code couldn't be sent. */}
+                        {sendSignInCodeMutation.isError && (
+                            <ErrorMessage
+                                message={t("ErrorMessages.Auth.SIGN_IN_CODE_NOT_SENT")}
+                                className="text-center"
+                            />
+                        )}
+                    </View>
+                </>
+            )}
         </View>
     );
 }

@@ -31,8 +31,8 @@ type OrganizationInvitationCardProps = {
 };
 
 // An invitation the organization sent that nobody accepted yet: to which email, who sent it, and when it expires (or
-// an "Expired" badge). Only waiting on the invited person, so it's a calm card with one action: revoke, which stops
-// the email link from working.
+// an "Expired" badge). Only waiting on the invited person, so it's a calm card with one action: revoke, so they can
+// no longer accept it.
 export function OrganizationInvitationCard({
     organizationId,
     invitation,

@@ -1,6 +1,6 @@
 // LIBRARIES
 import { expoClient } from "@better-auth/expo/client";
-import { adminClient, jwtClient, magicLinkClient } from "better-auth/client/plugins";
+import { adminClient, emailOTPClient, jwtClient } from "better-auth/client/plugins";
 import { createAuthClient } from "better-auth/react";
 import * as SecureStore from "expo-secure-store";
 
@@ -14,7 +14,8 @@ export const authClient = createAuthClient({
             storagePrefix: "reactnativeruststarter",
             storage: SecureStore,
         }),
-        magicLinkClient(),
+        // Adds authClient.emailOtp.sendVerificationOtp and authClient.signIn.emailOtp: sign-in with an emailed code.
+        emailOTPClient(),
         adminClient(),
         // Adds `authClient.token()`, the JWT for the Rust server. Use it through getRustApiJwt, never directly.
         jwtClient(),

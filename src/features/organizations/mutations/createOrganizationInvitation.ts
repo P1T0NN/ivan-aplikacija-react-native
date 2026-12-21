@@ -17,7 +17,7 @@ import { throwAppError } from "@/features/errors/utils/throwAppError";
 import type { CreateOrganizationInvitationOutputSchema } from "@/features/organizations/schemas/createOrganizationInvitationSchema";
 
 /**
- * Invites someone to the organization by email. Needs invite_members. Rust emails them the link, in the app's
+ * Invites someone to the organization by email. Needs invite_members. Rust emails them the invitation, in the app's
  * language (`locale`). `mutate({ organizationId, email })` with the raw email: the schema trims and checks it.
  * Rust answers 202 whether or not the email has an account, so nobody can find out which emails are registered:
  * only people who already have an account get the invitation, and it's saved and sent after the answer.

@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
 import { FormInput } from "@/components/ui/custom-components/form/form-input";
 import { Spinner } from "@/components/ui/custom-components/spinner/spinner";
+import { HeaderSubmitButton } from "@/components/ui/custom-components/header-submit-button/header-submit-button";
 import { ErrorMessage } from "@/features/errors/components/error-message/error-message";
 
 // MUTATIONS
@@ -36,12 +37,17 @@ export function OrganizationMembersInviteMemberForm() {
         successMessage: t("OrganizationMembersInviteMemberPage.OrganizationMembersInviteMemberForm.invitationSent"),
     });
 
+    // Shared by the button at the bottom and the one in the header (HeaderSubmitButton).
+    const isSubmitDisabled = createOrganizationInvitationMutation.isPending;
+
     const handleSendInvitation = () => {
         createOrganizationInvitationMutation.mutate({ organizationId, email }, { onSuccess: () => setEmail("") });
     };
 
     return (
         <View className="gap-4">
+            <HeaderSubmitButton action="send" disabled={isSubmitDisabled} onPress={handleSendInvitation} />
+
             <FormInput
                 label={t("OrganizationMembersInviteMemberPage.OrganizationMembersInviteMemberForm.emailLabel")}
                 error={createOrganizationInvitationMutation.fieldErrors.email}
@@ -60,7 +66,7 @@ export function OrganizationMembersInviteMemberForm() {
 
             <Button
                 size="lg"
-                disabled={createOrganizationInvitationMutation.isPending}
+                disabled={isSubmitDisabled}
                 onPress={handleSendInvitation}
             >
                 {createOrganizationInvitationMutation.isPending && <Spinner />}

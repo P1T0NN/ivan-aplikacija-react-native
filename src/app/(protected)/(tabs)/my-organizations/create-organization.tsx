@@ -19,6 +19,7 @@ import { Text } from "@/components/ui/text";
 import { FormInput } from "@/components/ui/custom-components/form/form-input";
 import { KeyboardFormLayout } from "@/components/ui/custom-components/keyboard-form-layout/keyboard-form-layout";
 import { Spinner } from "@/components/ui/custom-components/spinner/spinner";
+import { HeaderSubmitButton } from "@/components/ui/custom-components/header-submit-button/header-submit-button";
 
 // HOOKS
 import { useColorScheme } from "@/hooks/useColorScheme";
@@ -39,12 +40,17 @@ export default function MyOrganizationsCreateOrganizationPage() {
         successMessage: t("MyOrganizationsCreateOrganizationPage.organizationCreated"),
     });
 
+    // Shared by the button at the bottom and the one in the header (HeaderSubmitButton).
+    const isSubmitDisabled = createOrganizationMutation.isPending;
+
     const handleCreateOrganization = () => {
         createOrganizationMutation.mutate({ name }, { onSuccess: () => router.back() });
     };
 
     return (
         <KeyboardFormLayout>
+            <HeaderSubmitButton action="create" disabled={isSubmitDisabled} onPress={handleCreateOrganization} />
+
             <Stack.Screen options={{ title: t("MyOrganizationsCreateOrganizationPage.title") }} />
 
             <View className="items-center gap-3">
@@ -84,7 +90,7 @@ export default function MyOrganizationsCreateOrganizationPage() {
 
                 <Button
                     size="lg"
-                    disabled={createOrganizationMutation.isPending}
+                    disabled={isSubmitDisabled}
                     onPress={handleCreateOrganization}
                 >
                     {createOrganizationMutation.isPending && <Spinner />}

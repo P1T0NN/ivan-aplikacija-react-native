@@ -7,7 +7,17 @@
 export const RUST_API_ROUTE_PATHS = {
     emails: {
         // Server-to-server: needs RUST_API_SECRET, so only the Better Auth server can call it.
-        sendMagicLink: "/internal/emails/magic-link",
+        // POST { email, code, expiresInMinutes, locale? }: the sign-in code email. Called by the Better Auth server
+        // (emailOTP plugin), 204.
+        sendSignInCode: "/internal/emails/sign-in-code",
+    },
+    user: {
+        // POST { locale? }: emails the signed-in user a 6-digit code to confirm deleting their account (a new one
+        // replaces the last). 204. 409 if they still own an organization, 429 when asked too often.
+        requestAccountDeletionCode: "/me/account-deletion/code",
+        // DELETE { code }: deletes the signed-in user's account and everything that belongs to it. 204. 422 if the code
+        // is wrong, expired or was tried too often, 409 if they own an organization, 429 when tried too often.
+        deleteUserAccount: "/me",
     },
     organizations: {
         // GET ?page=N (required): one page of the organizations the signed-in user belongs to, with their role
@@ -103,7 +113,7 @@ export const RUST_API_ROUTE_PATHS = {
         // 409 if a member already uses that email.
         createOrganizationInvitation: (organizationId: string) =>
             `/organizations/${encodeURIComponent(organizationId)}/invitations`,
-        // DELETE: cancels an open invitation; its email link stops working. 204. 404 if it's gone, 403 without
+        // DELETE: cancels an open invitation; it can no longer be accepted. 204. 404 if it's gone, 403 without
         // invite_members, 409 if it was already accepted.
         revokeOrganizationInvitation: (organizationId: string, invitationId: string) =>
             `/organizations/${encodeURIComponent(organizationId)}/invitations/${encodeURIComponent(invitationId)}`,
@@ -115,6 +125,9 @@ export const RUST_API_ROUTE_PATHS = {
         // GET ?page=N (required): one page of invitations sent to the signed-in user's email that they can still
         // accept, newest first.
         fetchMyOrganizationInvitations: "/me/invitations",
+        // GET: every organization the signed-in user owns, archived ones included, no paging ({ organizations }).
+        // An empty list means they can delete their account; otherwise they must transfer or delete these first.
+        fetchMyOwnedOrganizations: "/me/owned-organizations",
         // GET ?page=N (required): one page of the signed-in user's own join requests (pending, accepted and
         // declined), newest first.
         fetchMyOrganizationJoinRequests: "/me/join-requests",
@@ -133,7 +146,5 @@ export const RUST_API_ROUTE_PATHS = {
 } as const;
 
 /** Our own Expo API routes (`src/app/api/`), relative to EXPO_PUBLIC_BETTER_AUTH_URL. */
-export const EXPO_API_ROUTE_PATHS = {
-    // Opened from the magic link email; sends the phone on to the app (src/app/api/magic-link+api.ts).
-    magicLink: "/api/magic-link",
-} as const;
+// None yet besides Better Auth's own (/api/auth/*, which its client calls). Add each new route here first.
+export const EXPO_API_ROUTE_PATHS = {} as const;

@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
 import { FormInput } from "@/components/ui/custom-components/form/form-input";
 import { Spinner } from "@/components/ui/custom-components/spinner/spinner";
+import { HeaderSubmitButton } from "@/components/ui/custom-components/header-submit-button/header-submit-button";
 import { ErrorMessage } from "@/features/errors/components/error-message/error-message";
 import { OrganizationPermissionChecklist } from "@/features/organizations/components/organization-permission-checklist/organization-permission-checklist";
 
@@ -70,6 +71,9 @@ export function OrganizationRoleForm({ organizationId, role }: OrganizationRoleF
         (permissionOption) => permissionOption.permission in form.changes,
     );
 
+    // Shared by the Save at the bottom and the one in the header (HeaderSubmitButton).
+    const isSubmitDisabled = !form.isDirty || updateOrganizationRoleMutation.isPending;
+
     const handleNameChange = (name: string) => {
         form.setValue("name", name);
     };
@@ -97,6 +101,8 @@ export function OrganizationRoleForm({ organizationId, role }: OrganizationRoleF
 
     return (
         <View className="gap-6">
+            <HeaderSubmitButton action="save" disabled={isSubmitDisabled} onPress={handleSaveRole} />
+
             <View className="gap-1.5">
                 <FormInput
                     label={t("OrganizationRolePage.OrganizationRoleForm.nameLabel")}
@@ -127,7 +133,7 @@ export function OrganizationRoleForm({ organizationId, role }: OrganizationRoleF
 
             <View className="gap-4">
                 <Button
-                    disabled={!form.isDirty || updateOrganizationRoleMutation.isPending}
+                    disabled={isSubmitDisabled}
                     onPress={handleSaveRole}
                 >
                     {updateOrganizationRoleMutation.isPending && <Spinner />}

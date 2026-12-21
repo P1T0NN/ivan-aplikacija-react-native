@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
 import { FormInput } from "@/components/ui/custom-components/form/form-input";
 import { Spinner } from "@/components/ui/custom-components/spinner/spinner";
+import { HeaderSubmitButton } from "@/components/ui/custom-components/header-submit-button/header-submit-button";
 
 // HOOKS
 import { useFormChanges } from "@/hooks/useFormChanges";
@@ -39,6 +40,9 @@ export function ProfileEditForm({ name }: ProfileEditFormProps) {
         onSuccess: () => router.back(),
     });
 
+    // Shared by the Save at the bottom and the one in the header (HeaderSubmitButton).
+    const isSubmitDisabled = !form.isDirty || updateProfileNameMutation.isPending;
+
     const handleNameChange = (nextName: string) => {
         form.setValue("name", nextName);
     };
@@ -52,6 +56,8 @@ export function ProfileEditForm({ name }: ProfileEditFormProps) {
 
     return (
         <View className="gap-4">
+            <HeaderSubmitButton action="save" disabled={isSubmitDisabled} onPress={handleSaveName} />
+
             <FormInput
                 label={t("ProfileEditProfilePage.ProfileEditForm.nameLabel")}
                 error={updateProfileNameMutation.fieldErrors.name}
@@ -67,7 +73,7 @@ export function ProfileEditForm({ name }: ProfileEditFormProps) {
 
             <Button
                 size="lg"
-                disabled={!form.isDirty || updateProfileNameMutation.isPending}
+                disabled={isSubmitDisabled}
                 onPress={handleSaveName}
             >
                 {updateProfileNameMutation.isPending && <Spinner />}

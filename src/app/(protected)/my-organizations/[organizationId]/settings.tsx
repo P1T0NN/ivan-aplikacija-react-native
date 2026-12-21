@@ -8,10 +8,10 @@ import { useTranslation } from "react-i18next";
 // COMPONENTS
 import { Spinner } from "@/components/ui/custom-components/spinner/spinner";
 import { OrganizationErrorOrNoPermission } from "@/features/organizations/components/organization-error-or-no-permission/organization-error-or-no-permission";
-import { MyOrganizationSettingsArchiveButton } from "@/components/pages/(protected)/my-organization-settings/my-organization-settings-archive-button";
+import { MyOrganizationSettingsDangerZone } from "@/components/pages/(protected)/my-organization-settings/my-organization-settings-danger-zone";
+import { MyOrganizationSettingsDetails } from "@/components/pages/(protected)/my-organization-settings/my-organization-settings-details";
 import { MyOrganizationSettingsHeader } from "@/components/pages/(protected)/my-organization-settings/my-organization-settings-header";
 import { MyOrganizationSettingsJoinCode } from "@/components/pages/(protected)/my-organization-settings/my-organization-settings-join-code";
-import { MyOrganizationSettingsNameForm } from "@/components/pages/(protected)/my-organization-settings/my-organization-settings-name-form/my-organization-settings-name-form";
 
 // HOOKS
 import { useCurrentOrganizationId } from "@/features/organizations/hooks/useCurrentOrganizationId";
@@ -23,9 +23,12 @@ import { organizationsQueryKeys } from "@/features/organizations/data/organizati
 // UTILS
 import { hasOrganizationPermission } from "@/features/organizations/utils/hasOrganizationPermission";
 
-// The organization's Settings tab. Each part shows only when Rust would allow it, so nothing leads to a 403:
-// - Name and join code: edit_organization (Rust guards the join code with the same permission).
-// - Delete organization: the owner only.
+// The organization's Settings tab, read-only except for its actions. Each part shows only when Rust would allow it,
+// so nothing leads to a 403:
+// - Details (name and link): everyone who can open Settings. "Edit" in the header (layout) opens Edit Organization,
+//   with edit_organization.
+// - Join code: edit_organization (Rust guards the join code with the same permission).
+// - Danger zone (delete organization): the owner only.
 // The layout hides this tab from a role with neither; if the screen is reached anyway (e.g. the role changed while it
 // was open), it says "no access" instead of an empty screen. The organization query is already loaded by the layout,
 // so this is no extra request.
@@ -62,9 +65,6 @@ export default function MyOrganizationSettingsPage() {
         <View collapsable={false} className="flex-1 bg-background">
             <ScrollView
                 contentInsetAdjustmentBehavior="automatic"
-                // A tap on Save while the keyboard is open presses it, instead of only closing the keyboard.
-                keyboardShouldPersistTaps="handled"
-                automaticallyAdjustKeyboardInsets
                 contentContainerClassName="gap-6 pb-10"
             >
                 <MyOrganizationSettingsHeader organizationName={organization?.name} />
@@ -73,16 +73,14 @@ export default function MyOrganizationSettingsPage() {
                     <Spinner size="large" className="pt-16" />
                 ) : (
                     <View className="gap-8 px-5">
-                        {canEditOrganization && (
-                            <MyOrganizationSettingsNameForm organization={organization} />
-                        )}
+                        <MyOrganizationSettingsDetails organization={organization} />
 
                         {canEditOrganization && (
                             <MyOrganizationSettingsJoinCode organization={organization} />
                         )}
 
                         {canArchiveOrganization && (
-                            <MyOrganizationSettingsArchiveButton organization={organization} />
+                            <MyOrganizationSettingsDangerZone organization={organization} />
                         )}
                     </View>
                 )}

@@ -5,6 +5,7 @@ import { Platform, View } from "react-native";
 import { Stack, router, useLocalSearchParams, usePathname } from "expo-router";
 import { NativeTabs } from "expo-router/native-tabs";
 import AddIcon from "@expo/material-symbols/add.xml";
+import EditIcon from "@expo/material-symbols/edit.xml";
 import MailIcon from "@expo/material-symbols/mail.xml";
 
 // LIBRARIES
@@ -38,7 +39,8 @@ import { hasOrganizationPermission } from "@/features/organizations/utils/hasOrg
 // Same colors as the app's tab bar (AppTabs). NativeTabs takes colors as props (no className), so they come from THEME.
 // The native header above the tabs belongs to this screen of the (protected) Stack, so its buttons are declared here
 // (Stack.Toolbar), not in a tab: on the Members tab, a "+" menu to invite someone (only with invite_members); on the
-// Roles tab, a "+" to create a role.
+// Roles tab, a "+" to create a role; on the Settings tab, "Edit" to open Edit Organization (only with
+// edit_organization).
 export default function MyOrganizationLayout() {
     const { t } = useTranslation();
     const theme = THEME[useColorScheme()];
@@ -73,17 +75,28 @@ export default function MyOrganizationLayout() {
     const canOpenSettings = organization.isOwner || hasOrganizationPermission(organization, "edit_organization");
     const isMembersTabOpen = pathname.endsWith("/members");
     const isRolesTabOpen = pathname.endsWith("/roles");
+    const isSettingsTabOpen = pathname.endsWith("/settings");
+    const canEditOrganization = hasOrganizationPermission(organization, "edit_organization");
 
     // Changes when either permission does, so the tabs remount with the right ones hidden (see `key` below).
     const tabsKey = `${canViewMembers}-${canManageRoles}-${canOpenSettings}`;
 
     // iOS takes SF Symbol names; Android's header only renders images, so Material Symbols XML drawables.
     const addIcon = Platform.OS === "ios" ? "plus" : AddIcon;
+    // iOS shows the word "Edit", its convention for this button; Android's header only renders images, so a pencil.
+    const editIcon = Platform.OS === "android" ? EditIcon : undefined;
     const inviteByEmailIcon = Platform.OS === "ios" ? "envelope" : MailIcon;
 
     const handleInviteMember = () => {
         router.push({
             pathname: "/organization-members/[organizationId]/invite-member",
+            params: { organizationId },
+        });
+    };
+
+    const handleEditOrganization = () => {
+        router.push({
+            pathname: "/organization-settings/[organizationId]/edit-organization",
             params: { organizationId },
         });
     };
@@ -124,6 +137,18 @@ export default function MyOrganizationLayout() {
                         accessibilityLabel={t("MyOrganizationLayout.createRole")}
                         onPress={handleCreateRole}
                     />
+                </Stack.Toolbar>
+            )}
+
+            {isSettingsTabOpen && canEditOrganization && (
+                <Stack.Toolbar placement="right">
+                    <Stack.Toolbar.Button
+                        icon={editIcon}
+                        accessibilityLabel={t("MyOrganizationLayout.editOrganization")}
+                        onPress={handleEditOrganization}
+                    >
+                        {t("MyOrganizationLayout.edit")}
+                    </Stack.Toolbar.Button>
                 </Stack.Toolbar>
             )}
 

@@ -1,13 +1,8 @@
 // EXPO IMPORTS
 import { Stack } from "expo-router";
 
-// Opening a deep link straight into this group (e.g. /magic-link from the email) puts login under it,
-// so going back lands on sign-in instead of closing the app.
-export const unstable_settings = {
-    anchor: "login",
-};
-
-// Everything in (unprotected) is signed-out only: the root layout guards this group with `Stack.Protected`.
+// Everything in (unprotected) is signed-out only (login, register): the root layout guards this group with
+// `Stack.Protected`. Signing in happens on these screens with an emailed code, so no link ever opens one of them.
 export default function UnprotectedLayout() {
     return <Stack screenOptions={{ headerShown: false }} />;
 }

@@ -180,7 +180,7 @@ export type OrganizationInvitation = {
     inviterName: string;
     createdAt: string;
     expiresAt: string;
-    // The link no longer works; inviting the same email again sends a new one.
+    // It can no longer be accepted; inviting the same email again sends a new one.
     isExpired: boolean;
 };
 
@@ -243,4 +243,17 @@ export type OrganizationRoleDetails = {
 // The body of POST /organizations/{organizationId}/roles: the new role's id.
 export type CreateOrganizationRoleResponse = {
     roleId: string;
+};
+
+// One organization the signed-in user owns: GET /me/owned-organizations (Rust's OwnedOrganization). Owning any blocks
+// deleting the account, archived ones too (they keep their owner until they're deleted for good).
+export type OwnedOrganization = {
+    id: string;
+    name: string;
+    isArchived: boolean;
+};
+
+// The body of GET /me/owned-organizations: every organization the user owns, no paging.
+export type FetchMyOwnedOrganizationsResponse = {
+    organizations: OwnedOrganization[];
 };

@@ -43,8 +43,8 @@ export default function RootLayout() {
     // Dev-only TanStack Query panel in React Native DevTools; does nothing in production builds.
     useTanStackQueryDevTools(queryClient);
 
-    // Better Auth sets `isPending` again on every refetch while signed out (e.g. right after a magic link
-    // sign-in). Only the first load may hold the splash, or the whole app would unmount on each refetch.
+    // Better Auth sets `isPending` again on every refetch while signed out (e.g. right after signing in with
+    // a code). Only the first load may hold the splash, or the whole app would unmount on each refetch.
     const [hasLoadedSession, setHasLoadedSession] = useState(false);
 
     if (!isSessionPending && !hasLoadedSession) {
@@ -61,7 +61,7 @@ export default function RootLayout() {
                 <ThemeProvider value={navTheme}>
                     {isReady && (
                         <>
-                            {/* Signed out, only (unprotected) exists (login, register, magic-link); signed in, only
+                            {/* Signed out, only (unprotected) exists (login, register); signed in, only
                             (protected). When the session changes, Expo Router moves to the first screen that is allowed. */}
                             <Stack screenOptions={{ headerShown: false }}>
                                 <Stack.Protected guard={isSignedIn}>

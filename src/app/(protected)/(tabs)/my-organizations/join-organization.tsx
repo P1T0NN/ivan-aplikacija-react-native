@@ -19,6 +19,7 @@ import { Text } from "@/components/ui/text";
 import { FormInput } from "@/components/ui/custom-components/form/form-input";
 import { KeyboardFormLayout } from "@/components/ui/custom-components/keyboard-form-layout/keyboard-form-layout";
 import { Spinner } from "@/components/ui/custom-components/spinner/spinner";
+import { HeaderSubmitButton } from "@/components/ui/custom-components/header-submit-button/header-submit-button";
 import { ErrorMessage } from "@/features/errors/components/error-message/error-message";
 
 // HOOKS
@@ -41,12 +42,17 @@ export default function MyOrganizationsJoinOrganizationPage() {
         successMessage: t("MyOrganizationsJoinOrganizationPage.joinRequestSent"),
     });
 
+    // Shared by the button at the bottom and the one in the header (HeaderSubmitButton).
+    const isSubmitDisabled = joinOrganizationMutation.isPending;
+
     const handleSendJoinRequest = () => {
         joinOrganizationMutation.mutate({ joinCode }, { onSuccess: () => router.back() });
     };
 
     return (
         <KeyboardFormLayout>
+            <HeaderSubmitButton action="send" disabled={isSubmitDisabled} onPress={handleSendJoinRequest} />
+
             <Stack.Screen options={{ title: t("MyOrganizationsJoinOrganizationPage.title") }} />
 
             <View className="items-center gap-3">
@@ -89,7 +95,7 @@ export default function MyOrganizationsJoinOrganizationPage() {
 
                 <Button
                     size="lg"
-                    disabled={joinOrganizationMutation.isPending}
+                    disabled={isSubmitDisabled}
                     onPress={handleSendJoinRequest}
                 >
                     {joinOrganizationMutation.isPending && <Spinner />}

@@ -1,11 +1,17 @@
 // LIBRARIES
 import { expo } from "@better-auth/expo";
 import { betterAuth } from "better-auth";
-import { admin, jwt, magicLink } from "better-auth/plugins";
+import { APIError } from "better-auth/api";
+import { admin, emailOTP, jwt } from "better-auth/plugins";
 import { Pool } from "pg";
-import { sendMagicLinkEmail } from "@/features/emails/mutations/sendMagicLinkEmail";
-import { EXPO_API_ROUTE_PATHS } from "@/lib/api/apiConfig";
-import { RUST_API_JWT_LIFETIME_SECONDS } from "@/lib/betterAuth/config";
+import { sendSignInCodeEmail } from "@/features/emails/mutations/sendSignInCodeEmail";
+import {
+    APP_LOCALE_HEADER,
+    RUST_API_JWT_LIFETIME_SECONDS,
+    SIGN_IN_CODE_ALLOWED_ATTEMPTS,
+    SIGN_IN_CODE_EXPIRES_IN_MINUTES,
+    SIGN_IN_CODE_LENGTH,
+} from "@/lib/betterAuth/config";
 
 const isDevelopment = process.env.NODE_ENV !== "production";
 
@@ -60,27 +66,31 @@ export const auth = betterAuth({
             },
         }),
 
-        // The Rust server sends the email. The app calls it through `sendMagicLinkMutation`, which passes the
-        // app's language in `metadata.locale` and its deep link (`/magic-link`) as `callbackURL`.
-        magicLink({
-            sendMagicLink: async ({ email, url, token, metadata }) => {
-                // `metadata` comes from the app, so only a string is passed on as the locale.
-                const locale = typeof metadata?.locale === "string" ? metadata.locale : undefined;
-
-                // Better Auth's `url` would sign in the browser, not the app. The email links to our own
-                // route instead, which forwards the phone to the app with the token (src/app/api/magic-link+api.ts).
-                const appLink = new URL(url).searchParams.get("callbackURL");
-                const emailLink = new URL(
-                    EXPO_API_ROUTE_PATHS.magicLink,
-                    process.env.EXPO_PUBLIC_BETTER_AUTH_URL,
-                );
-                emailLink.searchParams.set("token", token);
-
-                if (appLink) {
-                    emailLink.searchParams.set("callbackURL", appLink);
+        // Signing in (and up) with a 6-digit code from an email: the app asks for a code (sendSignInCode), the user types
+        // it, and signIn.emailOtp signs them in, creating the account (with the name from the sign-up form) if the
+        // email is new. No links: nothing to open on the phone, and it works when the email is read on another device.
+        // The Rust server sends the email, in the language the app put in the APP_LOCALE_HEADER header.
+        emailOTP({
+            otpLength: SIGN_IN_CODE_LENGTH,
+            expiresIn: SIGN_IN_CODE_EXPIRES_IN_MINUTES * 60,
+            allowedAttempts: SIGN_IN_CODE_ALLOWED_ATTEMPTS,
+            // Only the code's hash is saved, so a leaked database row can't be used to sign in.
+            storeOTP: "hashed",
+            sendVerificationOTP: async ({ email, otp, type }, ctx) => {
+                // The app only asks for sign-in codes. Rust's email only says "sign in", so refuse anything else
+                // (email verification, password reset) rather than send a misleading email.
+                if (type !== "sign-in") {
+                    throw new APIError("BAD_REQUEST", { message: "Only sign-in codes are sent" });
                 }
 
-                await sendMagicLinkEmail({ email, url: emailLink.toString(), locale });
+                const locale = ctx?.request?.headers.get(APP_LOCALE_HEADER) ?? undefined;
+
+                await sendSignInCodeEmail({
+                    email,
+                    code: otp,
+                    expiresInMinutes: SIGN_IN_CODE_EXPIRES_IN_MINUTES,
+                    locale,
+                });
             },
         }),
     ],

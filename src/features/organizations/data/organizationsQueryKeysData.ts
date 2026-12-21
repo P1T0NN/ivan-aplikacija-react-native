@@ -70,6 +70,10 @@ export const organizationsQueryKeys = {
     organizationInvitationsPage: (organizationId: string, page: number) =>
         [...organizationsQueryKeys.organizationInvitations(organizationId), { page }] as const,
 
+    // The organizations the user owns (fetchMyOwnedOrganizationsQuery), for the Delete account screen. Under
+    // organizations(), so transferring or archiving one refreshes it.
+    myOwnedOrganizations: () => [...organizationsQueryKeys.organizations(), "my-owned"] as const,
+
     // Invitations sent to the user that they can still accept: every page.
     myInvitations: () => [...organizationsQueryKeys.organizations(), "my-invitations"] as const,
 
