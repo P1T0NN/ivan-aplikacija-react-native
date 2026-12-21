@@ -14,7 +14,7 @@ import { ErrorComponent } from "@/features/errors/components/error-component/err
 import { MyOrganizationCard } from "@/components/pages/(protected)/my-organizations/my-organizations-card/my-organization-card";
 import { MyOrganizationsEmpty } from "@/components/pages/(protected)/my-organizations/my-organizations-empty";
 import { MyOrganizationsHeader } from "@/components/pages/(protected)/my-organizations/my-organizations-header";
-import { MyOrganizationsLoading } from "@/components/pages/(protected)/my-organizations/my-organizations-loading";
+import { MyOrganizationsLoading } from "@/components/pages/(protected)/my-organizations/loading/my-organizations-loading";
 
 // QUERIES
 import { fetchMyOrganizationsQuery } from "@/features/organizations/queries/fetchMyOrganizationsQuery";

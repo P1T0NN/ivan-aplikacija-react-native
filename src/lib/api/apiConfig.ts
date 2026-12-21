@@ -62,6 +62,26 @@ export const RUST_API_ROUTE_PATHS = {
         // Any member may call it.
         fetchOrganizationRoles: (organizationId: string) =>
             `/organizations/${encodeURIComponent(organizationId)}/roles`,
+        // GET: every role of the organization in one response ({ roles }), same order as the paginated list, for
+        // pickers such as "Change role". Any member may call it; 404 if the user isn't a member.
+        fetchAllOrganizationRoles: (organizationId: string) =>
+            `/organizations/${encodeURIComponent(organizationId)}/roles/all`,
+        // GET: one role with its permissions (the owner role's list is empty: it has every permission). Any member
+        // may call it. 404 if the user isn't a member or the role isn't this organization's.
+        fetchOrganizationRole: (organizationId: string, roleId: string) =>
+            `/organizations/${encodeURIComponent(organizationId)}/roles/${encodeURIComponent(roleId)}`,
+        // POST { name, permissions }: creates a custom role, 201 with { roleId }. 404 if the user isn't a member,
+        // 403 without manage_roles, 409 if the name is taken (ignoring case), 422 if it isn't 1 to 50 characters.
+        createOrganizationRole: (organizationId: string) =>
+            `/organizations/${encodeURIComponent(organizationId)}/roles`,
+        // PATCH { name?, permissions? }: renames and/or replaces the whole permission list, 204. 404 if the user isn't
+        // a member or the role is gone, 403 without manage_roles, 409 for the owner role or a taken name.
+        updateOrganizationRole: (organizationId: string, roleId: string) =>
+            `/organizations/${encodeURIComponent(organizationId)}/roles/${encodeURIComponent(roleId)}`,
+        // DELETE: deletes a custom role, 204. 404 if the user isn't a member or the role is gone, 403 without
+        // manage_roles, 409 for the owner or default role, or while members still have it.
+        deleteOrganizationRole: (organizationId: string, roleId: string) =>
+            `/organizations/${encodeURIComponent(organizationId)}/roles/${encodeURIComponent(roleId)}`,
         // GET ?page=N (required): one page of the organization's pending join requests, oldest first. 404 if the
         // user isn't a member, 403 without manage_join_requests.
         fetchOrganizationJoinRequests: (organizationId: string) =>

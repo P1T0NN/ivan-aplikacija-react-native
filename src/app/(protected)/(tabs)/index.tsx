@@ -6,9 +6,8 @@ import { useTranslation } from "react-i18next";
 
 // COMPONENTS
 import { Text } from "@/components/ui/text";
-import { LogoutButton } from "@/features/auth/components/logout-button/logout-button";
 
-// Placeholder for the Home tab until the real screen is built. Holds the sign-out button until there's a Settings tab.
+// Placeholder for the Home tab until the real screen is built. Sign out is on the Profile tab.
 export default function HomePage() {
     const { t } = useTranslation();
 
@@ -18,10 +17,6 @@ export default function HomePage() {
             <Text variant="muted" className="text-center">
                 {t("HomePage.description")}
             </Text>
-
-            <View className="mt-6">
-                <LogoutButton />
-            </View>
         </View>
     );
 }

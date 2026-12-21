@@ -1,59 +1,23 @@
 // REACT NATIVE IMPORTS
-import { ScrollView, View } from "react-native";
+import { View } from "react-native";
 
 // LIBRARIES
-import { useQuery } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 
 // COMPONENTS
-import { ErrorComponent } from "@/features/errors/components/error-component/error-component";
-import { MyOrganizationDetails } from "@/components/pages/(protected)/my-organization/my-organization-details";
-import { MyOrganizationHero } from "@/components/pages/(protected)/my-organization/my-organization-hero";
-import { MyOrganizationLoading } from "@/components/pages/(protected)/my-organization/my-organization-loading";
-import { MyOrganizationPermissions } from "@/components/pages/(protected)/my-organization/my-organization-permissions";
+import { Text } from "@/components/ui/text";
 
-// HOOKS
-import { useCurrentOrganizationId } from "@/features/organizations/hooks/useCurrentOrganizationId";
-
-// QUERIES
-import { fetchOrganizationQuery } from "@/features/organizations/queries/fetchOrganizationQuery";
-import { organizationsQueryKeys } from "@/features/organizations/data/organizationsQueryKeysData";
-
-// One organization's home page (the "Home" tab of its own tab bar, see _layout.tsx), opened from its card in the list:
-// who it is (hero), facts about it, and what the user's role lets them do. Rust answers 404 when the user isn't a member or it's archived:
-// shown as the error state.
+// Placeholder for the organization's Home tab until the real screen is built. What the user's role is and what it
+// lets them do is on the You tab (you.tsx).
 export default function MyOrganizationPage() {
-    // From the layout, not the URL: switching tabs carries no params (useCurrentOrganizationId).
-    const organizationId = useCurrentOrganizationId();
-
-    const organizationQuery = useQuery({
-        queryKey: organizationsQueryKeys.organization(organizationId),
-        queryFn: () => fetchOrganizationQuery(organizationId),
-    });
-
-    const organization = organizationQuery.data;
+    const { t } = useTranslation();
 
     return (
-        <ScrollView
-            contentInsetAdjustmentBehavior="automatic"
-            className="flex-1 bg-background"
-            contentContainerClassName="pb-10"
-        >
-            {organizationQuery.isPending && <MyOrganizationLoading />}
-
-            {organizationQuery.isError && (
-                <ErrorComponent query={organizationQuery} className="pt-24" />
-            )}
-
-            {organization && (
-                <View className="gap-8">
-                    <MyOrganizationHero organization={organization} />
-
-                    <View className="gap-6 px-5">
-                        <MyOrganizationDetails organization={organization} />
-                        <MyOrganizationPermissions organization={organization} />
-                    </View>
-                </View>
-            )}
-        </ScrollView>
+        // collapsable={false}: NativeTabs needs a native view as the screen's first child.
+        <View collapsable={false} className="flex-1 items-center justify-center bg-background px-6">
+            <Text variant="h1" className="text-center">
+                {t("MyOrganizationPage.title")}
+            </Text>
+        </View>
     );
 }

@@ -27,15 +27,18 @@ import { organizationsQueryKeys } from "@/features/organizations/data/organizati
 // UTILS
 import { hasOrganizationPermission } from "@/features/organizations/utils/hasOrganizationPermission";
 
-// One organization's own tab bar, shown instead of the app's while the organization is open: Home, Members and
-// Settings. More (roles, ...) are added here.
-// A tab the user's role can't use is hidden (Members needs view_members), so they never see a tab that would only
+// One organization's own tab bar, shown instead of the app's while the organization is open: Home, Members, Roles,
+// Settings and You (the user's role and what it lets them do). More are added here, up to 5 in all.
+// A tab the user's role can't use is hidden (Members needs view_members, Roles manage_roles, Settings
+// edit_organization or being the owner), so they never see a tab
+// that would only
 // show "no access". NativeTabs can only hide a tab before it mounts (changing `hidden` later remounts the navigator),
 // so the organization (and with it the user's permissions) loads first, behind a spinner. The tabs reuse that same
 // query, so it's one request.
 // Same colors as the app's tab bar (AppTabs). NativeTabs takes colors as props (no className), so they come from THEME.
 // The native header above the tabs belongs to this screen of the (protected) Stack, so its buttons are declared here
-// (Stack.Toolbar), not in a tab: on the Members tab, a "+" menu to invite someone (only with invite_members).
+// (Stack.Toolbar), not in a tab: on the Members tab, a "+" menu to invite someone (only with invite_members); on the
+// Roles tab, a "+" to create a role.
 export default function MyOrganizationLayout() {
     const { t } = useTranslation();
     const theme = THEME[useColorScheme()];
@@ -65,15 +68,29 @@ export default function MyOrganizationLayout() {
 
     const canViewMembers = hasOrganizationPermission(organization, "view_members");
     const canInviteMembers = hasOrganizationPermission(organization, "invite_members");
+    const canManageRoles = hasOrganizationPermission(organization, "manage_roles");
+    // The same rule as the Settings screen: its name and join code need edit_organization, deleting needs the owner.
+    const canOpenSettings = organization.isOwner || hasOrganizationPermission(organization, "edit_organization");
     const isMembersTabOpen = pathname.endsWith("/members");
+    const isRolesTabOpen = pathname.endsWith("/roles");
+
+    // Changes when either permission does, so the tabs remount with the right ones hidden (see `key` below).
+    const tabsKey = `${canViewMembers}-${canManageRoles}-${canOpenSettings}`;
 
     // iOS takes SF Symbol names; Android's header only renders images, so Material Symbols XML drawables.
-    const addMemberIcon = Platform.OS === "ios" ? "plus" : AddIcon;
+    const addIcon = Platform.OS === "ios" ? "plus" : AddIcon;
     const inviteByEmailIcon = Platform.OS === "ios" ? "envelope" : MailIcon;
 
     const handleInviteMember = () => {
         router.push({
             pathname: "/organization-members/[organizationId]/invite-member",
+            params: { organizationId },
+        });
+    };
+
+    const handleCreateRole = () => {
+        router.push({
+            pathname: "/organization-roles/[organizationId]/create-role",
             params: { organizationId },
         });
     };
@@ -85,7 +102,7 @@ export default function MyOrganizationLayout() {
             {isMembersTabOpen && canInviteMembers && (
                 <Stack.Toolbar placement="right">
                     <Stack.Toolbar.Menu
-                        icon={addMemberIcon}
+                        icon={addIcon}
                         accessibilityLabel={t("MyOrganizationLayout.addMember")}
                     >
                         <Stack.Toolbar.MenuAction
@@ -99,12 +116,23 @@ export default function MyOrganizationLayout() {
                 </Stack.Toolbar>
             )}
 
+            {/* The Roles tab only shows with manage_roles; checked again in case the role changed while it's open. */}
+            {isRolesTabOpen && canManageRoles && (
+                <Stack.Toolbar placement="right">
+                    <Stack.Toolbar.Button
+                        icon={addIcon}
+                        accessibilityLabel={t("MyOrganizationLayout.createRole")}
+                        onPress={handleCreateRole}
+                    />
+                </Stack.Toolbar>
+            )}
+
             <NativeTabs
-                // SYSTEM DESIGN: a new key when the permission changes (e.g. the owner changed the user's role and the
+                // SYSTEM DESIGN: a new key when a tab's permission changes (e.g. the owner changed the user's role and the
                 // organization refetched) remounts the tabs on purpose, back on Home, instead of flipping `hidden` on
                 // mounted tabs, which NativeTabs doesn't support. Accepted because a role change while the
                 // organization is open is rare.
-                key={String(canViewMembers)}
+                key={tabsKey}
                 backgroundColor={theme.background}
                 indicatorColor={theme.muted}
                 labelStyle={{ selected: { color: theme.foreground } }}
@@ -135,13 +163,41 @@ export default function MyOrganizationLayout() {
                     />
                 </NativeTabs.Trigger>
 
-                <NativeTabs.Trigger name="settings">
+                {/* A list screen like Members. Hidden without manage_roles: Rust would refuse every change. */}
+                <NativeTabs.Trigger
+                    name="roles"
+                    hidden={!canManageRoles}
+                    disableTransparentOnScrollEdge
+                >
+                    <NativeTabs.Trigger.Label>
+                        {t("MyOrganizationLayout.roles")}
+                    </NativeTabs.Trigger.Label>
+                    <NativeTabs.Trigger.Icon
+                        sf={{ default: "shield", selected: "shield.fill" }}
+                        md="shield"
+                    />
+                </NativeTabs.Trigger>
+
+                {/* Hidden when the role can neither edit the organization nor delete it: the screen would only say
+                "no access". */}
+                <NativeTabs.Trigger name="settings" hidden={!canOpenSettings}>
                     <NativeTabs.Trigger.Label>
                         {t("MyOrganizationLayout.settings")}
                     </NativeTabs.Trigger.Label>
                     <NativeTabs.Trigger.Icon
                         sf={{ default: "gearshape", selected: "gearshape.fill" }}
                         md="settings"
+                    />
+                </NativeTabs.Trigger>
+
+                {/* Every member has a role, so it's never hidden. */}
+                <NativeTabs.Trigger name="you">
+                    <NativeTabs.Trigger.Label>
+                        {t("MyOrganizationLayout.you")}
+                    </NativeTabs.Trigger.Label>
+                    <NativeTabs.Trigger.Icon
+                        sf={{ default: "person.crop.circle", selected: "person.crop.circle.fill" }}
+                        md="account_circle"
                     />
                 </NativeTabs.Trigger>
             </NativeTabs>

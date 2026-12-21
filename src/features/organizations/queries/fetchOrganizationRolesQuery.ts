@@ -7,21 +7,31 @@ import type {
     FetchOrganizationRolesResponse,
     OrganizationRole,
 } from "@/features/organizations/types/organizationsTypes";
+import type { OffsetPaginatedResult } from "@/features/pagination/types/paginationTypes";
 
 /**
- * The organization's roles, in Rust's order (owner, default, then by name), for the "Change role" picker.
- * One request: Rust requires `?page=` on this endpoint, so it asks for the first page (up to Rust's page size).
- * Rust answers 404 if the user isn't a member. Pass as `queryFn`: it throws the `AppError` on failure.
+ * One page of the organization's roles, for the Roles tab: the owner role first, then the default role, then custom
+ * roles by name. Brief info only (no permissions); the page size is set by Rust. Any member may call it; Rust answers
+ * 404 if the user isn't a member. Pickers that need every role use fetchAllOrganizationRolesQuery instead.
+ * Returns the shape LegendListOffset expects. Pass as `queryFn`: it throws the `AppError` on failure.
  */
 export function fetchOrganizationRolesQuery(
     organizationId: string,
-): Promise<OrganizationRole[]> {
-    const searchParams = new URLSearchParams({ page: "1" });
+    page: number,
+): Promise<OffsetPaginatedResult<OrganizationRole>> {
+    const searchParams = new URLSearchParams({ page: String(page) });
 
     return rustApiFetch<FetchOrganizationRolesResponse>(
         `${RUST_API_ROUTE_PATHS.organizations.fetchOrganizationRoles(organizationId)}?${searchParams}`,
     ).match(
-        (rolesResponse) => rolesResponse.roles,
+        (rolesResponse) => ({
+            mode: "offset",
+            items: rolesResponse.roles,
+            page,
+            limit: rolesResponse.pageSize,
+            nextPage: rolesResponse.nextPage,
+            totalItems: rolesResponse.total,
+        }),
         (error) => {
             throw error;
         },

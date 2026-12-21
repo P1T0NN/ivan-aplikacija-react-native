@@ -67,7 +67,15 @@
         },
         "OrganizationYouIndicator": {
             "you": "You"
+        },
+        "OrganizationPermissionChecklist": {
+            "title": "Permissions"
         }
+    },
+    "AppTabs": {
+        "home": "Home",
+        "organizations": "Organizations",
+        "profile": "Profile"
     },
     "MyOrganizationLayout": {
         "home": "Home",
@@ -75,7 +83,14 @@
         "settings": "Settings",
         "addMember": "Add a member",
         "inviteByEmail": "Invite by email",
-        "inviteByEmailDescription": "Send an invitation link to someone's email."
+        "inviteByEmailDescription": "Send an invitation link to someone's email.",
+        "roles": "Roles",
+        "createRole": "Create a role",
+        "you": "You"
+    },
+    "ProfileLayout": {
+        "profile": "Profile",
+        "editProfile": "Edit profile"
     },
     "OrganizationsData": {
         "viewMembers": "See members",
@@ -89,10 +104,6 @@
         "sortByNewest": "Newest",
         "sortByOldest": "Oldest",
         "sortByRole": "Role"
-    },
-    "ExplorePage": {
-        "title": "Explore",
-        "description": "Nothing here yet."
     },
     "HomePage": {
         "title": "Home",
@@ -146,12 +157,28 @@
         }
     },
     "MyOrganizationPage": {
-        "MyOrganizationDetails": {
+        "title": "Home page of organization"
+    },
+    "MyOrganizationRolesPage": {
+        "roleOne": "role",
+        "roleOther": "roles",
+        "noPermissionTitle": "You can't manage roles",
+        "noPermissionDescription": "Your role doesn't include managing roles. Ask the owner if you need it.",
+        "MyOrganizationRolesHeader": {
+            "title": "Roles",
+            "description": "A role decides what its members can do here. Tap one to change it."
+        },
+        "MyOrganizationRoleCard": {
+            "default": "Default"
+        }
+    },
+    "MyOrganizationYouPage": {
+        "MyOrganizationYouDetails": {
             "title": "Details",
             "yourRole": "Your role",
             "created": "Created"
         },
-        "MyOrganizationPermissions": {
+        "MyOrganizationYouPermissions": {
             "title": "What you can do",
             "everything": "Everything",
             "ownerDescription": "You're the owner, so every action is open to you.",
@@ -401,6 +428,71 @@
             "revoked": "Invitation revoked"
         }
     },
+    "OrganizationRolePage": {
+        "title": "Role",
+        "OrganizationRoleNotFound": {
+            "title": "Role deleted",
+            "description": "This role was deleted after the list was loaded.",
+            "backToRoles": "Back to roles"
+        },
+        "OrganizationRoleOwnerNotice": {
+            "title": "Permissions",
+            "everything": "Everything",
+            "description": "The owner role can do everything and can't be changed. To give it to someone else, transfer ownership from their member page."
+        },
+        "OrganizationRoleForm": {
+            "nameLabel": "Name",
+            "defaultRoleHint": "New members get this role. It can be renamed, but not deleted.",
+            "save": "Save",
+            "roleSaved": "Role saved"
+        },
+        "OrganizationRoleDeleteButton": {
+            "dangerTitle": "Danger zone",
+            "deleteRole": "Delete role",
+            "deleteRoleTitle": "Delete {{roleName}}?",
+            "deleteRoleDescription": "This can't be undone. A role that members still have can't be deleted: give them another role first.",
+            "roleDeleted": "{{roleName}} deleted"
+        }
+    },
+    "OrganizationRolesCreateRolePage": {
+        "title": "New role",
+        "OrganizationRolesCreateRoleHeader": {
+            "heading": "Create a role",
+            "description": "Name it and pick what its members can do. You can change both later."
+        },
+        "OrganizationRolesCreateRoleForm": {
+            "nameLabel": "Name",
+            "namePlaceholder": "e.g. Moderator",
+            "createRole": "Create role",
+            "roleCreated": "Role created"
+        }
+    },
+    "ProfileEditProfilePage": {
+        "ProfileEditProfilePhoto": {
+            "title": "Photo",
+            "noPhoto": "No photo. Your initials show instead.",
+            "removePhoto": "Remove photo",
+            "removePhotoTitle": "Remove your photo?",
+            "removePhotoDescription": "Your initials will show instead. You can't add a photo back in the app yet.",
+            "photoRemoved": "Photo removed"
+        },
+        "ProfileEditForm": {
+            "nameLabel": "Your name",
+            "save": "Save",
+            "nameSaved": "Name saved"
+        }
+    },
+    "ProfilePage": {
+        "edit": "Edit",
+        "editProfile": "Edit profile",
+        "ProfileLanguage": {
+            "title": "Language",
+            "changeLanguage": "Language: {{language}}. Change"
+        },
+        "ProfileSignOut": {
+            "title": "Account"
+        }
+    },
     "RegisterPage": {
         "haveAccount": "Already have an account?",
         "signIn": "Sign in",
@@ -447,7 +539,10 @@
             "NOT_A_MEMBER_ANYMORE": "You're not a member of this organization anymore.",
             "OWNER_CANNOT_LEAVE": "The owner can't leave. Transfer ownership to someone else first.",
             "CANNOT_RESTORE": "This organization was already restored, or its 30 days to restore it have passed.",
-            "EMAIL_ALREADY_MEMBER": "Someone in this organization already uses this email."
+            "EMAIL_ALREADY_MEMBER": "Someone in this organization already uses this email.",
+            "ROLE_NOT_FOUND": "This role doesn't exist anymore.",
+            "ROLE_NAME_TAKEN": "Another role already has this name.",
+            "ROLE_IN_USE": "Members still have this role. Give them another role first."
         }
     },
     "ValidationMessages": {

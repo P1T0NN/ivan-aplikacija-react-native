@@ -21,13 +21,13 @@ import { useColorScheme } from "@/hooks/useColorScheme";
 // TYPES
 import type { OrganizationDetails } from "@/features/organizations/types/organizationsTypes";
 
-type MyOrganizationPermissionsProps = {
+type MyOrganizationYouPermissionsProps = {
     organization: OrganizationDetails;
 };
 
 // What the user's role lets them do here. The owner can do everything (Rust sends no list for them), so they get one
 // row saying so; anyone else gets their role's permissions, in a fixed order.
-export function MyOrganizationPermissions({ organization }: MyOrganizationPermissionsProps) {
+export function MyOrganizationYouPermissions({ organization }: MyOrganizationYouPermissionsProps) {
     const { t } = useTranslation();
 
     const theme = THEME[useColorScheme()];
@@ -40,7 +40,7 @@ export function MyOrganizationPermissions({ organization }: MyOrganizationPermis
     return (
         <View className="gap-2">
             <Text variant="muted" className="px-1 text-xs font-medium uppercase">
-                {t("MyOrganizationPage.MyOrganizationPermissions.title")}
+                {t("MyOrganizationYouPage.MyOrganizationYouPermissions.title")}
             </Text>
 
             <View className="rounded-2xl border border-border bg-card px-4">
@@ -53,10 +53,10 @@ export function MyOrganizationPermissions({ organization }: MyOrganizationPermis
                         />
                         <View className="flex-1 gap-0.5">
                             <Text className="font-medium">
-                                {t("MyOrganizationPage.MyOrganizationPermissions.everything")}
+                                {t("MyOrganizationYouPage.MyOrganizationYouPermissions.everything")}
                             </Text>
                             <Text variant="muted">
-                                {t("MyOrganizationPage.MyOrganizationPermissions.ownerDescription")}
+                                {t("MyOrganizationYouPage.MyOrganizationYouPermissions.ownerDescription")}
                             </Text>
                         </View>
                     </View>
@@ -64,7 +64,7 @@ export function MyOrganizationPermissions({ organization }: MyOrganizationPermis
 
                 {hasNoPermissions && (
                     <Text variant="muted" className="py-3.5">
-                        {t("MyOrganizationPage.MyOrganizationPermissions.none")}
+                        {t("MyOrganizationYouPage.MyOrganizationYouPermissions.none")}
                     </Text>
                 )}
 

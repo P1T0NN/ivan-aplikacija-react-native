@@ -48,7 +48,7 @@ export const updateOrganizationMemberRole = optimisticMutationOptions({
         apply: (queryClient, { organizationId, userId, roleId }) => {
             // The picker just showed the roles, so they're cached: the new role's name comes from there.
             const newRole = queryClient
-                .getQueryData<OrganizationRole[]>(organizationsQueryKeys.organizationRoles(organizationId))
+                .getQueryData<OrganizationRole[]>(organizationsQueryKeys.allOrganizationRoles(organizationId))
                 ?.find((role) => role.id === roleId);
             if (!newRole) return;
 

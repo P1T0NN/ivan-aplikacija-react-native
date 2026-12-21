@@ -10,12 +10,12 @@ import { OrganizationRoleBadge } from "@/features/organizations/components/organ
 // TYPES
 import type { OrganizationDetails } from "@/features/organizations/types/organizationsTypes";
 
-type MyOrganizationHeroProps = {
+type MyOrganizationYouHeroProps = {
     organization: OrganizationDetails;
 };
 
-// Top of an organization's page: large avatar (same color as its card in the list), name, slug and the user's role.
-export function MyOrganizationHero({ organization }: MyOrganizationHeroProps) {
+// Top of the organization's You tab: large avatar (same color as its card in the list), name, slug and the user's role.
+export function MyOrganizationYouHero({ organization }: MyOrganizationYouHeroProps) {
     return (
         <View className="items-center gap-4 px-6 pb-2 pt-4">
             <OrganizationAvatar

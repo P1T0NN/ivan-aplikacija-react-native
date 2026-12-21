@@ -13,7 +13,7 @@ import { ErrorComponent } from "@/features/errors/components/error-component/err
 import { OrganizationMemberActions } from "@/components/pages/(protected)/organization-member/organization-member-actions/organization-member-actions";
 import { OrganizationMemberDetails } from "@/components/pages/(protected)/organization-member/organization-member-details";
 import { OrganizationMemberHero } from "@/components/pages/(protected)/organization-member/organization-member-hero";
-import { OrganizationMemberLoading } from "@/components/pages/(protected)/organization-member/organization-member-loading";
+import { OrganizationMemberLoading } from "@/components/pages/(protected)/organization-member/loading/organization-member-loading";
 import { OrganizationMemberNotFound } from "@/components/pages/(protected)/organization-member/organization-member-not-found";
 
 // QUERIES

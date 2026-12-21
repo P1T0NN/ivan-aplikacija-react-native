@@ -11,7 +11,7 @@ import { LegendListOffset } from "@/components/ui/custom-components/legend-list-
 import { ErrorComponent } from "@/features/errors/components/error-component/error-component";
 import { MyOrganizationMemberCard } from "@/components/pages/(protected)/my-organization-members/my-organization-member-card";
 import { MyOrganizationMembersHeader } from "@/components/pages/(protected)/my-organization-members/my-organization-members-header";
-import { MyOrganizationMembersLoading } from "@/components/pages/(protected)/my-organization-members/my-organization-members-loading";
+import { MyOrganizationMembersLoading } from "@/components/pages/(protected)/my-organization-members/loading/my-organization-members-loading";
 import { OrganizationErrorOrNoPermission } from "@/features/organizations/components/organization-error-or-no-permission/organization-error-or-no-permission";
 import { MyOrganizationMembersNoResults } from "@/components/pages/(protected)/my-organization-members/my-organization-members-no-results";
 import { MyOrganizationMembersSort } from "@/components/pages/(protected)/my-organization-members/my-organization-members-sort";

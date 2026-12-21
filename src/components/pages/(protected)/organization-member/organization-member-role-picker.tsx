@@ -12,15 +12,15 @@ import { ErrorComponent } from "@/features/errors/components/error-component/err
 import { ErrorMessage } from "@/features/errors/components/error-message/error-message";
 
 // QUERIES
-import { fetchOrganizationRolesQuery } from "@/features/organizations/queries/fetchOrganizationRolesQuery";
+import { fetchAllOrganizationRolesQuery } from "@/features/organizations/queries/fetchAllOrganizationRolesQuery";
 import { organizationsQueryKeys } from "@/features/organizations/data/organizationsQueryKeysData";
 
 type OrganizationMemberRolePickerProps = {
     organizationId: string;
     // Checked in the list.
     currentRoleId: string;
-    // The change is being saved: the list waits.
-    isPending: boolean;
+    // The role change (updateRoleMutation) is being saved: the list is disabled and a spinner shows under it.
+    isChangingRolePending: boolean;
     // Why the last change failed (the caller's mutation.errorMessage).
     errorMessage: string | null;
     onSelectRole: (roleId: string) => void;
@@ -31,15 +31,15 @@ type OrganizationMemberRolePickerProps = {
 export function OrganizationMemberRolePicker({
     organizationId,
     currentRoleId,
-    isPending,
+    isChangingRolePending,
     errorMessage,
     onSelectRole,
 }: OrganizationMemberRolePickerProps) {
     const { t } = useTranslation();
 
     const rolesQuery = useQuery({
-        queryKey: organizationsQueryKeys.organizationRoles(organizationId),
-        queryFn: () => fetchOrganizationRolesQuery(organizationId),
+        queryKey: organizationsQueryKeys.allOrganizationRoles(organizationId),
+        queryFn: () => fetchAllOrganizationRolesQuery(organizationId),
     });
 
     if (rolesQuery.isPending) {
@@ -71,10 +71,10 @@ export function OrganizationMemberRolePicker({
                 options={roleChoiceOptions}
                 value={currentRoleId}
                 onChange={onSelectRole}
-                disabled={isPending}
+                disabled={isChangingRolePending}
             />
 
-            {isPending && <Spinner />}
+            {isChangingRolePending && <Spinner />}
 
             <ErrorMessage message={errorMessage} className="text-center" />
         </View>

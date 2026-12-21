@@ -223,3 +223,24 @@ export type FetchOrganizationRolesResponse = {
     pageSize: number;
     nextPage: number | null;
 };
+
+// The body of GET /organizations/{organizationId}/roles/all: every role, no paging.
+export type FetchAllOrganizationRolesResponse = {
+    roles: OrganizationRole[];
+};
+
+// One role with its permissions: GET /organizations/{organizationId}/roles/{roleId} (Rust's OrganizationRoleDetails).
+// The owner role's `permissions` is always empty: `isOwner` already means every permission.
+export type OrganizationRoleDetails = {
+    id: string;
+    name: string;
+    isOwner: boolean;
+    isDefault: boolean;
+    createdAt: string;
+    permissions: OrganizationPermission[];
+};
+
+// The body of POST /organizations/{organizationId}/roles: the new role's id.
+export type CreateOrganizationRoleResponse = {
+    roleId: string;
+};

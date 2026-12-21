@@ -20,6 +20,7 @@ The backend is the Rust server, a separate project. So this app has no `server/`
 - The same for libraries: everything for i18n is in `lib/i18n/`, everything for Zod in `lib/zod/`.
 - `app/` holds routes only. A screen that grows gets split into `components/pages/<route group>/<page>/`; each part imports and calls what it needs itself, so the route file stays a short list of parts.
 - The app never imports `lib/betterAuth/server/`. Only API routes (`app/api/`) do.
+- Loading placeholders (skeletons shown while something loads, `…-loading.tsx`) go in a `loading/` folder inside the folder of the components they stand in for: `components/pages/(protected)/my-organization-roles/loading/my-organization-roles-loading.tsx`, next to `my-organization-role-card.tsx` one level up.
 
 **Folders inside a feature**
 
@@ -161,7 +162,7 @@ The backend is the Rust server, a separate project. So this app has no `server/`
 - AI never writes them by hand. When a screen needs one that isn't in `src/components/ui/` yet, AI stops and tells the user which ones to add, with the CLI command: `bunx @react-native-reusables/cli@latest add <names>`. The user runs it, then AI builds on the added files.
 - Don't edit the added files for one screen's needs: style with `className` where they're used. Our own reusable components go in `components/ui/custom-components/`.
 - Form fields: `FormInput` (`components/ui/custom-components/form/`) with `error={mutation.errorMessage}`.
-- A full-screen form wraps its content in `KeyboardFormLayout` (`components/ui/custom-components/keyboard-form-layout/`), once per screen, never inside `FormInput`.
+- A full-screen form wraps its content in `KeyboardFormLayout` (`components/ui/custom-components/keyboard-form-layout/`), once per screen, never inside `FormInput`. It centers the form (short forms with a heading); edit screens pass `position="top"` so the form starts under the header.
 - Edit forms: `useFormChanges(initialValues)` (`hooks/`), never your own `useState` per field or hand-written "did it change?" checks. Save stays `disabled={!form.isDirty || mutation.isPending}`, the mutation sends only `form.changes` (with any ids next to them: `mutate({ organizationId, ...form.changes })`), and `mutate`'s `onSuccess` calls `form.reset(...)` with the saved values. Field values are `FormValue` (`components/ui/custom-components/form/formTypes.ts`).
 - Actions that need an "Are you sure?" step: `ConfirmActionButton` (`components/ui/custom-components/confirm-action-button/`). It shows the button and the `AlertDialog`; add `destructive` for hard-to-undo actions (disconnect, delete) to make both buttons red. The caller keeps the mutation and passes `isPending`, `errorMessage`, `onOpen={mutation.reset}` and `onConfirm={(close) => …}`, calling `close` in `mutate`'s `onSuccess`, or right after `mutate` when the mutation is optimistic. Never hand-build that dialog again.
 - Loading: never swap the label for "Sending...". Show `{isPending && <Spinner />}<Text>Send</Text>` (`components/ui/custom-components/spinner/`).

@@ -22,7 +22,7 @@ import { formatMonthYear } from "@/utils/formatMonthYear";
 import type { SymbolViewProps } from "expo-symbols";
 import type { OrganizationDetails } from "@/features/organizations/types/organizationsTypes";
 
-type MyOrganizationDetailsProps = {
+type MyOrganizationYouDetailsProps = {
     organization: OrganizationDetails;
 };
 
@@ -33,7 +33,7 @@ type DetailRow = {
 };
 
 // A grouped card of facts about the organization, like iOS Settings: the user's role and when it was created.
-export function MyOrganizationDetails({ organization }: MyOrganizationDetailsProps) {
+export function MyOrganizationYouDetails({ organization }: MyOrganizationYouDetailsProps) {
     const { t, i18n } = useTranslation();
 
     const theme = THEME[useColorScheme()];
@@ -41,12 +41,12 @@ export function MyOrganizationDetails({ organization }: MyOrganizationDetailsPro
     const detailRows: DetailRow[] = [
         {
             icon: { ios: "person.crop.circle", android: "account_circle" },
-            label: t("MyOrganizationPage.MyOrganizationDetails.yourRole"),
+            label: t("MyOrganizationYouPage.MyOrganizationYouDetails.yourRole"),
             value: organization.roleName,
         },
         {
             icon: { ios: "calendar", android: "calendar_today" },
-            label: t("MyOrganizationPage.MyOrganizationDetails.created"),
+            label: t("MyOrganizationYouPage.MyOrganizationYouDetails.created"),
             value: formatMonthYear(organization.createdAt, i18n.language),
         },
     ];
@@ -54,7 +54,7 @@ export function MyOrganizationDetails({ organization }: MyOrganizationDetailsPro
     return (
         <View className="gap-2">
             <Text variant="muted" className="px-1 text-xs font-medium uppercase">
-                {t("MyOrganizationPage.MyOrganizationDetails.title")}
+                {t("MyOrganizationYouPage.MyOrganizationYouDetails.title")}
             </Text>
 
             <View className="rounded-2xl border border-border bg-card px-4">

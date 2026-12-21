@@ -4,8 +4,8 @@ import { View } from "react-native";
 // COMPONENTS
 import { Skeleton } from "@/components/ui/skeleton";
 
-// Placeholder shaped like the organization page (avatar, name, slug, badge, two cards), so nothing jumps on load.
-export function MyOrganizationLoading() {
+// Placeholder shaped like the You tab (avatar, name, slug, badge, two cards), so nothing jumps on load.
+export function MyOrganizationYouLoading() {
     return (
         <View className="gap-8">
             <View className="items-center gap-4 px-6 pb-2 pt-4">

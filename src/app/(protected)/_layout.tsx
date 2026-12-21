@@ -36,6 +36,17 @@ export default function AppLayout() {
                 name="organization-members/[organizationId]/invite-member"
                 options={{ headerBackButtonDisplayMode: "minimal" }}
             />
+
+            {/* Opened from the Roles tab (its "+" and its cards), pushed over the organization the same way. Each
+            screen sets its own translated title; "<" pops back to the roles list. */}
+            <Stack.Screen
+                name="organization-roles/[organizationId]/create-role"
+                options={{ headerBackButtonDisplayMode: "minimal" }}
+            />
+            <Stack.Screen
+                name="organization-roles/[organizationId]/[roleId]"
+                options={{ headerBackButtonDisplayMode: "minimal" }}
+            />
         </Stack>
     );
 }

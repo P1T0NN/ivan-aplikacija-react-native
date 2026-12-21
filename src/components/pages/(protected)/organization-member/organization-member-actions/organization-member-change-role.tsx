@@ -65,7 +65,7 @@ export function OrganizationMemberChangeRole({
                 <OrganizationMemberRolePicker
                     organizationId={organizationId}
                     currentRoleId={member.roleId}
-                    isPending={updateRoleMutation.isPending}
+                    isChangingRolePending={updateRoleMutation.isPending}
                     errorMessage={updateRoleMutation.errorMessage}
                     onSelectRole={(roleId) => handleSelectRole(roleId, close)}
                 />

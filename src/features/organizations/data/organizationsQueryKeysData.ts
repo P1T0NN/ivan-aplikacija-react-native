@@ -27,9 +27,22 @@ export const organizationsQueryKeys = {
     organizationJoinCode: (organizationId: string) =>
         [...organizationsQueryKeys.organization(organizationId), "join-code"] as const,
 
-    // Every role of one organization (fetchOrganizationRolesQuery), for the "Change role" picker.
+    // One organization's roles: the picker's list, every page of the Roles tab and each role's page. Under
+    // organization(id), so a role change (which mutations refresh through organization(id)) refreshes all of them.
     organizationRoles: (organizationId: string) =>
         [...organizationsQueryKeys.organization(organizationId), "roles"] as const,
+
+    // Every role at once (fetchAllOrganizationRolesQuery), for the "Change role" picker.
+    allOrganizationRoles: (organizationId: string) =>
+        [...organizationsQueryKeys.organizationRoles(organizationId), "all"] as const,
+
+    // One page of the Roles tab (fetchOrganizationRolesQuery).
+    organizationRolesPage: (organizationId: string, page: number) =>
+        [...organizationsQueryKeys.organizationRoles(organizationId), { page }] as const,
+
+    // One role with its permissions (fetchOrganizationRoleQuery).
+    organizationRole: (organizationId: string, roleId: string) =>
+        [...organizationsQueryKeys.organizationRoles(organizationId), "detail", roleId] as const,
 
     // One member's page (fetchOrganizationMemberQuery). Under organizationMembers(id), so refreshing the members
     // after a change (role, removal) refreshes this page too.

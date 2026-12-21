@@ -26,8 +26,9 @@ import { hasOrganizationPermission } from "@/features/organizations/utils/hasOrg
 // The organization's Settings tab. Each part shows only when Rust would allow it, so nothing leads to a 403:
 // - Name and join code: edit_organization (Rust guards the join code with the same permission).
 // - Delete organization: the owner only.
-// A role with neither sees "no access" instead of an empty screen. The organization query is already loaded by the
-// layout, so this is no extra request.
+// The layout hides this tab from a role with neither; if the screen is reached anyway (e.g. the role changed while it
+// was open), it says "no access" instead of an empty screen. The organization query is already loaded by the layout,
+// so this is no extra request.
 export default function MyOrganizationSettingsPage() {
     const { t } = useTranslation();
 
