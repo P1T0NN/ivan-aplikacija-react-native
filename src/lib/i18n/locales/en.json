@@ -56,7 +56,8 @@
             "or": "or"
         },
         "LogoutButton": {
-            "label": "Sign out"
+            "label": "Sign out",
+            "signedOut": "Signed out"
         },
         "GoogleSignInButton": {
             "continueWithGoogle": "Continue with Google",
@@ -68,6 +69,35 @@
             "codePlaceholder": "000000",
             "sendNewCode": "Send a new code",
             "useDifferentEmail": "Use a different email"
+        },
+        "ConnectGoogleButton": {
+            "connect": "Connect",
+            "connected": "Google connected"
+        },
+        "DisconnectGoogleButton": {
+            "disconnect": "Disconnect",
+            "disconnected": "Google disconnected",
+            "confirmTitle": "Disconnect Google?",
+            "confirmDescription": "You won't be able to sign in with Google anymore. You can still sign in with a code sent to your email, and connect Google again at any time."
+        },
+        "RevokeMySessionButton": {
+            "signOut": "Sign out",
+            "confirmTitle": "Sign out of {{device}}?",
+            "confirmDescription": "{{device}} will need to sign in again. It can take up to {{minutes}} minutes before it notices.",
+            "signedOut": "Device signed out"
+        },
+        "RevokeMyOtherSessionsButton": {
+            "signOutOthers": "Sign out of all other devices",
+            "confirmTitle": "Sign out of all other devices?",
+            "confirmDescription": "Every device except this one will need to sign in again. It can take up to {{minutes}} minutes before they notice.",
+            "signedOut": "Signed out of all other devices"
+        },
+        "UserSessionItem": {
+            "thisDevice": "This device",
+            "unknownIp": "Unknown IP",
+            "nativeApp": "{{platform}} app",
+            "browserOnPlatform": "{{browser}} on {{platform}}",
+            "unknownDevice": "Unknown device"
         }
     },
     "OrganizationsFeature": {
@@ -106,7 +136,9 @@
     "ProfileLayout": {
         "profile": "Profile",
         "editProfile": "Edit profile",
-        "deleteAccount": "Delete account"
+        "deleteAccount": "Delete account",
+        "signInMethods": "Sign-in methods",
+        "devices": "Devices"
     },
     "OrganizationsData": {
         "viewMembers": "See members",
@@ -512,33 +544,69 @@
             "accountDeleted": "Your account was deleted"
         }
     },
+    "ProfileDevicesPage": {
+        "ProfileDevicesList": {
+            "thisDevice": "This device",
+            "otherDevices": "Other devices",
+            "noOtherDevices": "You're not signed in on any other device."
+        }
+    },
     "ProfileEditProfilePage": {
         "ProfileEditProfilePhoto": {
-            "title": "Photo",
-            "noPhoto": "No photo. Your initials show instead.",
             "removePhoto": "Remove photo",
             "removePhotoTitle": "Remove your photo?",
             "removePhotoDescription": "Your initials will show instead. You can't add a photo back in the app yet.",
             "photoRemoved": "Photo removed"
         },
         "ProfileEditForm": {
-            "nameLabel": "Your name",
-            "save": "Save",
+            "nameLabel": "Name",
+            "namePlaceholder": "Your name",
+            "emailLabel": "Email",
+            "emailFooter": "You sign in with this email, so it can't be changed here.",
             "nameSaved": "Name saved"
         }
     },
     "ProfilePage": {
-        "edit": "Edit",
-        "editProfile": "Edit profile",
-        "ProfileLanguage": {
-            "title": "Language",
-            "changeLanguage": "Language: {{language}}. Change"
+        "ProfileHeader": {
+            "editProfile": "Edit profile",
+            "verified": "Verified"
         },
-        "ProfileSignOut": {
-            "title": "Account"
+        "ProfileAccount": {
+            "title": "Account",
+            "signInMethods": "Sign-in methods",
+            "devices": "Devices"
+        },
+        "ProfilePreferences": {
+            "title": "Preferences"
+        },
+        "ProfileAppearance": {
+            "title": "Appearance",
+            "system": "System",
+            "light": "Light",
+            "dark": "Dark"
+        },
+        "ProfileLanguage": {
+            "title": "Language"
+        },
+        "ProfileSupport": {
+            "title": "Support",
+            "helpContact": "Help & contact",
+            "privacyPolicy": "Privacy policy",
+            "termsOfService": "Terms of service",
+            "version": "Version"
         },
         "ProfileDangerZone": {
             "deleteAccount": "Delete account"
+        }
+    },
+    "ProfileSignInMethodsPage": {
+        "ProfileSignInMethodsList": {
+            "emailCode": "Email code",
+            "alwaysOn": "Always on",
+            "google": "Google",
+            "connected": "Connected",
+            "notConnected": "Not connected",
+            "safetyNote": "You can always sign in with a code sent to your email, so disconnecting Google never locks you out."
         }
     },
     "RegisterPage": {

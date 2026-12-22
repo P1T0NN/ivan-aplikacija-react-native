@@ -10,6 +10,7 @@ import { useAppMutation } from "@/lib/tanstackQuery/useAppMutation";
 import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
 import { Spinner } from "@/components/ui/custom-components/spinner/spinner";
+import { ErrorMessage } from "@/features/errors/components/error-message/error-message";
 
 // HOOKS
 import { useColorScheme } from "@/hooks/useColorScheme";
@@ -17,17 +18,16 @@ import { useColorScheme } from "@/hooks/useColorScheme";
 // MUTATIONS
 import { signOut } from "@/features/auth/mutations/signOut";
 
-// Signs the user out. A failure (e.g. no connection) shows as a toast, and the user stays signed in.
-// An outline button in red (border, icon and text) so it's clearly "sign out", but not filled red like a destructive
-// action: nothing is lost, the user can sign back in.
+// Signs the user out; the root layout then swaps to the login screen. A failure (e.g. no connection) shows under the
+// button, and the user stays signed in. An outline button in red (border, icon and text), but not
+// filled red like a destructive action: nothing is lost, the user can sign back in.
 export function LogoutButton() {
     const { t } = useTranslation();
 
     const theme = THEME[useColorScheme()];
 
     const signOutMutation = useAppMutation(signOut, {
-        // The root layout swaps to the login screen once the session is gone: that is the feedback.
-        successMessage: null,
+        successMessage: t("AuthFeature.LogoutButton.signedOut"),
     });
 
     const handleSignOut = () => {
@@ -35,22 +35,27 @@ export function LogoutButton() {
     };
 
     return (
-        <Button
-            variant="outline"
-            className="border-destructive/50 active:bg-destructive/10"
-            disabled={signOutMutation.isPending}
-            onPress={handleSignOut}
-        >
-            {signOutMutation.isPending ? (
-                <Spinner className="text-destructive" />
-            ) : (
-                <SymbolView
-                    name={{ ios: "rectangle.portrait.and.arrow.right", android: "logout" }}
-                    size={16}
-                    tintColor={theme.destructive}
-                />
-            )}
-            <Text className="text-destructive">{t("AuthFeature.LogoutButton.label")}</Text>
-        </Button>
+        <>
+            {/* dark: too, because the outline variant sets its own dark colors. */}
+            <Button
+                variant="outline"
+                className="border-destructive/50 active:bg-destructive/10 dark:border-destructive/50 dark:active:bg-destructive/10"
+                disabled={signOutMutation.isPending}
+                onPress={handleSignOut}
+            >
+                {signOutMutation.isPending ? (
+                    <Spinner className="text-destructive" />
+                ) : (
+                    <SymbolView
+                        name={{ ios: "rectangle.portrait.and.arrow.right", android: "logout" }}
+                        size={16}
+                        tintColor={theme.destructive}
+                    />
+                )}
+                <Text className="text-destructive">{t("AuthFeature.LogoutButton.label")}</Text>
+            </Button>
+
+            <ErrorMessage message={signOutMutation.errorMessage} />
+        </>
     );
 }

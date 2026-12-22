@@ -10,7 +10,7 @@ type OrganizationMemberAvatarProps = {
     name: string;
     // Their profile picture URL; null shows the initials.
     image: string | null;
-    // "default" in lists (44pt), "large" at the top of a member's own page (96pt).
+    // "default" in lists (44pt), "medium" on the Profile card (64pt), "large" at the top of a member's own page (96pt).
     size?: keyof typeof MEMBER_AVATAR_SIZE_CLASSES;
     className?: string;
 };
@@ -18,6 +18,7 @@ type OrganizationMemberAvatarProps = {
 // The circle and its initials grow together, so the letters keep the same share of the circle.
 const MEMBER_AVATAR_SIZE_CLASSES = {
     default: { avatar: "size-11", initials: "text-sm" },
+    medium: { avatar: "size-16", initials: "text-base" },
     large: { avatar: "size-24", initials: "text-3xl" },
 };
 

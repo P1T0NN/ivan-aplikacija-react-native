@@ -10,7 +10,8 @@ import { KeyboardFormLayout } from "@/components/ui/custom-components/keyboard-f
 import { ProfileEditForm } from "@/components/pages/(protected)/profile-edit-profile/profile-edit-form";
 import { ProfileEditProfilePhoto } from "@/components/pages/(protected)/profile-edit-profile/profile-edit-profile-photo";
 
-// Edit Profile, pushed from "Edit" on the Profile tab: the photo (remove it; adding one comes later) and the name.
+// Edit Profile, pushed from the card on the Profile tab: the photo (remove it; adding one comes later), the name, and
+// the email (read-only).
 // Saving the name goes back to Profile, which already shows it (Better Auth refreshes the session).
 export default function ProfileEditProfilePage() {
     const { data: session } = authClient.useSession();
@@ -31,7 +32,7 @@ export default function ProfileEditProfilePage() {
     return (
         <KeyboardFormLayout position="top">
             <ProfileEditProfilePhoto name={user.name} image={userImage} />
-            <ProfileEditForm name={user.name} />
+            <ProfileEditForm name={user.name} email={user.email} />
         </KeyboardFormLayout>
     );
 }

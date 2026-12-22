@@ -9,11 +9,10 @@ import { useTranslation } from "react-i18next";
 import { useAppMutation } from "@/lib/tanstackQuery/useAppMutation";
 
 // COMPONENTS
-import { Button } from "@/components/ui/button";
-import { Text } from "@/components/ui/text";
 import { FormInput } from "@/components/ui/custom-components/form/form-input";
-import { Spinner } from "@/components/ui/custom-components/spinner/spinner";
 import { HeaderSubmitButton } from "@/components/ui/custom-components/header-submit-button/header-submit-button";
+import { ListRow } from "@/components/ui/custom-components/list-row/list-row";
+import { SectionCard } from "@/components/ui/custom-components/section-card/section-card";
 
 // HOOKS
 import { useFormChanges } from "@/hooks/useFormChanges";
@@ -24,12 +23,13 @@ import { updateProfileName } from "@/features/profile/mutations/updateProfileNam
 type ProfileEditFormProps = {
     // The name in the session now.
     name: string;
+    email: string;
 };
 
-// The Edit Profile form: for now the name field, and Save, disabled until something changed. More fields join it
-// here later. Saving goes back to Profile, which shows the new name (the session refreshes); member lists show it
+// The Edit Profile form: the name field, the email (read-only: it's how the user signs in), and Save in the header
+// only, disabled until something changed. Saving goes back to Profile, which shows the new name (the session refreshes); member lists show it
 // after their refetch.
-export function ProfileEditForm({ name }: ProfileEditFormProps) {
+export function ProfileEditForm({ name, email }: ProfileEditFormProps) {
     const { t } = useTranslation();
 
     const form = useFormChanges({ name });
@@ -40,7 +40,6 @@ export function ProfileEditForm({ name }: ProfileEditFormProps) {
         onSuccess: () => router.back(),
     });
 
-    // Shared by the Save at the bottom and the one in the header (HeaderSubmitButton).
     const isSubmitDisabled = !form.isDirty || updateProfileNameMutation.isPending;
 
     const handleNameChange = (nextName: string) => {
@@ -55,7 +54,7 @@ export function ProfileEditForm({ name }: ProfileEditFormProps) {
     };
 
     return (
-        <View className="gap-4">
+        <View className="gap-6">
             <HeaderSubmitButton action="save" disabled={isSubmitDisabled} onPress={handleSaveName} />
 
             <FormInput
@@ -63,6 +62,7 @@ export function ProfileEditForm({ name }: ProfileEditFormProps) {
                 error={updateProfileNameMutation.fieldErrors.name}
                 value={form.values.name}
                 onChangeText={handleNameChange}
+                placeholder={t("ProfileEditProfilePage.ProfileEditForm.namePlaceholder")}
                 autoCapitalize="words"
                 autoComplete="name"
                 maxLength={100}
@@ -71,14 +71,13 @@ export function ProfileEditForm({ name }: ProfileEditFormProps) {
                 onSubmitEditing={handleSaveName}
             />
 
-            <Button
-                size="lg"
-                disabled={isSubmitDisabled}
-                onPress={handleSaveName}
-            >
-                {updateProfileNameMutation.isPending && <Spinner />}
-                <Text>{t("ProfileEditProfilePage.ProfileEditForm.save")}</Text>
-            </Button>
+            <SectionCard footer={t("ProfileEditProfilePage.ProfileEditForm.emailFooter")}>
+                <ListRow
+                    label={t("ProfileEditProfilePage.ProfileEditForm.emailLabel")}
+                    icon={{ ios: "envelope", android: "mail" }}
+                    value={email}
+                />
+            </SectionCard>
         </View>
     );
 }

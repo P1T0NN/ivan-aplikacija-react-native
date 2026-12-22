@@ -3,14 +3,18 @@ import { View } from "react-native";
 
 // COMPONENTS
 import { Skeleton } from "@/components/ui/skeleton";
+import { SectionCard } from "@/components/ui/custom-components/section-card/section-card";
 
-// Placeholder shaped like ProfileHeader (large avatar, name, email), while the session loads.
+// Placeholder shaped like ProfileHeader (avatar, name, email), while the session loads.
 export function ProfileHeaderLoading() {
     return (
-        <View className="items-center gap-4 px-6">
-            <Skeleton className="size-24 rounded-full" />
-            <Skeleton className="h-6 w-40" />
-            <Skeleton className="h-4 w-52" />
-        </View>
+        <SectionCard className="flex-row items-center gap-4 p-4">
+            <Skeleton className="size-16 rounded-full" />
+
+            <View className="flex-1 gap-2">
+                <Skeleton className="h-5 w-32" />
+                <Skeleton className="h-4 w-44" />
+            </View>
+        </SectionCard>
     );
 }

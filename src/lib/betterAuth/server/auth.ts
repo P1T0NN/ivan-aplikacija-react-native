@@ -35,7 +35,29 @@ export const auth = betterAuth({
         google: {
             clientId: process.env.GOOGLE_CLIENT_ID as string,
             clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
+            // Ask which Google account every time, so connecting one on Profile never silently picks the last used.
+            prompt: "select_account",
         },
+    },
+
+    account: {
+        accountLinking: {
+            // SYSTEM DESIGN: a signed-in user may connect a Google account with another email than theirs (Profile →
+            // Sign-in methods), then sign in with it. Linking needs both their session and that Google account, and
+            // Better Auth refuses one that another user already has. Remove this to require the same email.
+            allowDifferentEmails: true,
+            // Signing in with a code has no account row, so Google is usually the only one, and Better Auth refuses
+            // to disconnect the last one. Safe here: a code to their email always works.
+            allowUnlinkingAll: true,
+        },
+    },
+
+    session: {
+        // SYSTEM DESIGN: Better Auth only lists devices and disconnects accounts for sessions younger than a day
+        // (SESSION_NOT_FRESH), but phone users stay signed in for weeks, so Devices and Disconnect would stop working
+        // on day two. 0 turns that age check off. The cost: someone holding a stolen, older session can use those too.
+        // Accepted because they are already signed in as the user by then. Remove it to require a recent sign-in.
+        freshAge: 0,
     },
 
     plugins: [

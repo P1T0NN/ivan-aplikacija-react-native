@@ -29,9 +29,16 @@ import { AnimatedSplashOverlay } from "@/components/expo-components/animated-ico
 // HOOKS
 import { useColorScheme } from "@/hooks/useColorScheme";
 
+// UTILS
+import { applyAppearance } from "@/features/appearance/utils/applyAppearance";
+import { getSavedAppearance } from "@/features/appearance/utils/getSavedAppearance";
+
 // The native splash stays up until the session and fonts are ready (AnimatedSplashOverlay hides it),
 // so a signed-in user never sees the login screen flash.
 SplashScreen.preventAutoHideAsync();
+
+// Before the first render, so a dark pick never flashes light.
+applyAppearance(getSavedAppearance());
 
 export default function RootLayout() {
     const colorScheme = useColorScheme();
