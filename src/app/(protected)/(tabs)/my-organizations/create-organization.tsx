@@ -25,22 +25,36 @@ import { HeaderSubmitButton } from "@/components/ui/custom-components/header-sub
 import { createOrganization } from "@/features/organizations/mutations/createOrganization";
 
 // CONFIG
-import { DEFAULT_ORGANIZATION_CURRENCY, ORGANIZATION_CURRENCIES } from "@/features/organizations/config";
+import {
+    DEFAULT_ORGANIZATION_CURRENCY,
+    ORGANIZATION_CURRENCIES,
+    ORGANIZATION_TIME_ZONES,
+} from "@/features/organizations/config";
+
+// UTILS
+import { getPhoneOrganizationTimeZone } from "@/features/organizations/utils/getPhoneOrganizationTimeZone";
 
 // TYPES
-import type { OrganizationCurrency } from "@/features/organizations/types/organizationsTypes";
+import type { OrganizationCurrency, OrganizationTimeZone } from "@/features/organizations/types/organizationsTypes";
 
-// Create an organization: its name, and the currency it records sales in. The user becomes its owner; on success the
-// list refreshes and the screen goes back to it, where the new organization already shows.
+// Create an organization: its name, the currency it records sales in, and the time zone its months follow. The user
+// becomes its owner; on success the list refreshes and the screen goes back to it, where the new organization already
+// shows.
 export default function MyOrganizationsCreateOrganizationPage() {
     const { t } = useTranslation();
 
     const [name, setName] = useState("");
     const [currency, setCurrency] = useState<OrganizationCurrency>(DEFAULT_ORGANIZATION_CURRENCY);
+    const [timeZone, setTimeZone] = useState<OrganizationTimeZone>(getPhoneOrganizationTimeZone);
 
     const currencyOptions = ORGANIZATION_CURRENCIES.map((currencyOption) => ({
         value: currencyOption,
         label: t(`OrganizationsData.${currencyOption}`),
+    }));
+
+    const timeZoneOptions = ORGANIZATION_TIME_ZONES.map((timeZoneOption) => ({
+        value: timeZoneOption,
+        label: t(`OrganizationsData.${timeZoneOption}`),
     }));
 
     const createOrganizationMutation = useAppMutation(createOrganization, {
@@ -51,7 +65,10 @@ export default function MyOrganizationsCreateOrganizationPage() {
     const isSubmitDisabled = createOrganizationMutation.isPending;
 
     const handleCreateOrganization = () => {
-        createOrganizationMutation.mutate({ name, currency }, { onSuccess: () => router.back() });
+        createOrganizationMutation.mutate(
+            { name, currency, timeZone },
+            { onSuccess: () => router.back() },
+        );
     };
 
     return (
@@ -94,6 +111,21 @@ export default function MyOrganizationsCreateOrganizationPage() {
 
                     <Text variant="muted">
                         {t("MyOrganizationsCreateOrganizationPage.currencyDescription")}
+                    </Text>
+                </View>
+
+                <View className="gap-2">
+                    <FormSelect
+                        label={t("MyOrganizationsCreateOrganizationPage.timeZoneLabel")}
+                        error={createOrganizationMutation.fieldErrors.timeZone}
+                        options={timeZoneOptions}
+                        value={timeZone}
+                        onChange={setTimeZone}
+                        disabled={createOrganizationMutation.isPending}
+                    />
+
+                    <Text variant="muted">
+                        {t("MyOrganizationsCreateOrganizationPage.timeZoneDescription")}
                     </Text>
                 </View>
 

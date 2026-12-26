@@ -36,6 +36,7 @@ export function fetchSalesForMemberQuery(
     ).match(
         (salesResponse) => ({
             ...toOffsetPaginatedResult(salesResponse.sales, page, salesResponse),
+            filters,
             memberName: salesResponse.memberName,
             totalAmount: salesResponse.totalAmount,
             previousTotal: salesResponse.previousTotal,

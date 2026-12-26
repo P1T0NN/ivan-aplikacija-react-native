@@ -9,8 +9,8 @@ import { RecordSaleButton } from "@/features/sales/components/record-sale-button
 // HOOKS
 import { useCurrentOrganization } from "@/features/organizations/hooks/useCurrentOrganization";
 
-// The organization's Home tab: which organization it is, "Record a sale" first because it's what most people open it for, and
-// how the sales are going. What the user's role lets them do is in Settings (settings.tsx).
+// The organization's Home tab: which organization it is, "Record a sale" first because it's what most people open it for, then
+// how the sales are going, with the teams' leaderboard between them. What the user's role lets them do is in Settings (settings.tsx).
 export default function OrganizationPage() {
     const { id: organizationId } = useCurrentOrganization();
 

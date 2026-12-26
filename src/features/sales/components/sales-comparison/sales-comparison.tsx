@@ -59,7 +59,7 @@ export function SalesComparison({ sales, period }: SalesComparisonProps) {
 
     return (
         <View className="flex-row flex-wrap items-center gap-2">
-            {/* On the app's background, so green and red stay readable on Home's colored card too. */}
+            {/* On the app's background, so green and red stay readable on the colored card too. */}
             <View className="rounded-full border border-border bg-background px-2 py-0.5">
                 <Text
                     className={cn(

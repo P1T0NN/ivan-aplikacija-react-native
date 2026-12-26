@@ -51,7 +51,7 @@ export function OrganizationMemberSalesHeader({
 
             <SalesTotalCard
                 query={query}
-                period={filters.period}
+                filters={filters}
                 canClear={canClear}
                 onClear={handleClear}
             />

@@ -173,9 +173,11 @@
             "custom": "Custom",
             "pickCustomPeriod": "Pick a period"
         },
-        "SalesSummaryCard": {
-            "saleCount_one": "{{count}} sale",
-            "saleCount_other": "{{count}} sales"
+        "SalesHighlightStats": {
+            "sales_one": "sale",
+            "sales_other": "sales",
+            "average": "average sale",
+            "noSales": "No sales in the last 30 days."
         },
         "SalesTeamFilter": {
             "team": "Team",
@@ -201,6 +203,86 @@
             "title": "No sales in this period",
             "description": "Pick a longer period to see older sales.",
             "descriptionWithTeam": "Pick a longer period, or all teams."
+        }
+    },
+    "LeaderboardsFeature": {
+        "LeaderboardAwardCard": {
+            "title": "You won!",
+            "teamTitle": "{{teamName}} won!",
+            "placeInLeaderboard": "#{{place}} in {{name}}",
+            "monthAndOrganization": "{{month}} · {{organization}}",
+            "yourPrize": "Your prize",
+            "wonWithMoney": "You sold for {{amount}}. Great work!",
+            "wonWithSales_one": "You made {{count}} sale. Great work!",
+            "wonWithSales_other": "You made {{count}} sales. Great work!",
+            "teamWonWithMoney": "Your team sold for {{amount}}. Great work!",
+            "teamWonWithSales_one": "Your team made {{count}} sale. Great work!",
+            "teamWonWithSales_other": "Your team made {{count}} sales. Great work!",
+            "nextPrize": "See your next prize",
+            "close": "Awesome!"
+        },
+        "LeaderboardContenderYoursBadge": {
+            "yourTeam": "Your team"
+        },
+        "LeaderboardForm": {
+            "nameLabel": "Name",
+            "nameHint": "The word \"Leaderboard\" is added after it.",
+            "metricLabel": "Rank by",
+            "metricHint": "Decides who is first and wins the prize. Past months are ranked by it too.",
+            "prizeLabel": "Prize for first place (optional)",
+            "prizePlaceholder": "e.g. A day off",
+            "save": "Save",
+            "memberPrizeHint": "For whoever is first when the month ends. Leave it blank for no prize.",
+            "teamPrizeHint": "For the lead of the team that's first when the month ends. Leave it blank for no prize."
+        },
+        "LeaderboardList": {
+            "memberOne": "member",
+            "memberOther": "members",
+            "teamOne": "team",
+            "teamOther": "teams"
+        },
+        "LeaderboardYourPlaces": {
+            "yourPlace": "Your place",
+            "ofMembers_one": "of {{count}} member",
+            "ofMembers_other": "of {{count}} members",
+            "yourTeamOfTeams_one": "Your team · of {{count}} team",
+            "yourTeamOfTeams_other": "Your team · of {{count}} teams",
+            "noSales": "No sales"
+        },
+        "LeaderboardPrize": {
+            "title": "Prize for first place",
+            "memberMoney": "Goes to whoever sells for the most money this month.",
+            "memberSales": "Goes to whoever records the most sales this month.",
+            "teamMoney": "Goes to the lead of the team that sells for the most money this month.",
+            "teamSales": "Goes to the lead of the team that records the most sales this month."
+        },
+        "LeaderboardWinners": {
+            "title_one": "Winner",
+            "title_other": "Winners"
+        },
+        "LeaderboardWinnerRow": {
+            "wonPrize": "Won: {{prize}}",
+            "ledBy": "Led by {{leadName}}"
+        },
+        "LeaderboardPodium": {
+            "daysLeft_one": "{{count}} day left",
+            "daysLeft_other": "{{count}} days left",
+            "finalRanking": "Final ranking",
+            "noSalesYet": "No sales yet. First place is up for grabs!",
+            "noSales": "No one sold anything this month."
+        },
+        "LeaderboardPodiumPlace": {
+            "place": "#{{rank}}: {{name}}, {{score}}"
+        },
+        "LeaderboardMonthButton": {
+            "title": "Month",
+            "showMonth": "Month: {{month}}"
+        },
+        "LeaderboardEmpty": {
+            "memberTitle": "No one to rank",
+            "memberDescription": "The team's members show up here.",
+            "teamTitle": "No teams to rank",
+            "teamDescription": "When the owner creates a team, it shows up here."
         }
     },
     "AppTabs": {
@@ -248,7 +330,44 @@
         "permissionGroupSales": "Sales",
         "permissionGroupOrganization": "Organization",
         "USD": "US dollar (USD)",
-        "EUR": "Euro (EUR)"
+        "EUR": "Euro (EUR)",
+        "Pacific/Honolulu": "Honolulu (US Hawaii)",
+        "America/Anchorage": "Anchorage (US Alaska)",
+        "America/Los_Angeles": "Los Angeles (US Pacific)",
+        "America/Denver": "Denver (US Mountain)",
+        "America/Chicago": "Chicago (US Central)",
+        "America/Mexico_City": "Mexico City, Mexico",
+        "America/New_York": "New York (US Eastern)",
+        "America/Bogota": "Bogotá, Colombia",
+        "America/Halifax": "Halifax, Canada",
+        "America/Sao_Paulo": "São Paulo, Brazil",
+        "America/Argentina/Buenos_Aires": "Buenos Aires, Argentina",
+        "Europe/London": "London, United Kingdom",
+        "Europe/Lisbon": "Lisbon, Portugal",
+        "Europe/Madrid": "Madrid, Spain",
+        "Europe/Paris": "Paris, France",
+        "Europe/Rome": "Rome, Italy",
+        "Europe/Berlin": "Berlin, Germany",
+        "Europe/Belgrade": "Belgrade, Serbia",
+        "Europe/Athens": "Athens, Greece",
+        "Europe/Istanbul": "Istanbul, Türkiye",
+        "Europe/Moscow": "Moscow, Russia",
+        "Africa/Lagos": "Lagos, Nigeria",
+        "Africa/Johannesburg": "Johannesburg, South Africa",
+        "Africa/Cairo": "Cairo, Egypt",
+        "Africa/Nairobi": "Nairobi, Kenya",
+        "Asia/Riyadh": "Riyadh, Saudi Arabia",
+        "Asia/Dubai": "Dubai, United Arab Emirates",
+        "Asia/Karachi": "Karachi, Pakistan",
+        "Asia/Kolkata": "Kolkata, India",
+        "Asia/Dhaka": "Dhaka, Bangladesh",
+        "Asia/Bangkok": "Bangkok, Thailand",
+        "Asia/Singapore": "Singapore",
+        "Asia/Shanghai": "Shanghai, China",
+        "Asia/Tokyo": "Tokyo, Japan",
+        "Australia/Perth": "Perth, Australia",
+        "Australia/Sydney": "Sydney, Australia",
+        "Pacific/Auckland": "Auckland, New Zealand"
     },
     "SalesData": {
         "fieldTypeAny": "Anything",
@@ -265,6 +384,12 @@
         "sortByOldest": "Oldest",
         "sortByHighestAmount": "Highest amount",
         "sortByLowestAmount": "Lowest amount"
+    },
+    "LeaderboardsData": {
+        "money": "Money",
+        "sales": "Number of sales",
+        "saleCount_one": "{{count}} sale",
+        "saleCount_other": "{{count}} sales"
     },
     "HomePage": {
         "title": "Home",
@@ -330,6 +455,8 @@
         "namePlaceholder": "Acme Labs",
         "currencyLabel": "Currency",
         "currencyDescription": "Every sale is recorded in this currency. It can't be changed later.",
+        "timeZoneLabel": "Time zone",
+        "timeZoneDescription": "Decides when each month starts and ends, for all members. If your city isn't listed, pick one with the same time. It can't be changed later.",
         "createOrganization": "Create organization",
         "organizationCreated": "Organization created"
     },
@@ -387,6 +514,20 @@
         "joinCodePlaceholder": "K7QM4XPA",
         "sendJoinRequest": "Send join request",
         "joinRequestSent": "Request sent. The organization shows up here once the owner accepts it."
+    },
+    "OrganizationLeaderboardPage": {
+        "title": "{{name}} Leaderboard",
+        "titleWithoutName": "Teams leaderboard",
+        "edit": "Edit",
+        "editLeaderboard": "Edit leaderboard"
+    },
+    "OrganizationLeaderboardEditLeaderboardPage": {
+        "title": "Edit leaderboard",
+        "noPermissionTitle": "You can't edit this leaderboard",
+        "noPermissionDescription": "Only the organization's owner can edit it.",
+        "OrganizationLeaderboardEditLeaderboardForm": {
+            "leaderboardSaved": "Leaderboard saved"
+        }
     },
     "OrganizationMemberPage": {
         "OrganizationMemberDetails": {
@@ -540,11 +681,7 @@
             "title": "Your sales"
         },
         "OrganizationHomeSalesHero": {
-            "period": "Last 30 days",
-            "sales_one": "sale",
-            "sales_other": "sales",
-            "average": "average sale",
-            "noSales": "No sales yet. The first one shows up here."
+            "period": "Last 30 days"
         },
         "OrganizationHomeSalesChart": {
             "today": "Today"
@@ -555,6 +692,10 @@
         },
         "OrganizationHomeLatestSaleRow": {
             "noTeam": "No team"
+        },
+        "OrganizationHomeLeaderboardCard": {
+            "title": "Teams Leaderboard",
+            "description": "See which team sold the most each month."
         }
     },
     "OrganizationRolePage": {
@@ -668,7 +809,8 @@
         "OrganizationSettingsDetails": {
             "title": "Details",
             "name": "Name",
-            "link": "Link"
+            "link": "Link",
+            "timeZone": "Time zone"
         },
         "OrganizationSettingsJoinCode": {
             "title": "Join code",
@@ -743,6 +885,12 @@
             "everyoneAddedDescription": "There's no one left in the organization to add."
         }
     },
+    "OrganizationTeamLeaderboardPage": {
+        "title": "{{name}} Leaderboard",
+        "titleWithoutName": "Team leaderboard",
+        "edit": "Edit",
+        "editLeaderboard": "Edit leaderboard"
+    },
     "OrganizationTeamMembersPage": {
         "title": "Team members",
         "addMembers": "Add members",
@@ -778,6 +926,10 @@
     "OrganizationTeamPage": {
         "edit": "Edit",
         "editTeam": "Edit team",
+        "OrganizationTeamLeaderboardCard": {
+            "title": "Check Team Leaderboard",
+            "description": "See who sold the most each month, and your own place."
+        },
         "OrganizationTeamLinks": {
             "viewMembers": "View all Team Members",
             "settings": "Team settings"
@@ -848,6 +1000,14 @@
             "descriptionPlaceholder": "What is this team for?",
             "save": "Save",
             "teamSaved": "Team saved"
+        }
+    },
+    "OrganizationTeamEditLeaderboardPage": {
+        "title": "Edit leaderboard",
+        "noPermissionTitle": "You can't edit this leaderboard",
+        "noPermissionDescription": "Only the team's lead or the organization's owner can edit it.",
+        "OrganizationTeamEditLeaderboardForm": {
+            "leaderboardSaved": "Leaderboard saved"
         }
     },
     "OrganizationTeamsCreateTeamPage": {

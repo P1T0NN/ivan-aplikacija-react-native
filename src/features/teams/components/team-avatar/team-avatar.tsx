@@ -19,12 +19,13 @@ type TeamAvatarProps = {
     // Picks the color, so a team keeps the same one everywhere and after a rename.
     teamId: string;
     name: string;
-    // "cardSide" fills the left side of a team's card from top to bottom (the card is a row that clips its corners),
-    // "large" is a rounded square at the top of the team's page (64pt).
+    // "default" in lists and on a podium (44pt), "cardSide" fills the left side of a team's card from top to bottom (the card is a row that clips its corners),
+    // "large" is a rounded square at the top of the team's page and for the first team on a podium (64pt).
     size: keyof typeof TEAM_AVATAR_SIZE_CLASSES;
 };
 
 const TEAM_AVATAR_SIZE_CLASSES = {
+    default: { avatar: "size-11 rounded-xl", initials: "text-sm" },
     cardSide: { avatar: "w-20 self-stretch", initials: "text-2xl" },
     large: { avatar: "size-16 rounded-2xl", initials: "text-2xl" },
 };

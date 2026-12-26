@@ -1,9 +1,12 @@
 // TYPES
-import type { ORGANIZATION_CURRENCIES } from "@/features/organizations/config";
+import type { ORGANIZATION_CURRENCIES, ORGANIZATION_TIME_ZONES } from "@/features/organizations/config";
 import type { OffsetPaginatedResult } from "@/features/pagination/types/paginationTypes";
 
 // The currency an organization records its sales in, picked when it's created.
 export type OrganizationCurrency = (typeof ORGANIZATION_CURRENCIES)[number];
+
+// The time zone an organization's months start and end in, the same for all its members, picked when it's created.
+export type OrganizationTimeZone = (typeof ORGANIZATION_TIME_ZONES)[number];
 
 // One item of GET /organizations: an organization plus the signed-in user's role in it.
 // Matches the Rust server's MyOrganization. Dates arrive as ISO 8601 strings.
@@ -41,6 +44,7 @@ export type OrganizationDetails = {
     name: string;
     slug: string;
     currency: OrganizationCurrency;
+    timeZone: OrganizationTimeZone;
     createdAt: string;
     roleId: string;
     roleName: string;

@@ -5,6 +5,7 @@ import { View } from "react-native";
 import { SymbolView } from "expo-symbols";
 
 // LIBRARIES
+import { hashKey } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { THEME } from "@/lib/theme";
 
@@ -12,86 +13,88 @@ import { THEME } from "@/lib/theme";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Text } from "@/components/ui/text";
-import { SalesComparison } from "@/features/sales/components/sales-comparison/sales-comparison";
+import { SalesHighlightAmount } from "@/features/sales/components/sales-highlight-card/sales-highlight-amount";
+import { SalesHighlightCard } from "@/features/sales/components/sales-highlight-card/sales-highlight-card";
 
 // HOOKS
 import { useColorScheme } from "@/hooks/useColorScheme";
-import { useCurrentOrganization } from "@/features/organizations/hooks/useCurrentOrganization";
 
 // UTILS
 import { getSalesPeriodRange } from "@/features/sales/utils/getSalesPeriodRange";
 import { formatIsoDayRange } from "@/utils/formatIsoDayRange";
-import { formatMoney } from "@/utils/formatMoney";
 import { toIsoDay } from "@/utils/toIsoDay";
 
 // TYPES
 import type { UseQueryResult } from "@tanstack/react-query";
-import type { SalesPeriod, SalesTotals } from "@/features/sales/types/salesTypes";
+import type {
+    MemberSalesFilters,
+    OrganizationSalesFilters,
+    SalesTotals,
+    TeamSalesFilters,
+} from "@/features/sales/types/salesTypes";
+
+type SalesFilters = MemberSalesFilters | OrganizationSalesFilters | TeamSalesFilters;
 
 type SalesTotalCardProps = {
-    query: Pick<UseQueryResult<SalesTotals>, "data" | "isError" | "isPlaceholderData">;
-    period: SalesPeriod;
+    query: Pick<UseQueryResult<SalesTotals & { filters: SalesFilters }>, "data" | "isError" | "isPlaceholderData">;
+    // The picked ones. The ones in `query` are still the previous ones while new sales load.
+    filters: SalesFilters;
     // Something else is picked than what the list opened with, so "Clear" shows.
     canClear: boolean;
     // Back to what the list opened with.
     onClear: () => void;
 };
 
-// What the sales of the picked period add up to, compared with the previous period, with its exact dates. Above a list of sales. "Clear" in its corner undoes
-// the picked period and other filters in one tap; the sort stays.
-export function SalesTotalCard({ query, period, canClear, onClear }: SalesTotalCardProps) {
+// What the sales of the picked period add up to, compared with the previous period, with its exact dates. Above a list of
+// sales, with the same look as the card that opened it. "Clear" in its corner undoes the picked period and other filters
+// in one tap; the sort stays.
+export function SalesTotalCard({ query, filters, canClear, onClear }: SalesTotalCardProps) {
     const { t, i18n } = useTranslation();
     const theme = THEME[useColorScheme()];
 
-    const { currency } = useCurrentOrganization();
-
+    const { period } = filters;
     const { startDay, endDay } = getSalesPeriodRange(period, toIsoDay(new Date()));
     const periodLabel = formatIsoDayRange(startDay, endDay, i18n.language);
 
-    // Not the previous filters' sum (keepPreviousData) next to the new dates.
-    const sales = query.isPlaceholderData ? undefined : query.data;
+    // Another sort or page loads the list again, but its sum stays the same, so it stays on screen. Only with other filters
+    // it's the previous sum (keepPreviousData), which doesn't belong next to the new dates. Compared by content, like
+    // query keys: picking the same period again makes a new object.
+    const hasOtherFilters =
+        query.isPlaceholderData && query.data !== undefined && hashKey([query.data.filters]) !== hashKey([filters]);
+    const sales = hasOtherFilters ? undefined : query.data;
     const isLoading = sales === undefined && !query.isError;
-    const totalAmountLabel = sales ? formatMoney(sales.totalAmount, currency, i18n.language) : "–";
+    const hasFailedToLoad = sales === undefined && query.isError;
+
+    const clearButton = canClear && (
+        <Button
+            variant="outline"
+            size="sm"
+            className="rounded-full"
+            accessibilityLabel={t("SalesFeature.SalesTotalCard.clearFilters")}
+            onPress={onClear}
+        >
+            <SymbolView name={{ ios: "xmark", android: "close" }} size={12} tintColor={theme.foreground} />
+            <Text>{t("SalesFeature.SalesTotalCard.clear")}</Text>
+        </Button>
+    );
 
     return (
-        <View className="gap-1 rounded-2xl border border-border bg-card p-4">
-            {/* As high as the button, so nothing moves when it appears. */}
-            <View className="min-h-9 flex-row items-center justify-between gap-3">
-                <Text variant="muted">{t("SalesFeature.SalesTotalCard.total")}</Text>
+        <SalesHighlightCard
+            title={t("SalesFeature.SalesTotalCard.total")}
+            subtitle={periodLabel}
+            action={clearButton}
+        >
+            {/* As high as the amount with its comparison, so the list under it doesn't move. */}
+            {isLoading && (
+                <View className="gap-2">
+                    <Skeleton className="h-12 w-56 bg-foreground/10" />
+                    <Skeleton className="h-7 w-48 bg-foreground/10" />
+                </View>
+            )}
 
-                {canClear && (
-                    <Button
-                        variant="outline"
-                        size="sm"
-                        className="rounded-full"
-                        accessibilityLabel={t("SalesFeature.SalesTotalCard.clearFilters")}
-                        onPress={onClear}
-                    >
-                        <SymbolView
-                            name={{ ios: "xmark", android: "close" }}
-                            size={12}
-                            tintColor={theme.foreground}
-                        />
-                        <Text>{t("SalesFeature.SalesTotalCard.clear")}</Text>
-                    </Button>
-                )}
-            </View>
+            {hasFailedToLoad && <Text className="text-5xl font-extrabold">–</Text>}
 
-            {/* min-h, not h: with a large phone font the amount is taller. */}
-            <View className="min-h-9 justify-center">
-                {isLoading ? (
-                    <Skeleton className="h-7 w-40" />
-                ) : (
-                    <Text className="text-2xl font-bold">{totalAmountLabel}</Text>
-                )}
-            </View>
-
-            <View className="min-h-7 justify-center">
-                {isLoading && <Skeleton className="h-5 w-48" />}
-                {sales && <SalesComparison sales={sales} period={period} />}
-            </View>
-
-            <Text variant="muted">{periodLabel}</Text>
-        </View>
+            {sales && <SalesHighlightAmount sales={sales} period={period} />}
+        </SalesHighlightCard>
     );
 }

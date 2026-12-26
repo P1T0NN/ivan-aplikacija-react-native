@@ -3,6 +3,7 @@ import { Stack } from "expo-router";
 
 // COMPONENTS
 import { CurrentOrganizationProvider } from "@/features/organizations/components/current-organization-provider/current-organization-provider";
+import { LeaderboardAwardMessage } from "@/features/leaderboards/components/leaderboard-award-message/leaderboard-award-message";
 
 // TYPES
 import type { ComponentProps } from "react";
@@ -43,11 +44,16 @@ export default function AppLayout() {
         // - title "": a screen sets its own once it renders, or none when its hero shows the name. Without it, the header
         //   would show the route's name, also while the organization is loading or failed to.
         // - "minimal": the back button is only the arrow, without the previous screen's name (iOS would show "(tabs)").
-        <Stack
-            screenLayout={renderScreenLayout}
-            screenOptions={{ title: "", headerBackButtonDisplayMode: "minimal" }}
-        >
-            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        </Stack>
+        <>
+            <Stack
+                screenLayout={renderScreenLayout}
+                screenOptions={{ title: "", headerBackButtonDisplayMode: "minimal" }}
+            >
+                <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+            </Stack>
+
+            {/* "You won", over whichever screen is open. */}
+            <LeaderboardAwardMessage />
+        </>
     );
 }

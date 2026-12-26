@@ -188,6 +188,24 @@ export const RUST_API_ROUTE_PATHS = {
         transferTeamLead: (organizationId: string, teamId: string) =>
             `/organizations/${encodeURIComponent(organizationId)}/teams/${encodeURIComponent(teamId)}/transfer-lead`,
     },
+    leaderboards: {
+        // GET
+        fetchTeamLeaderboard: (organizationId: string, teamId: string) =>
+            `/organizations/${encodeURIComponent(organizationId)}/teams/${encodeURIComponent(teamId)}/leaderboard`,
+        // PATCH
+        updateLeaderboard: (organizationId: string, teamId: string) =>
+            `/organizations/${encodeURIComponent(organizationId)}/teams/${encodeURIComponent(teamId)}/leaderboard`,
+        // GET
+        fetchOrganizationLeaderboard: (organizationId: string) =>
+            `/organizations/${encodeURIComponent(organizationId)}/leaderboard`,
+        // PATCH
+        updateOrganizationLeaderboard: (organizationId: string) =>
+            `/organizations/${encodeURIComponent(organizationId)}/leaderboard`,
+        // GET
+        fetchMyUnseenAwards: "/me/leaderboard-awards/unseen",
+        // POST
+        markMyAwardsSeen: "/me/leaderboard-awards/seen",
+    },
 } as const;
 
 /** Our own Expo API routes (`src/app/api/`), relative to EXPO_PUBLIC_BETTER_AUTH_URL. */

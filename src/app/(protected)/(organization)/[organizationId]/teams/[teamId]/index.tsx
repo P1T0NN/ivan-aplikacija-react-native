@@ -12,6 +12,7 @@ import { useTranslation } from "react-i18next";
 // COMPONENTS
 import { ErrorComponent } from "@/features/errors/components/error-component/error-component";
 import { OrganizationTeamHero } from "@/components/pages/(protected)/(organization)/teams/[teamId]/index/organization-team-hero";
+import { OrganizationTeamLeaderboardCard } from "@/components/pages/(protected)/(organization)/teams/[teamId]/index/organization-team-leaderboard-card";
 import { OrganizationTeamLinks } from "@/components/pages/(protected)/(organization)/teams/[teamId]/index/organization-team-links";
 import { OrganizationTeamLoading } from "@/components/pages/(protected)/(organization)/teams/[teamId]/index/loading/organization-team-loading";
 import { OrganizationTeamSalesCard } from "@/components/pages/(protected)/(organization)/teams/[teamId]/index/organization-team-sales-card";
@@ -25,8 +26,8 @@ import { teamsQueryKeys } from "@/features/teams/data/teamsQueryKeysData";
 import { getErrorStatus } from "@/features/errors/utils/getErrorMessageKey";
 
 // One team, opened from its card on the organization's Teams tab, or right after creating it: what it is (hero),
-// its sales of the last 30 days (only for who may see them), and a row that opens its members (a page of its own, so they're
-// only loaded there). Rust decides who
+// its sales of the last 30 days (only for who may see them), a card that opens its leaderboard, and a row that opens its
+// members (pages of their own, so they're only loaded there). Rust decides who
 // may see it (its members, and roles with view_all_teams): for anyone else it answers 404, as if there were no such team.
 // The team's lead and the owner get "Edit" in the native header. Last, a row that opens "Team settings", where
 // the team can be left or deleted.
@@ -89,6 +90,7 @@ export default function OrganizationTeamPage() {
                 <View className="gap-6 p-6">
                     <OrganizationTeamHero team={team} />
                     <OrganizationTeamSalesCard team={team} />
+                    <OrganizationTeamLeaderboardCard team={team} />
                     <OrganizationTeamLinks team={team} />
                 </View>
             )}

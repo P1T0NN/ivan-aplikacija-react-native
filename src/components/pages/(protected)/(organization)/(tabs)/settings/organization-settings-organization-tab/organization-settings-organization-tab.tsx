@@ -14,8 +14,8 @@ import { useCurrentOrganization } from "@/features/organizations/hooks/useCurren
 import { hasOrganizationPermission } from "@/features/organizations/utils/hasOrganizationPermission";
 
 // The "Organization" part of Settings, only for a role that can change something there (the screen decides). Each section
-// shows only when Rust would allow it, so nothing leads to a 403: details (name and link; "Edit" in the header, from the
-// layout, with edit_organization), join code (edit_organization), "Manage roles" (manage_roles) and "Manage sale
+// shows only when Rust would allow it, so nothing leads to a 403: details (name, link and time zone; "Edit" in the
+// header, from the layout, with edit_organization), join code (edit_organization), "Manage roles" (manage_roles) and "Manage sale
 // fields" (edit_organization) in one card, which checks both itself, danger zone (the owner).
 export function OrganizationSettingsOrganizationTab() {
     const organization = useCurrentOrganization();

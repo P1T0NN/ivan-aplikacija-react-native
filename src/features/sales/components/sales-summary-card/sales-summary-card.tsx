@@ -1,29 +1,13 @@
-// REACT NATIVE IMPORTS
-import { Pressable, View } from "react-native";
-
-// EXPO IMPORTS
-import { SymbolView } from "expo-symbols";
-
-// LIBRARIES
-import type { UseQueryResult } from "@tanstack/react-query";
-import { useTranslation } from "react-i18next";
-import { THEME } from "@/lib/theme";
-
 // COMPONENTS
-import { Text } from "@/components/ui/text";
-import { SectionCard } from "@/components/ui/custom-components/section-card/section-card";
 import { ErrorComponent } from "@/features/errors/components/error-component/error-component";
-import { SalesComparison } from "@/features/sales/components/sales-comparison/sales-comparison";
+import { SalesHighlightAmount } from "@/features/sales/components/sales-highlight-card/sales-highlight-amount";
+import { SalesHighlightCard } from "@/features/sales/components/sales-highlight-card/sales-highlight-card";
+import { SalesHighlightStats } from "@/features/sales/components/sales-highlight-card/sales-highlight-stats";
 import { SalesSummaryCardLoading } from "@/features/sales/components/loading/sales-summary-card-loading";
-
-// HOOKS
-import { useColorScheme } from "@/hooks/useColorScheme";
-import { useCurrentOrganization } from "@/features/organizations/hooks/useCurrentOrganization";
-
-// UTILS
-import { formatMoney } from "@/utils/formatMoney";
+import { SectionCard } from "@/components/ui/custom-components/section-card/section-card";
 
 // TYPES
+import type { UseQueryResult } from "@tanstack/react-query";
 import type { SalesTotals } from "@/features/sales/types/salesTypes";
 
 type SalesSummaryCardProps = {
@@ -35,13 +19,9 @@ type SalesSummaryCardProps = {
     onPress: () => void;
 };
 
-// Sales at a glance: what they add up to, compared with the 30 days before, and how many there are. Tapping it opens all of them. On a team's and a member's page.
+// Sales at a glance: what they add up to, compared with the 30 days before, how many there are and what one is worth on
+// average. Tapping it opens all of them. On a team's and a member's page, with the same look as the card on Home.
 export function SalesSummaryCard({ title, query, onPress }: SalesSummaryCardProps) {
-    const { t, i18n } = useTranslation();
-
-    const theme = THEME[useColorScheme()];
-    const { currency } = useCurrentOrganization();
-
     const sales = query.data;
     const hasFailedToLoad = query.isError && sales === undefined;
 
@@ -55,44 +35,15 @@ export function SalesSummaryCard({ title, query, onPress }: SalesSummaryCardProp
     }
 
     return (
-        <Pressable
-            accessibilityRole="button"
-            onPress={onPress}
-            className="gap-1 rounded-xl border border-border bg-card p-4 shadow-sm shadow-black/5 active:opacity-70"
-        >
-            <View className="flex-row items-center gap-2">
-                <SymbolView
-                    name={{ ios: "banknote", android: "payments" }}
-                    size={18}
-                    tintColor={theme.mutedForeground}
-                />
-
-                <Text variant="muted" className="flex-1">
-                    {title}
-                </Text>
-
-                <SymbolView
-                    name={{ ios: "chevron.right", android: "chevron_right" }}
-                    size={14}
-                    tintColor={theme.mutedForeground}
-                />
-            </View>
-
+        <SalesHighlightCard title={title} onPress={onPress}>
             {query.isPending && <SalesSummaryCardLoading />}
 
             {sales && (
                 <>
-                    <Text className="text-3xl font-bold">
-                        {formatMoney(sales.totalAmount, currency, i18n.language)}
-                    </Text>
-
-                    <SalesComparison sales={sales} period="30d" />
-
-                    <Text variant="muted">
-                        {t("SalesFeature.SalesSummaryCard.saleCount", { count: sales.totalItems })}
-                    </Text>
+                    <SalesHighlightAmount sales={sales} period="30d" />
+                    <SalesHighlightStats sales={sales} />
                 </>
             )}
-        </Pressable>
+        </SalesHighlightCard>
     );
 }

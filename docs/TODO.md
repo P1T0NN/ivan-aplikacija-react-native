@@ -12,24 +12,24 @@
 
 ### 2. Test on the phone
 
-Nothing below was run on a device yet. Accounts: the owner, a team lead, a normal member. iPhone and Android if possible,
+All tested on the phone. Accounts: the owner, a team lead, a normal member. iPhone and Android if possible,
 mostly for the sheets.
 
-- [ ] Team members page: the owner and the lead see "+" and "..." (not on the lead's own card); a normal member sees neither.
-- [ ] A normal member only sees their own teams. With `view_all_teams` they see all, still without "+" or "...".
-- [ ] Add several people quickly: each button has its own spinner, and nobody flickers back.
-- [ ] Remove from a team: spinner in the sheet, then it closes. Cancel, then open another member: the normal actions show.
-- [ ] Make someone else the lead, as the lead: they move to the top, and "+" and "..." disappear for the old lead.
-- [ ] Change role: the list is disabled with a spinner, then the sheet closes and the page shows the new role.
-- [ ] Remove from the organization: spinner in the dialog, and only then back to the members list.
-- [ ] Join requests and invitations: accept, decline, revoke, and cancel my own request. The dialog waits, then closes.
-- [ ] Stop Rust and try one action: nothing closes or navigates, and the error shows.
-- [ ] Screens that lost their props: Settings (both parts, join code), Edit organization (the name changes in every tab's
+- [x] Team members page: the owner and the lead see "+" and "..." (not on the lead's own card); a normal member sees neither.
+- [x] A normal member only sees their own teams. With `view_all_teams` they see all, still without "+" or "...".
+- [x] Add several people quickly: each button has its own spinner, and nobody flickers back.
+- [x] Remove from a team: spinner in the sheet, then it closes. Cancel, then open another member: the normal actions show.
+- [x] Make someone else the lead, as the lead: they move to the top, and "+" and "..." disappear for the old lead.
+- [x] Change role: the list is disabled with a spinner, then the sheet closes and the page shows the new role.
+- [x] Remove from the organization: spinner in the dialog, and only then back to the members list.
+- [x] Join requests and invitations: accept, decline, revoke, and cancel my own request. The dialog waits, then closes.
+- [x] Stop Rust and try one action: nothing closes or navigates, and the error shows.
+- [x] Screens that lost their props: Settings (both parts, join code), Edit organization (the name changes in every tab's
       header), Roles (create, edit, delete), the member page (my own and someone else's), Profile > Devices.
 
 ### 3. Commit
 
-- [ ] Commit once the tests pass: nothing since "Changed Profile page to the best looking design" is committed. Stage with
+- [x] Commit once the tests pass: nothing since "Changed Profile page to the best looking design" is committed. Stage with
       `git add -A`, because many files were moved.
 
 ### 4. Make the app simpler
@@ -60,7 +60,7 @@ Less code, in this order, before continuing with Teams:
 
 ### 5. Continue with Teams
 
-- [ ] Steps 6, 7 and 8 below, in that order.
+- [x] Steps 6, 7 and 8 below, in that order.
 
 ## Teams
 
@@ -174,7 +174,7 @@ Rust: `features/sales`. Any member records their own sales, in the organization'
 - [x] App: pick the currency (USD or EUR) when creating an organization.
 - [x] App: "Record a sale" page (`record-sale.tsx`), opened from the app's Home and an organization's Home, with the
       organization and team filled in when it's clear which ones are meant.
-- [ ] Test on the phone: create an organization in EUR, and record a sale from both Home screens.
+- [x] Test on the phone: create an organization in EUR, and record a sale from both Home screens.
 - [x] One member's sales: a card on the member's page opens them (`members/[userId]/sales.tsx`), and the permission
       "See other members' sales" in the roles screens.
 - [x] One member's sales: Today / 7d / 30d / 90d / Custom (a calendar, at most 366 days), the sum, a team filter and a sort.

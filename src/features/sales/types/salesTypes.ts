@@ -98,6 +98,8 @@ export type FetchSalesForMemberResponse = SalesTotals & {
 // What fetchSalesForMemberQuery returns: one page for LegendListOffset, plus the member's name, the sum and the teams
 // for the filter.
 export type MemberSalesPageResult = OffsetPaginatedResult<MemberSale> & SalesTotals & {
+    // What it was fetched with, so SalesTotalCard knows if the sum is still right while another page or sort loads.
+    filters: MemberSalesFilters;
     memberName: string;
     teams: SaleTeam[];
 };
@@ -154,6 +156,8 @@ export type FetchSalesForTeamResponse = SalesTotals & {
 
 // What fetchSalesForTeamQuery returns: one page for LegendListOffset, plus the team's name and the sum.
 export type TeamSalesPageResult = OffsetPaginatedResult<TeamSale> & SalesTotals & {
+    // Like in MemberSalesPageResult.
+    filters: TeamSalesFilters;
     teamName: string;
 };
 
@@ -192,6 +196,8 @@ export type FetchSalesForOrganizationResponse = SalesTotals & {
 
 // What fetchSalesForOrganizationQuery returns: one page for LegendListOffset, plus the sum and the teams for the filter.
 export type OrganizationSalesPageResult = OffsetPaginatedResult<OrganizationSale> & SalesTotals & {
+    // Like in MemberSalesPageResult.
+    filters: OrganizationSalesFilters;
     teams: SaleTeam[];
 };
 

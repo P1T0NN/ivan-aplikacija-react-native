@@ -3,7 +3,7 @@ import { z } from "zod";
 import i18n from "@/lib/i18n";
 
 // CONFIG
-import { ORGANIZATION_CURRENCIES } from "@/features/organizations/config";
+import { ORGANIZATION_CURRENCIES, ORGANIZATION_TIME_ZONES } from "@/features/organizations/config";
 
 // The same rules as Rust's CreateOrganizationRequest (validate_slug), so a bad name is caught before sending:
 // letters (accented Latin too: Č, é, ñ), digits, spaces and hyphens, with at least one letter or digit.
@@ -25,8 +25,9 @@ export const createOrganizationSchema = z.object({
         .regex(LETTER_OR_DIGIT_PATTERN, {
             error: () => i18n.t("ValidationMessages.createOrganizationSchema.letterOrDigit"),
         }),
-    // Picked from a list, never typed, so it can't fail.
+    // Both picked from a list, never typed, so they can't fail.
     currency: z.enum(ORGANIZATION_CURRENCIES),
+    timeZone: z.enum(ORGANIZATION_TIME_ZONES),
 });
 
 export type CreateOrganizationOutputSchema = z.output<typeof createOrganizationSchema>;
