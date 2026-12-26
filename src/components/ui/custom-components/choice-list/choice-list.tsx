@@ -1,5 +1,5 @@
 // REACT NATIVE IMPORTS
-import { Pressable, View } from "react-native";
+import { Pressable, ScrollView, useWindowDimensions, View } from "react-native";
 
 // EXPO IMPORTS
 import { SymbolView } from "expo-symbols";
@@ -16,7 +16,8 @@ import { useColorScheme } from "@/hooks/useColorScheme";
 
 type ChoiceListProps<T> = {
 	title: string;
-	// Labels must be unique: they're the row keys (values may be null, e.g. "follow the phone").
+	// Values must be unique: they're the row keys (one may be null, e.g. "follow the phone"). Labels may repeat, e.g.
+	// two organizations with the same name.
 	options: readonly { value: T; label: string }[];
 	value: T;
 	// Only called for a different option: tapping the checked one does nothing.
@@ -34,12 +35,21 @@ export function ChoiceList<T>({
 	disabled = false,
 }: ChoiceListProps<T>) {
 	const theme = THEME[useColorScheme()];
+	const { height: windowHeight } = useWindowDimensions();
+
+	// A long list (e.g. the 12 months on a small phone) scrolls instead of growing past the top of the screen.
+	const maxListHeight = windowHeight * 0.6;
 
 	return (
 		<View className="gap-4">
 			<Text variant="large">{title}</Text>
 
-			<View>
+			<ScrollView
+				className="grow-0"
+				style={{ maxHeight: maxListHeight }}
+				alwaysBounceVertical={false}
+				nestedScrollEnabled
+			>
 				{options.map((option, index) => {
 					const isSelected = option.value === value;
 					const accessibilityState = {
@@ -52,7 +62,7 @@ export function ChoiceList<T>({
 					};
 
 					return (
-						<View key={option.label}>
+						<View key={String(option.value)}>
 							{index > 0 && <Separator />}
 
 							<Pressable
@@ -78,7 +88,7 @@ export function ChoiceList<T>({
 						</View>
 					);
 				})}
-			</View>
+			</ScrollView>
 		</View>
 	);
 }

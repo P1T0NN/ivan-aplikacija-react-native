@@ -6,6 +6,7 @@ import { SymbolView } from "expo-symbols";
 
 // LIBRARIES
 import { useTranslation } from "react-i18next";
+import { authClient } from "@/lib/betterAuth/client/authClient";
 import { THEME } from "@/lib/theme";
 
 // COMPONENTS
@@ -26,16 +27,18 @@ import type { UserSession } from "@/features/auth/types/authTypes";
 
 type UserSessionItemProps = {
     session: UserSession;
-    // The device in the user's hand: a "This device" badge instead of "Sign out" (that's the button on Profile).
-    isThisDevice: boolean;
 };
 
 // One signed-in device: what it is, its IP address, when it was last used, and "Sign out" for the others.
-export function UserSessionItem({ session, isThisDevice }: UserSessionItemProps) {
+export function UserSessionItem({ session }: UserSessionItemProps) {
     const { t, i18n } = useTranslation();
 
     const theme = THEME[useColorScheme()];
 
+    const { data: currentSession } = authClient.useSession();
+
+    // The device in the user's hand: a "This device" badge instead of "Sign out" (that's the button on Profile).
+    const isThisDevice = session.id === currentSession?.session.id;
     const { platform, browser, isMobile } = getSessionDevice(session.userAgent);
 
     // "Chrome on Windows" for browsers, "iPhone app" for our app.

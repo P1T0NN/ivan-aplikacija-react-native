@@ -1,5 +1,5 @@
 // REACT IMPORTS
-import { useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 // REACT NATIVE IMPORTS
 import { View } from "react-native";
@@ -41,7 +41,7 @@ type LegendListOffsetProps<Item> = Omit<
     // Pulling the list down calls its refetch.
     query: Pick<
         UseQueryResult<OffsetPaginatedResult<Item>>,
-        "data" | "isPending" | "isPlaceholderData" | "refetch"
+        "data" | "isError" | "isPending" | "isPlaceholderData" | "refetch"
     >;
     // The screen's page state (also in the queryKey). Highlighted right away, before its data arrives.
     page: number;
@@ -57,6 +57,7 @@ type LegendListOffsetProps<Item> = Omit<
 // The total shows only when there are items; the page label and page numbers only when there is more than one page.
 // While a page loads, the items are replaced by LoadingComponent but the header and page numbers stay
 // (keepPreviousData keeps the last result around, so they don't vanish and jump).
+// When the last item on the last page goes away, it goes to the page before it by itself.
 export function LegendListOffset<Item>({
     query,
     page,
@@ -119,8 +120,22 @@ export function LegendListOffset<Item>({
         result !== undefined &&
         (totalLabel !== null || pageLabel !== null || Boolean(summaryAction));
 
+    // Every item on this page is gone (removed, accepted, added elsewhere) while the list was open.
+    const isPageEmpty = !isLoading && result !== undefined && !hasItems;
+    // It was the last page, so it doesn't exist anymore: go to the one before it.
+    const isPastLastPage = isPageEmpty && page > 1;
+    // Other items are left to take their place: they come with the refetch. Not after an error: nothing is coming.
+    const isRefilling = isPageEmpty && !query.isError && (totalItems ?? 0) > 0;
+
+    const goToPreviousPage = useEffectEvent(() => onPageChange(page - 1));
+
+    useEffect(() => {
+        if (isPastLastPage) goToPreviousPage();
+    }, [isPastLastPage, page]);
+
     const items = isLoading ? [] : (result?.items ?? []);
-    const emptyComponent = isLoading ? LoadingComponent : EmptyComponent;
+    const showLoading = isLoading || isPastLastPage || isRefilling;
+    const emptyComponent = showLoading ? LoadingComponent : EmptyComponent;
 
     const handlePageChange = (page: number) => {
         onPageChange(page);

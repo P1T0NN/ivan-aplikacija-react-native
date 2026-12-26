@@ -19,7 +19,6 @@ type TransferOrganizationOwnershipInput = {
  * The owner hands ownership to another member, and gets the default role themselves. Only the owner can.
  * Rust answers 403 if the user isn't the owner, 404 if the new owner isn't a member, 409 if they picked themselves or
  * the organization changed meanwhile.
- * Not optimistic: an important action, so "Transferred" only shows once it really happened.
  */
 export const transferOrganizationOwnership = appMutationOptions({
     mutationFn: ({ organizationId, userId }: TransferOrganizationOwnershipInput) =>

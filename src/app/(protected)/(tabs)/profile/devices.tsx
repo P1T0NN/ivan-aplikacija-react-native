@@ -2,7 +2,7 @@
 import { ScrollView } from "react-native";
 
 // COMPONENTS
-import { ProfileDevicesList } from "@/components/pages/(protected)/profile-devices/profile-devices-list";
+import { ProfileDevicesList } from "@/components/pages/(protected)/(tabs)/profile/devices/profile-devices-list";
 
 // Devices, pushed from Profile: where the user is signed in, and signing out of the other devices.
 export default function ProfileDevicesPage() {

@@ -33,9 +33,7 @@ export function DisconnectGoogleButton({ accountId }: DisconnectGoogleButtonProp
             title={t("AuthFeature.DisconnectGoogleButton.confirmTitle")}
             description={t("AuthFeature.DisconnectGoogleButton.confirmDescription")}
             triggerSize="sm"
-            isPending={disconnectGoogleMutation.isPending}
-            errorMessage={disconnectGoogleMutation.errorMessage}
-            onOpen={disconnectGoogleMutation.reset}
+            mutation={disconnectGoogleMutation}
             onConfirm={handleDisconnectGoogle}
         />
     );

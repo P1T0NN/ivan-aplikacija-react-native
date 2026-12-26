@@ -20,7 +20,6 @@ import type { UpdateOrganizationOutputSchema } from "@/features/organizations/sc
  * `mutate({ organizationId, ...form.changes })`: only what changed is sent.
  * Rust answers 204; 404 if the user isn't a member or it's archived, 403 without the permission, 422 if the name
  * breaks the naming rules (updateOrganizationSchema catches that first).
- * Not optimistic: a form, and Rust checks the name.
  */
 export const updateOrganization = appMutationOptions({
     mutationFn: ({ organizationId, name }: UpdateOrganizationOutputSchema) =>

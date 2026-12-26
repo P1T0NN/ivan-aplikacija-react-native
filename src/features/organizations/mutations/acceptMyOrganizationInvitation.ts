@@ -16,7 +16,6 @@ import type { AcceptMyOrganizationInvitationResponse } from "@/features/organiza
  * Accepts an invitation from the user's invitations list: they become a member right away.
  * Resolves with the organization's id, so the screen can open it. Rust answers 404 if the invitation or organization
  * is gone, 409 if it was already accepted, has expired, or the user is already a member. `mutate(invitationId)`.
- * Not optimistic: the organization it opens only comes from Rust.
  */
 export const acceptMyOrganizationInvitation = appMutationOptions({
     mutationFn: (invitationId: string) =>

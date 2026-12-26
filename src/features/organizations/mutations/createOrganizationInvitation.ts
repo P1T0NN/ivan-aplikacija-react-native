@@ -22,7 +22,6 @@ import type { CreateOrganizationInvitationOutputSchema } from "@/features/organi
  * Rust answers 202 whether or not the email has an account, so nobody can find out which emails are registered:
  * only people who already have an account get the invitation, and it's saved and sent after the answer.
  * 404 if the user isn't a member anymore, 403 without the permission, 409 if a member already uses that email.
- * Not optimistic: a form, and Rust may refuse it.
  */
 export const createOrganizationInvitation = appMutationOptions({
     mutationFn: ({ organizationId, email }: CreateOrganizationInvitationOutputSchema) =>

@@ -6,7 +6,7 @@ import type {
 } from "@/features/errors/types/errorsTypes";
 
 /**
- * The error side of a mutationFn's `.match`: throws the AppError for TanStack Query, with the feature's own message
+ * The error side of a mutationFn's or queryFn's `.match`: throws the AppError for TanStack Query, with the feature's own message
  * per status attached, so components never list them. Only HTTP errors get them; a lost connection stays "network".
  *
  *   return rustApiFetch<null>(path, { method: "DELETE" }).match(

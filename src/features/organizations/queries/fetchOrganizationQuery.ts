@@ -2,6 +2,9 @@
 import { RUST_API_ROUTE_PATHS } from "@/lib/api/apiConfig";
 import { rustApiFetch } from "@/lib/api/rustApiFetch";
 
+// UTILS
+import { throwAppError } from "@/features/errors/utils/throwAppError";
+
 // TYPES
 import type { OrganizationDetails } from "@/features/organizations/types/organizationsTypes";
 
@@ -15,8 +18,6 @@ export function fetchOrganizationQuery(organizationId: string): Promise<Organiza
         RUST_API_ROUTE_PATHS.organizations.fetchOrganization(organizationId),
     ).match(
         (organization) => organization,
-        (error) => {
-            throw error;
-        },
+        throwAppError(),
     );
 }

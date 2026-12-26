@@ -17,14 +17,13 @@ import type { CreateOrganizationOutputSchema } from "@/features/organizations/sc
 
 /**
  * Creates an organization with the signed-in user as its owner. Rust answers 201 with an empty body.
- * `mutate({ name })` with the raw name: the schema trims and checks it.
- * Not optimistic: Rust makes the organization's id and slug.
+ * `mutate({ name, currency })` with the raw name: the schema trims and checks it. The currency can't be changed later.
  */
 export const createOrganization = appMutationOptions({
-    mutationFn: ({ name }: CreateOrganizationOutputSchema) =>
+    mutationFn: ({ name, currency }: CreateOrganizationOutputSchema) =>
         rustApiFetch<null>(RUST_API_ROUTE_PATHS.organizations.createOrganization, {
             method: "POST",
-            body: { name },
+            body: { name, currency },
         }).match(() => undefined, throwAppError()),
     schema: createOrganizationSchema,
     invalidates: () => organizationsQueryKeys.myOrganizations(),

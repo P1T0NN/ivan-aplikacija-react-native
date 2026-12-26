@@ -2,6 +2,9 @@
 import { RUST_API_ROUTE_PATHS } from "@/lib/api/apiConfig";
 import { rustApiFetch } from "@/lib/api/rustApiFetch";
 
+// UTILS
+import { throwAppError } from "@/features/errors/utils/throwAppError";
+
 // TYPES
 import type { OrganizationJoinCodeResponse } from "@/features/organizations/types/organizationsTypes";
 
@@ -15,8 +18,6 @@ export function fetchOrganizationJoinCodeQuery(organizationId: string): Promise<
         RUST_API_ROUTE_PATHS.organizations.fetchOrganizationJoinCode(organizationId),
     ).match(
         (joinCodeResponse) => joinCodeResponse.joinCode,
-        (error) => {
-            throw error;
-        },
+        throwAppError(),
     );
 }

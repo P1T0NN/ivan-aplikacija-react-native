@@ -7,8 +7,8 @@ import { authClient } from "@/lib/betterAuth/client/authClient";
 // COMPONENTS
 import { Spinner } from "@/components/ui/custom-components/spinner/spinner";
 import { KeyboardFormLayout } from "@/components/ui/custom-components/keyboard-form-layout/keyboard-form-layout";
-import { ProfileEditForm } from "@/components/pages/(protected)/profile-edit-profile/profile-edit-form";
-import { ProfileEditProfilePhoto } from "@/components/pages/(protected)/profile-edit-profile/profile-edit-profile-photo";
+import { ProfileEditForm } from "@/components/pages/(protected)/(tabs)/profile/edit-profile/profile-edit-form";
+import { ProfileEditProfilePhoto } from "@/components/pages/(protected)/(tabs)/profile/edit-profile/profile-edit-profile-photo";
 
 // Edit Profile, pushed from the card on the Profile tab: the photo (remove it; adding one comes later), the name, and
 // the email (read-only).

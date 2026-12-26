@@ -1,26 +1,20 @@
 // REACT NATIVE IMPORTS
 import { ScrollView, View } from "react-native";
 
-// EXPO IMPORTS
-import { SymbolView } from "expo-symbols";
-
 // LIBRARIES
 import { useTranslation } from "react-i18next";
-import { THEME } from "@/lib/theme";
 
 // COMPONENTS
-import { Text } from "@/components/ui/text";
+import { EmptyState } from "@/components/ui/custom-components/empty-state/empty-state";
 import { ErrorComponent } from "@/features/errors/components/error-component/error-component";
-
-// HOOKS
-import { useColorScheme } from "@/hooks/useColorScheme";
 
 // TYPES
 import type { UseQueryResult } from "@tanstack/react-query";
 
 type OrganizationErrorOrNoPermissionProps = {
-    // The organization query. Failed: its error with a retry. Otherwise: the user's role lacks the permission.
-    organizationQuery: Pick<UseQueryResult, "error" | "refetch" | "isRefetching">;
+    // Only when the organization failed to load (CurrentOrganizationProvider): its error with a retry. Left out: the
+    // user's role lacks the permission.
+    organizationQuery?: Pick<UseQueryResult, "error" | "refetch" | "isRefetching">;
     // Above the message, e.g. the screen's title, so the screen keeps its look.
     header?: React.ReactElement;
     // The no-permission text, to name what's missing ("You can't see the members"). Generic text when left out.
@@ -41,8 +35,6 @@ export function OrganizationErrorOrNoPermission({
 }: OrganizationErrorOrNoPermissionProps) {
     const { t } = useTranslation();
 
-    const theme = THEME[useColorScheme()];
-
     const titleLabel =
         noPermissionTitle ??
         t("OrganizationsFeature.OrganizationErrorOrNoPermission.noPermissionTitle");
@@ -55,25 +47,14 @@ export function OrganizationErrorOrNoPermission({
             <ScrollView contentInsetAdjustmentBehavior="automatic">
                 {header}
 
-                {organizationQuery.error ? (
+                {organizationQuery?.error ? (
                     <ErrorComponent query={organizationQuery} className="pt-16" />
                 ) : (
-                    <View className="items-center gap-4 px-8 pt-16">
-                        <View className="size-20 items-center justify-center rounded-full bg-muted">
-                            <SymbolView
-                                name={{ ios: "lock.fill", android: "lock" }}
-                                size={32}
-                                tintColor={theme.mutedForeground}
-                            />
-                        </View>
-
-                        <View className="max-w-xs items-center gap-1.5">
-                            <Text className="text-center text-lg font-semibold">{titleLabel}</Text>
-                            <Text variant="muted" className="text-center">
-                                {descriptionLabel}
-                            </Text>
-                        </View>
-                    </View>
+                    <EmptyState
+                        icon={{ ios: "lock.fill", android: "lock" }}
+                        title={titleLabel}
+                        description={descriptionLabel}
+                    />
                 )}
             </ScrollView>
         </View>

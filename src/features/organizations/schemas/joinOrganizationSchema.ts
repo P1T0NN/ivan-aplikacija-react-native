@@ -7,5 +7,4 @@ export const joinOrganizationSchema = z.object({
     joinCode: z.string().trim().toUpperCase().length(8),
 });
 
-export type JoinOrganizationInputSchema = z.input<typeof joinOrganizationSchema>;
 export type JoinOrganizationOutputSchema = z.output<typeof joinOrganizationSchema>;

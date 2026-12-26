@@ -10,9 +10,10 @@ import { organizationsQueryKeys } from "@/features/organizations/data/organizati
 import { throwAppError } from "@/features/errors/utils/throwAppError";
 
 /**
- * The signed-in user leaves the organization. Anyone may, except the owner, who must transfer ownership first.
- * Rust answers 204; 404 if they're not a member anymore, 409 for the owner. `mutate(organizationId)`.
- * Not optimistic: an important action, so "Left" only shows once it really happened.
+ * The signed-in user leaves the organization. Anyone may, except the owner, who must transfer ownership first, and
+ * someone who leads a team in it, who must make someone else its lead first. `mutate(organizationId)`.
+ * Rust answers 204; 404 if they're not a member anymore, 409 for a team lead or the owner. The message is about team
+ * leads: the owner never gets the button.
  */
 export const leaveOrganization = appMutationOptions({
     mutationFn: (organizationId: string) =>
@@ -22,7 +23,7 @@ export const leaveOrganization = appMutationOptions({
             () => undefined,
             throwAppError({
                 404: "ErrorMessages.Organizations.NOT_A_MEMBER_ANYMORE",
-                409: "ErrorMessages.Organizations.OWNER_CANNOT_LEAVE",
+                409: "ErrorMessages.Organizations.TEAM_LEAD_CANNOT_LEAVE",
             }),
         ),
     invalidates: () => organizationsQueryKeys.organizations(),

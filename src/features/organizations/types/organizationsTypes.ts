@@ -1,5 +1,9 @@
 // TYPES
+import type { ORGANIZATION_CURRENCIES } from "@/features/organizations/config";
 import type { OffsetPaginatedResult } from "@/features/pagination/types/paginationTypes";
+
+// The currency an organization records its sales in, picked when it's created.
+export type OrganizationCurrency = (typeof ORGANIZATION_CURRENCIES)[number];
 
 // One item of GET /organizations: an organization plus the signed-in user's role in it.
 // Matches the Rust server's MyOrganization. Dates arrive as ISO 8601 strings.
@@ -25,7 +29,10 @@ export type OrganizationPermission =
     | "change_member_roles"
     | "manage_roles"
     | "edit_organization"
-    | "manage_join_requests";
+    | "manage_join_requests"
+    | "view_all_teams"
+    | "view_member_sales"
+    | "delete_member_sales";
 
 // The body of GET /organizations/{organizationId}: one organization and the signed-in user's role in it
 // (Rust's OrganizationDetails). Only for members, and never for an archived organization (both answer 404).
@@ -33,6 +40,7 @@ export type OrganizationDetails = {
     id: string;
     name: string;
     slug: string;
+    currency: OrganizationCurrency;
     createdAt: string;
     roleId: string;
     roleName: string;
@@ -127,6 +135,22 @@ export type OrganizationMember = {
     roleName: string;
     isOwner: boolean;
     joinedAt: string;
+};
+
+// The body of GET /organizations/{organizationId}/members/{userId}: the member, plus what the signed-in user may do to
+// them. Rust decides, so the app only shows or hides the buttons.
+export type OrganizationMemberDetails = OrganizationMember & {
+    // With change_member_roles, never for the owner. Also true on the user's own page.
+    canChangeRole: boolean;
+    // Only the owner, on someone else's page.
+    canTransferOwnership: boolean;
+    // With remove_members, never the owner, never yourself (that's canLeave). Also true for someone who leads a team:
+    // Rust then answers 409 until the team has a new lead.
+    canRemove: boolean;
+    // On the user's own page, unless they're the owner. Also true for a team lead, like canRemove.
+    canLeave: boolean;
+    // On the user's own page, or with view_member_sales.
+    canViewSales: boolean;
 };
 
 // The body of GET /organizations/{organizationId}/members?page=N, as Rust sends it (FetchOrganizationMembersResponse).
@@ -257,3 +281,6 @@ export type OwnedOrganization = {
 export type FetchMyOwnedOrganizationsResponse = {
     organizations: OwnedOrganization[];
 };
+
+// The two parts of an organization's Settings: the user's place in it, and the organization itself.
+export type OrganizationSettingsTab = "you" | "organization";

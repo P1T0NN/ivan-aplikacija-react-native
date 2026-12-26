@@ -38,9 +38,7 @@ export function RevokeMySessionButton({ sessionId, deviceLabel }: RevokeMySessio
                 minutes: SESSION_REVOKE_DELAY_IN_MINUTES,
             })}
             triggerSize="sm"
-            isPending={revokeMySessionMutation.isPending}
-            errorMessage={revokeMySessionMutation.errorMessage}
-            onOpen={revokeMySessionMutation.reset}
+            mutation={revokeMySessionMutation}
             onConfirm={handleRevokeSession}
         />
     );

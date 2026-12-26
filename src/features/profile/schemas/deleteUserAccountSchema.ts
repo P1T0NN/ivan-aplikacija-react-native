@@ -10,5 +10,4 @@ export const deleteUserAccountSchema = z.object({
     }),
 });
 
-export type DeleteUserAccountInputSchema = z.input<typeof deleteUserAccountSchema>;
 export type DeleteUserAccountOutputSchema = z.output<typeof deleteUserAccountSchema>;

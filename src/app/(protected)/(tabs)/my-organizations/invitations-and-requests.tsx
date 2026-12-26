@@ -13,8 +13,8 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 
 // COMPONENTS
-import { UserInvitationsAndRequestsInvitationsList } from "@/components/pages/(protected)/user-invitations-and-requests/user-invitations-and-requests-invitations-list";
-import { UserInvitationsAndRequestsJoinList } from "@/components/pages/(protected)/user-invitations-and-requests/user-invitations-and-requests-join-list/user-invitations-and-requests-join-list";
+import { UserInvitationsAndRequestsInvitationsList } from "@/components/pages/(protected)/(tabs)/my-organizations/invitations-and-requests/user-invitations-and-requests-invitations-list";
+import { UserInvitationsAndRequestsJoinList } from "@/components/pages/(protected)/(tabs)/my-organizations/invitations-and-requests/join-list/user-invitations-and-requests-join-list";
 
 // HOOKS
 import { useColorScheme } from "@/hooks/useColorScheme";

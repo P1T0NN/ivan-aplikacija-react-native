@@ -9,5 +9,4 @@ export const createOrganizationInvitationSchema = z.object({
     email: z.string().trim().toLowerCase().pipe(z.email().max(254)),
 });
 
-export type CreateOrganizationInvitationInputSchema = z.input<typeof createOrganizationInvitationSchema>;
 export type CreateOrganizationInvitationOutputSchema = z.output<typeof createOrganizationInvitationSchema>;

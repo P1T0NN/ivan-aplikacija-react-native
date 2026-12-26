@@ -21,7 +21,6 @@ import type { UpdateOrganizationRoleOutputSchema } from "@/features/organization
  * `permissions` in place of the whole old list.
  * Rust answers 204; 404 if the user isn't a member or the role was deleted, 403 without the permission, 409 if another
  * role already has that name (or it's the owner role), 422 if the name isn't 1 to 50 characters.
- * Not optimistic: a form, and Rust may refuse the name.
  */
 export const updateOrganizationRole = appMutationOptions({
     mutationFn: ({ organizationId, roleId, name, permissions }: UpdateOrganizationRoleOutputSchema) =>
@@ -37,7 +36,7 @@ export const updateOrganizationRole = appMutationOptions({
             }),
         ),
     schema: updateOrganizationRoleSchema,
-    // The role's page, the Roles tab, the picker, and the members (their role name) and the user's own permissions,
+    // The role's page, the roles list, the picker, and the members (their role name) and the user's own permissions,
     // if it's their role.
     invalidates: ({ organizationId }) => organizationsQueryKeys.organization(organizationId),
 });

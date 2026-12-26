@@ -2,6 +2,9 @@
 import { RUST_API_ROUTE_PATHS } from "@/lib/api/apiConfig";
 import { rustApiFetch } from "@/lib/api/rustApiFetch";
 
+// UTILS
+import { throwAppError } from "@/features/errors/utils/throwAppError";
+
 // TYPES
 import type {
     FetchAllOrganizationRolesResponse,
@@ -11,7 +14,7 @@ import type {
 /**
  * Every role of the organization in one request, in Rust's order (owner, default, then by name), for pickers such as
  * "Change role". Not paginated: the Roles list screen uses the paginated endpoint instead.
- * Rust answers 404 if the user isn't a member. Pass as `queryFn`: it throws the `AppError` on failure.
+ * Any member may call it; Rust answers 404 if the user isn't a member. Pass as `queryFn`: it throws the `AppError` on failure.
  */
 export function fetchAllOrganizationRolesQuery(
     organizationId: string,
@@ -20,8 +23,6 @@ export function fetchAllOrganizationRolesQuery(
         RUST_API_ROUTE_PATHS.organizations.fetchAllOrganizationRoles(organizationId),
     ).match(
         (rolesResponse) => rolesResponse.roles,
-        (error) => {
-            throw error;
-        },
+        throwAppError(),
     );
 }

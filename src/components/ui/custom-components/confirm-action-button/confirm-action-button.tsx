@@ -37,14 +37,12 @@ type ConfirmActionButtonProps = {
 	// next to Decline). Left out: red with `destructive`, otherwise outline.
 	triggerVariant?: ButtonProps["variant"];
 	triggerSize?: ButtonProps["size"];
-	// The caller's mutation is running: both buttons show a spinner and are disabled. Also shown on the
-	// trigger if the dialog was dismissed mid-request.
-	isPending?: boolean;
-	// The caller's mutation.errorMessage, shown inside the dialog.
-	errorMessage?: string | null;
-	// Runs each time the dialog opens, e.g. mutation.reset so a previous attempt's error is gone.
-	onOpen?: () => void;
-	// Runs the action. Call `close` once it went through (e.g. in mutate's onSuccess), so a failure stays visible.
+	// The dialog can't be opened, e.g. while another action on the same item runs. Not needed for `mutation` itself.
+	disabled?: boolean;
+	// The caller's useAppMutation result. While it runs, both buttons show a spinner and are disabled (the trigger too,
+	// if the dialog was dismissed mid-request). Its error shows inside the dialog, and is gone the next time it opens.
+	mutation: { isPending: boolean; errorMessage: string | null; reset: () => void };
+	// Runs the mutation. Call `close` once it went through (e.g. in mutate's onSuccess), so a failure stays visible.
 	onConfirm: (close: () => void) => void;
 };
 
@@ -57,12 +55,14 @@ export function ConfirmActionButton({
 	destructive = false,
 	triggerVariant,
 	triggerSize,
-	isPending = false,
-	errorMessage,
-	onOpen,
+	disabled = false,
+	mutation,
 	onConfirm,
 }: ConfirmActionButtonProps) {
 	const { t } = useTranslation();
+
+	const { isPending, errorMessage } = mutation;
+	const isTriggerDisabled = disabled || isPending;
 
 	const [isOpen, setIsOpen] = useState(false);
 
@@ -71,7 +71,7 @@ export function ConfirmActionButton({
 	const confirmVariant = destructive ? "destructive" : "default";
 
 	const handleOpenChange = (open: boolean) => {
-		if (open) onOpen?.();
+		if (open) mutation.reset();
 		setIsOpen(open);
 	};
 
@@ -85,7 +85,7 @@ export function ConfirmActionButton({
 				<Button
 					variant={triggerVariant ?? defaultTriggerVariant}
 					size={triggerSize}
-					disabled={isPending}
+					disabled={isTriggerDisabled}
 				>
 					{isPending && <Spinner />}
 					<Text>{label}</Text>

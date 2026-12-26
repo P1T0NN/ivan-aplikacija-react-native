@@ -27,7 +27,7 @@ export const organizationsQueryKeys = {
     organizationJoinCode: (organizationId: string) =>
         [...organizationsQueryKeys.organization(organizationId), "join-code"] as const,
 
-    // One organization's roles: the picker's list, every page of the Roles tab and each role's page. Under
+    // One organization's roles: the picker's list, every page of the roles list and each role's page. Under
     // organization(id), so a role change (which mutations refresh through organization(id)) refreshes all of them.
     organizationRoles: (organizationId: string) =>
         [...organizationsQueryKeys.organization(organizationId), "roles"] as const,
@@ -36,7 +36,7 @@ export const organizationsQueryKeys = {
     allOrganizationRoles: (organizationId: string) =>
         [...organizationsQueryKeys.organizationRoles(organizationId), "all"] as const,
 
-    // One page of the Roles tab (fetchOrganizationRolesQuery).
+    // One page of the roles list (fetchOrganizationRolesQuery).
     organizationRolesPage: (organizationId: string, page: number) =>
         [...organizationsQueryKeys.organizationRoles(organizationId), { page }] as const,
 

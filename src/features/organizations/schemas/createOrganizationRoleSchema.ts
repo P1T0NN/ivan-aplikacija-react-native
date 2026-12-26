@@ -14,5 +14,4 @@ export const createOrganizationRoleSchema = z.object({
     permissions: z.array(z.custom<OrganizationPermission>()),
 });
 
-export type CreateOrganizationRoleInputSchema = z.input<typeof createOrganizationRoleSchema>;
 export type CreateOrganizationRoleOutputSchema = z.output<typeof createOrganizationRoleSchema>;

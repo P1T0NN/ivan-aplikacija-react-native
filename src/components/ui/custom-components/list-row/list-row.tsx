@@ -31,6 +31,8 @@ const ACCESSORY_ICONS = {
 
 type ListRowProps = {
     label: string;
+    // Small muted text under the label: what the row opens or does. Wraps, so it's never cut off.
+    description?: string;
     // SF Symbol on iOS (developer.apple.com/sf-symbols), Material Symbol on Android (fonts.google.com/icons).
     icon: SymbolViewProps["name"];
     // Current value, shown muted on the right (e.g. "System", "English").
@@ -44,9 +46,10 @@ type ListRowProps = {
     onPress?: () => void;
 };
 
-// One line in a SectionCard: icon, label, optional value, and an accessory saying what a tap does.
+// One line in a SectionCard: icon, label, optional description and value, and an accessory saying what a tap does.
 export function ListRow({
     label,
+    description,
     icon,
     value,
     hasSeparator = false,
@@ -57,6 +60,10 @@ export function ListRow({
     const theme = THEME[useColorScheme()];
 
     const iconColor = destructive ? theme.destructive : theme.foreground;
+
+    // Next to a value, only a description makes the text side take the free space: without one, the label keeps its full
+    // width and a long value (e.g. an email) is cut off.
+    const isTextFlexible = !value || description !== undefined;
 
     const isPressable = onPress !== undefined;
     const pressableRole = accessory === "external" ? "link" : "button";
@@ -77,12 +84,24 @@ export function ListRow({
                     <SymbolView name={icon} size={20} tintColor={iconColor} />
                 </View>
 
-                <Text className={cn("flex-1", destructive && "text-destructive")} numberOfLines={1}>
-                    {label}
-                </Text>
+                <View className={cn("gap-0.5", isTextFlexible && "flex-1")}>
+                    <Text className={cn(destructive && "text-destructive")} numberOfLines={1}>
+                        {label}
+                    </Text>
+
+                    {description && (
+                        <Text variant="muted" className="text-xs">
+                            {description}
+                        </Text>
+                    )}
+                </View>
 
                 {value && (
-                    <Text variant="muted" className="shrink" numberOfLines={1}>
+                    <Text
+                        variant="muted"
+                        className={cn("text-right", !isTextFlexible && "flex-1")}
+                        numberOfLines={1}
+                    >
                         {value}
                     </Text>
                 )}

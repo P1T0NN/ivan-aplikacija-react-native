@@ -14,7 +14,6 @@ import type { UpdateProfileNameOutputSchema } from "@/features/profile/schemas/u
 /**
  * Renames the signed-in user. Better Auth saves it in the `user` table and refreshes the session by itself, so the
  * Profile header shows the new name. `mutate({ name })` with the raw name: the schema trims and checks it.
- * Not optimistic: a form.
  */
 export const updateProfileName = appMutationOptions({
     mutationFn: async ({ name }: UpdateProfileNameOutputSchema) => {

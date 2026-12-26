@@ -22,7 +22,6 @@ import type { CreateOrganizationRoleResponse } from "@/features/organizations/ty
  * Rust answers 201 with the new role's id; 404 if the user isn't a member anymore, 403 without the permission,
  * 409 if another role already has that name (ignoring case), 422 if the name isn't 1 to 50 characters (the schema
  * catches that first).
- * Not optimistic: a form, and Rust may refuse the name.
  */
 export const createOrganizationRole = appMutationOptions({
     mutationFn: ({ organizationId, name, permissions }: CreateOrganizationRoleOutputSchema) =>
@@ -38,6 +37,6 @@ export const createOrganizationRole = appMutationOptions({
             }),
         ),
     schema: createOrganizationRoleSchema,
-    // The Roles tab and the "Change role" picker.
+    // The roles list and the "Change role" picker.
     invalidates: ({ organizationId }) => organizationsQueryKeys.organization(organizationId),
 });

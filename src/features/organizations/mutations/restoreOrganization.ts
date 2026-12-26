@@ -13,7 +13,6 @@ import { throwAppError } from "@/features/errors/utils/throwAppError";
  * The owner restores an archived organization within its 30 days; it comes back exactly as it was.
  * Rust answers 204; 404 if the user isn't its owner, 409 if it isn't archived or the restore period has ended.
  * `mutate(organizationId)`.
- * Not optimistic: the 30 days may have just run out, and a wrong "Restored" would confuse.
  */
 export const restoreOrganization = appMutationOptions({
     mutationFn: (organizationId: string) =>

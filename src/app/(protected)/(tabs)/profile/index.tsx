@@ -2,11 +2,11 @@
 import { ScrollView } from "react-native";
 
 // COMPONENTS
-import { ProfileAccount } from "@/components/pages/(protected)/profile/profile-account";
-import { ProfileDangerZone } from "@/components/pages/(protected)/profile/profile-danger-zone";
-import { ProfileHeader } from "@/components/pages/(protected)/profile/profile-header";
-import { ProfilePreferences } from "@/components/pages/(protected)/profile/profile-preferences";
-import { ProfileSupport } from "@/components/pages/(protected)/profile/profile-support";
+import { ProfileAccount } from "@/components/pages/(protected)/(tabs)/profile/index/profile-account";
+import { ProfileDangerZone } from "@/components/pages/(protected)/(tabs)/profile/index/profile-danger-zone";
+import { ProfileHeader } from "@/components/pages/(protected)/(tabs)/profile/index/profile-header";
+import { ProfilePreferences } from "@/components/pages/(protected)/(tabs)/profile/index/profile-preferences";
+import { ProfileSupport } from "@/components/pages/(protected)/(tabs)/profile/index/profile-support";
 import { LogoutButton } from "@/features/auth/components/logout-button/logout-button";
 
 // The Profile tab, laid out like iOS Settings: who is signed in (opens Edit profile), their account (sign-in methods,

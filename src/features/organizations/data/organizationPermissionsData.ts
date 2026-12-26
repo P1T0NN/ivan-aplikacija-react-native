@@ -7,6 +7,8 @@ import type { OrganizationPermission } from "@/features/organizations/types/orga
 export const ORGANIZATION_PERMISSION_GROUP_OPTIONS = [
     { group: "members", label: "OrganizationsData.permissionGroupMembers" },
     { group: "roles", label: "OrganizationsData.permissionGroupRoles" },
+    { group: "teams", label: "OrganizationsData.permissionGroupTeams" },
+    { group: "sales", label: "OrganizationsData.permissionGroupSales" },
     { group: "organization", label: "OrganizationsData.permissionGroupOrganization" },
 ] as const satisfies readonly { group: string; label: `OrganizationsData.${string}` }[];
 
@@ -50,6 +52,28 @@ export const ORGANIZATION_PERMISSION_OPTIONS = [
         group: "roles",
         icon: { ios: "shield", android: "shield" },
         label: "OrganizationsData.manageRoles",
+    },
+    // Only seeing them: managing a team is for its lead and the owner, never a permission. Without it, a member only sees
+    // the teams they're in.
+    {
+        permission: "view_all_teams",
+        group: "teams",
+        icon: { ios: "person.3", android: "groups" },
+        label: "OrganizationsData.viewAllTeams",
+    },
+    // Only other members' sales: everyone sees their own without it.
+    {
+        permission: "view_member_sales",
+        group: "sales",
+        icon: { ios: "banknote", android: "payments" },
+        label: "OrganizationsData.viewMemberSales",
+    },
+    // Only other members' sales: everyone may delete their own without it.
+    {
+        permission: "delete_member_sales",
+        group: "sales",
+        icon: { ios: "trash", android: "delete" },
+        label: "OrganizationsData.deleteMemberSales",
     },
     {
         permission: "edit_organization",

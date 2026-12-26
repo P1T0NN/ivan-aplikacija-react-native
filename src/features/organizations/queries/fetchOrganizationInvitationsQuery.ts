@@ -2,6 +2,10 @@
 import { RUST_API_ROUTE_PATHS } from "@/lib/api/apiConfig";
 import { rustApiFetch } from "@/lib/api/rustApiFetch";
 
+// UTILS
+import { throwAppError } from "@/features/errors/utils/throwAppError";
+import { toOffsetPaginatedResult } from "@/features/pagination/utils/toOffsetPaginatedResult";
+
 // TYPES
 import type {
     FetchOrganizationInvitationsResponse,
@@ -23,16 +27,7 @@ export function fetchOrganizationInvitationsQuery(
     return rustApiFetch<FetchOrganizationInvitationsResponse>(
         `${RUST_API_ROUTE_PATHS.organizations.fetchOrganizationInvitations(organizationId)}?${searchParams}`,
     ).match(
-        (invitationsResponse) => ({
-            mode: "offset",
-            items: invitationsResponse.invitations,
-            page,
-            limit: invitationsResponse.pageSize,
-            nextPage: invitationsResponse.nextPage,
-            totalItems: invitationsResponse.total,
-        }),
-        (error) => {
-            throw error;
-        },
+        (invitationsResponse) => toOffsetPaginatedResult(invitationsResponse.invitations, page, invitationsResponse),
+        throwAppError(),
     );
 }

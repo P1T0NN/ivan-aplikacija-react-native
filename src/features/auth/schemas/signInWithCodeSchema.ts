@@ -16,5 +16,4 @@ export const signInWithCodeSchema = z.object({
     name: z.string().optional(),
 });
 
-export type SignInWithCodeInputSchema = z.input<typeof signInWithCodeSchema>;
 export type SignInWithCodeOutputSchema = z.output<typeof signInWithCodeSchema>;

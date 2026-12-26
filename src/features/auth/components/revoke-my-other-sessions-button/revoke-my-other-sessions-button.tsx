@@ -30,9 +30,7 @@ export function RevokeMyOtherSessionsButton() {
             description={t("AuthFeature.RevokeMyOtherSessionsButton.confirmDescription", {
                 minutes: SESSION_REVOKE_DELAY_IN_MINUTES,
             })}
-            isPending={revokeMyOtherSessionsMutation.isPending}
-            errorMessage={revokeMyOtherSessionsMutation.errorMessage}
-            onOpen={revokeMyOtherSessionsMutation.reset}
+            mutation={revokeMyOtherSessionsMutation}
             onConfirm={handleRevokeOtherSessions}
         />
     );

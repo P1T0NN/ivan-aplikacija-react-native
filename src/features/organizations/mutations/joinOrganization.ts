@@ -20,7 +20,6 @@ import type { JoinOrganizationOutputSchema } from "@/features/organizations/sche
  * declines the request, so the organization only shows in the list after that. Rust answers 201 with an empty body;
  * 404 if no organization has the code, 409 if the user is already a member or already asked.
  * `mutate({ joinCode })` with the raw code: the schema trims and uppercases it.
- * Not optimistic: a form, and wrong codes are common.
  */
 export const joinOrganization = appMutationOptions({
     mutationFn: ({ joinCode }: JoinOrganizationOutputSchema) =>

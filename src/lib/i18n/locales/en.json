@@ -39,6 +39,25 @@
             "title": "Danger zone",
             "description": "Actions here are permanent and can't be undone. Only continue if you're sure."
         },
+        "DateRangePicker": {
+            "apply": "Apply"
+        },
+        "DateRangePickerHeader": {
+            "clear": "Clear",
+            "pickFirstDay": "Tap the first day.",
+            "pickLastDay": "{{day}}. Now tap the last day, up to {{maxDays}} days in total.",
+            "oneDayPicked": "{{day}} · 1 day",
+            "daysPicked": "{{range}} · {{dayCount}} days"
+        },
+        "DateRangePickerMonthSwitcher": {
+            "month": "Month",
+            "year": "Year",
+            "previousMonth": "Previous month",
+            "nextMonth": "Next month"
+        },
+        "SheetConfirm": {
+            "cancel": "Cancel"
+        },
         "HeaderSubmitButton": {
             "save": "Save",
             "create": "Create",
@@ -105,6 +124,15 @@
             "noPermissionTitle": "You don't have access",
             "noPermissionDescription": "Your role in this organization doesn't include this. Ask the owner if you need it."
         },
+        "OrganizationLeaveButton": {
+            "leaveOrganization": "Leave organization",
+            "leaveOrganizationTitle": "Leave {{organizationName}}?",
+            "leaveOrganizationDescription": "You'll lose access right away. To come back, you'll need a new invitation or join request.",
+            "leftOrganization": "You left {{organizationName}}"
+        },
+        "OrganizationJoinedBadge": {
+            "joined": "Joined"
+        },
         "OrganizationOwnerBadge": {
             "owner": "Owner"
         },
@@ -115,23 +143,82 @@
             "title": "Permissions"
         }
     },
+    "TeamsFeature": {
+        "TeamLeadBadge": {
+            "lead": "Lead"
+        }
+    },
+    "SalesFeature": {
+        "RecordSaleButton": {
+            "recordSale": "Record a sale"
+        },
+        "SaleFieldFormFields": {
+            "nameLabel": "Name",
+            "namePlaceholder": "e.g. Customer",
+            "typeLabel": "What can be typed in",
+            "requiredLabel": "Required",
+            "requiredDescription": "A sale can't be saved while this is blank."
+        },
+        "SaleSheetActions": {
+            "viewMember": "View member",
+            "deleteSale": "Delete sale"
+        },
+        "SaleSheetDelete": {
+            "title": "Delete this sale of {{amount}}?",
+            "description": "It's removed from every list and total. This can't be undone.",
+            "confirm": "Delete",
+            "deleted": "Sale deleted"
+        },
+        "SalesPeriodButtons": {
+            "custom": "Custom",
+            "pickCustomPeriod": "Pick a period"
+        },
+        "SalesSummaryCard": {
+            "saleCount_one": "{{count}} sale",
+            "saleCount_other": "{{count}} sales"
+        },
+        "SalesTeamFilter": {
+            "team": "Team",
+            "allTeams": "All teams",
+            "filterByTeam": "Filter by team: {{team}}"
+        },
+        "SalesComparison": {
+            "noPreviousData": "No previous data",
+            "vsYesterday": "vs yesterday at this time",
+            "vsPreviousDays_one": "vs the day before",
+            "vsPreviousDays_other": "vs previous {{count}} days"
+        },
+        "SalesTotalCard": {
+            "total": "Total",
+            "clear": "Clear",
+            "clearFilters": "Clear filters"
+        },
+        "SalesSortButton": {
+            "title": "Sort by",
+            "sortBy": "Sort by: {{sort}}"
+        },
+        "SalesEmpty": {
+            "title": "No sales in this period",
+            "description": "Pick a longer period to see older sales.",
+            "descriptionWithTeam": "Pick a longer period, or all teams."
+        }
+    },
     "AppTabs": {
         "home": "Home",
         "organizations": "Organizations",
         "profile": "Profile"
     },
-    "MyOrganizationLayout": {
+    "OrganizationLayout": {
         "home": "Home",
         "members": "Members",
+        "teams": "Teams",
         "settings": "Settings",
         "addMember": "Add a member",
         "inviteByEmail": "Invite by email",
         "inviteByEmailDescription": "Email someone an invitation to join.",
-        "roles": "Roles",
-        "createRole": "Create a role",
-        "you": "You",
         "edit": "Edit",
-        "editOrganization": "Edit organization"
+        "editOrganization": "Edit organization",
+        "createTeam": "Create a team"
     },
     "ProfileLayout": {
         "profile": "Profile",
@@ -148,13 +235,36 @@
         "manageRoles": "Manage roles",
         "editOrganization": "Edit the organization",
         "manageJoinRequests": "Accept or decline join requests",
+        "viewAllTeams": "See all teams",
+        "viewMemberSales": "See other members' sales",
+        "deleteMemberSales": "Delete other members' sales",
         "sortByName": "Name",
         "sortByNewest": "Newest",
         "sortByOldest": "Oldest",
         "sortByRole": "Role",
         "permissionGroupMembers": "Members",
         "permissionGroupRoles": "Roles",
-        "permissionGroupOrganization": "Organization"
+        "permissionGroupTeams": "Teams",
+        "permissionGroupSales": "Sales",
+        "permissionGroupOrganization": "Organization",
+        "USD": "US dollar (USD)",
+        "EUR": "Euro (EUR)"
+    },
+    "SalesData": {
+        "fieldTypeAny": "Anything",
+        "fieldTypeText": "Text without digits",
+        "fieldTypeNumber": "Digits only",
+        "fieldPlaceholderAny": "Write anything here",
+        "fieldPlaceholderText": "Write any text only",
+        "fieldPlaceholderNumber": "Write any digits only",
+        "today": "Today",
+        "last7Days": "7d",
+        "last30Days": "30d",
+        "last90Days": "90d",
+        "sortByNewest": "Newest",
+        "sortByOldest": "Oldest",
+        "sortByHighestAmount": "Highest amount",
+        "sortByLowestAmount": "Lowest amount"
     },
     "HomePage": {
         "title": "Home",
@@ -172,95 +282,6 @@
         },
         "LoginFormButton": {
             "continueWithEmail": "Continue with email"
-        }
-    },
-    "MyOrganizationMembersPage": {
-        "memberOne": "member",
-        "memberOther": "members",
-        "noPermissionTitle": "You can't see the members",
-        "noPermissionDescription": "Your role doesn't include seeing who's in this organization. Ask the owner if you need it.",
-        "MyOrganizationMembersHeader": {
-            "title": "Members",
-            "searchPlaceholder": "Search by name or email"
-        },
-        "MyOrganizationMembersPendingAlert": {
-            "joinRequestsTitle": "People want to join",
-            "joinRequestsDescription": "Someone asked to join with the join code. Tap to accept or decline.",
-            "invitationsTitle": "Invitations sent",
-            "invitationsDescription": "Waiting for invited people to accept. Tap to see the invitations.",
-            "bothTitle": "Join requests and invitations",
-            "bothDescription": "Join requests are waiting for your answer, and invitations for theirs. Tap to see them."
-        },
-        "MyOrganizationMembersSort": {
-            "title": "Sort members by",
-            "sortBy": "Sort by {{sort}}"
-        },
-        "MyOrganizationMembersNoResults": {
-            "title": "No members found",
-            "description": "No one's name or email starts with \"{{search}}\"."
-        },
-        "MyOrganizationMemberCard": {
-            "joined": "Joined {{date}}"
-        }
-    },
-    "MyOrganizationPage": {
-        "title": "Home page of organization"
-    },
-    "MyOrganizationRolesPage": {
-        "roleOne": "role",
-        "roleOther": "roles",
-        "noPermissionTitle": "You can't manage roles",
-        "noPermissionDescription": "Your role doesn't include managing roles. Ask the owner if you need it.",
-        "MyOrganizationRolesHeader": {
-            "title": "Roles",
-            "description": "A role decides what its members can do here. Tap one to change it."
-        },
-        "MyOrganizationRoleCard": {
-            "default": "Default"
-        }
-    },
-    "MyOrganizationYouPage": {
-        "MyOrganizationYouDetails": {
-            "title": "Details",
-            "yourRole": "Your role",
-            "created": "Created"
-        },
-        "MyOrganizationYouPermissions": {
-            "title": "What you can do",
-            "everything": "Everything",
-            "ownerDescription": "You're the owner, so every action is open to you.",
-            "none": "Your role can see this organization, but can't change anything yet."
-        }
-    },
-    "MyOrganizationSettingsPage": {
-        "noPermissionTitle": "You can't change settings",
-        "noPermissionDescription": "Your role in this organization doesn't include editing it. Ask the owner if you need it.",
-        "MyOrganizationSettingsHeader": {
-            "title": "Settings"
-        },
-        "MyOrganizationSettingsDetails": {
-            "title": "Details",
-            "name": "Name",
-            "link": "Link"
-        },
-        "MyOrganizationSettingsJoinCode": {
-            "title": "Join code",
-            "description": "Anyone with this code can ask to join. You decide who gets in.",
-            "copyAccessibilityLabel": "Join code {{joinCode}}. Copy",
-            "shareMessage": "Join {{organizationName}}: open the app, go to Organizations, tap \"Join with a code\" and enter {{joinCode}}"
-        },
-        "MyOrganizationSettingsRegenerateJoinCodeButton": {
-            "newCode": "New code",
-            "newCodeTitle": "Get a new join code?",
-            "newCodeDescription": "The old code stops working. Anyone who hasn't used it yet will need the new one.",
-            "newCodeCreated": "New join code ready"
-        },
-        "MyOrganizationSettingsDangerZone": {
-            "description": "Deleting the organization closes it for every member. You can restore it for 30 days, then it's deleted for good.",
-            "deleteOrganization": "Delete organization",
-            "deleteOrganizationTitle": "Delete {{organizationName}}?",
-            "deleteOrganizationDescription": "Nobody can open it anymore. You can restore it for 30 days, then it's deleted for good.",
-            "organizationDeleted": "{{organizationName}} was deleted. You can restore it for 30 days."
         }
     },
     "MyOrganizationsPage": {
@@ -307,6 +328,8 @@
         "description": "You'll be its owner, and you can invite people once it's created.",
         "nameLabel": "Organization name",
         "namePlaceholder": "Acme Labs",
+        "currencyLabel": "Currency",
+        "currencyDescription": "Every sale is recorded in this currency. It can't be changed later.",
         "createOrganization": "Create organization",
         "organizationCreated": "Organization created"
     },
@@ -318,9 +341,11 @@
         "myRequests": "My requests",
         "UserInvitationsAndRequestsInvitationsList": {
             "invitationOne": "invitation",
-            "invitationOther": "invitations",
-            "emptyTitle": "No invitations right now",
-            "emptyDescription": "When an organization invites your email, it shows up here."
+            "invitationOther": "invitations"
+        },
+        "UserInvitationsAndRequestsInvitationsListEmpty": {
+            "title": "No invitations right now",
+            "description": "When an organization invites your email, it shows up here."
         },
         "UserInvitationsAndRequestsInvitationCard": {
             "invitedBy": "Invited by {{inviterName}}",
@@ -371,6 +396,10 @@
             "joined": "Joined",
             "email": "Email"
         },
+        "OrganizationMemberViewSalesCard": {
+            "title": "{{memberName}} Sales · Last 30 days",
+            "yourTitle": "Your sales · Last 30 days"
+        },
         "OrganizationMemberNotFound": {
             "title": "Not a member anymore",
             "description": "This person left the organization or was removed from it.",
@@ -378,11 +407,11 @@
         },
         "OrganizationMemberActions": {
             "manageTitle": "Manage",
-            "dangerTitle": "Danger zone"
+            "leaveDescription": "If you leave, you lose access to this organization right away.",
+            "removeDescription": "If you remove this member, they lose access to this organization right away."
         },
         "OrganizationMemberChangeRole": {
-            "changeRole": "Change role",
-            "roleChanged": "Role changed"
+            "changeRole": "Change role"
         },
         "OrganizationMemberTransferOwnership": {
             "transferOwnership": "Transfer ownership",
@@ -396,23 +425,55 @@
             "removeMemberDescription": "They'll lose access right away. They can only come back with a new invitation or join request.",
             "memberRemoved": "{{memberName}} was removed"
         },
-        "OrganizationMemberLeaveButton": {
-            "leaveOrganization": "Leave organization",
-            "leaveOrganizationTitle": "Leave {{organizationName}}?",
-            "leaveOrganizationDescription": "You'll lose access right away. To come back, you'll need a new invitation or join request.",
-            "leftOrganization": "You left {{organizationName}}"
-        },
         "OrganizationMemberRolePicker": {
             "title": "Change role",
-            "defaultRole": "{{roleName}} (default)"
+            "defaultRole": "{{roleName}} (default)",
+            "roleChanged": "Role changed"
+        }
+    },
+    "OrganizationMemberSalesPage": {
+        "title": "{{memberName}} Sales",
+        "yourTitle": "Your sales",
+        "titleWithoutName": "Sales",
+        "saleOne": "sale",
+        "saleOther": "sales",
+        "OrganizationMemberSaleCard": {
+            "noTeam": "No team"
+        }
+    },
+    "OrganizationMembersPage": {
+        "memberOne": "member",
+        "memberOther": "members",
+        "noPermissionTitle": "You can't see the members",
+        "noPermissionDescription": "Your role doesn't include seeing who's in this organization. Ask the owner if you need it.",
+        "OrganizationMembersHeader": {
+            "title": "Members",
+            "searchPlaceholder": "Search by name or email"
+        },
+        "OrganizationMembersPendingAlert": {
+            "joinRequestsTitle": "People want to join",
+            "joinRequestsDescription": "Someone asked to join with the join code. Tap to accept or decline.",
+            "invitationsTitle": "Invitations sent",
+            "invitationsDescription": "Waiting for invited people to accept. Tap to see the invitations.",
+            "bothTitle": "Join requests and invitations",
+            "bothDescription": "Join requests are waiting for your answer, and invitations for theirs. Tap to see them."
+        },
+        "OrganizationMembersSortButton": {
+            "title": "Sort members by",
+            "sortBy": "Sort by {{sort}}"
+        },
+        "OrganizationMembersEmpty": {
+            "title": "No members found",
+            "description": "No one's name or email starts with \"{{search}}\"."
+        },
+        "OrganizationMemberCard": {
+            "joined": "Joined {{date}}"
         }
     },
     "OrganizationMembersInviteMemberPage": {
         "title": "Invite member",
-        "OrganizationMembersInviteMemberHeader": {
-            "heading": "Invite by email",
-            "description": "Only people who already have an account can be invited. They'll get an email and can accept it in the app, under Invitations and requests, for 7 days."
-        },
+        "heading": "Invite by email",
+        "description": "Only people who already have an account can be invited. They'll get an email and can accept it in the app, under Invitations and requests, for 7 days.",
         "OrganizationMembersInviteMemberForm": {
             "emailLabel": "Email",
             "emailPlaceholder": "name@example.com",
@@ -471,6 +532,31 @@
             "revoked": "Invitation revoked"
         }
     },
+    "OrganizationPage": {
+        "OrganizationHomeEveryonesSales": {
+            "title": "Sales"
+        },
+        "OrganizationHomeYourSales": {
+            "title": "Your sales"
+        },
+        "OrganizationHomeSalesHero": {
+            "period": "Last 30 days",
+            "sales_one": "sale",
+            "sales_other": "sales",
+            "average": "average sale",
+            "noSales": "No sales yet. The first one shows up here."
+        },
+        "OrganizationHomeSalesChart": {
+            "today": "Today"
+        },
+        "OrganizationHomeLatestSales": {
+            "title": "Latest sales",
+            "seeAll": "See all sales"
+        },
+        "OrganizationHomeLatestSaleRow": {
+            "noTeam": "No team"
+        }
+    },
     "OrganizationRolePage": {
         "title": "Role",
         "OrganizationRoleNotFound": {
@@ -490,24 +576,140 @@
             "roleSaved": "Role saved"
         },
         "OrganizationRoleDeleteButton": {
-            "dangerTitle": "Danger zone",
             "deleteRole": "Delete role",
             "deleteRoleTitle": "Delete {{roleName}}?",
             "deleteRoleDescription": "This can't be undone. A role that members still have can't be deleted: give them another role first.",
             "roleDeleted": "{{roleName}} deleted"
         }
     },
+    "OrganizationRolesPage": {
+        "title": "Roles",
+        "createRole": "Create a role",
+        "roleOne": "role",
+        "roleOther": "roles",
+        "noPermissionTitle": "You can't manage roles",
+        "noPermissionDescription": "Your role doesn't include managing roles. Ask the owner if you need it.",
+        "OrganizationRolesHeader": {
+            "description": "A role decides what its members can do here. Tap one to change it."
+        },
+        "OrganizationRoleCard": {
+            "default": "Default"
+        }
+    },
     "OrganizationRolesCreateRolePage": {
         "title": "New role",
-        "OrganizationRolesCreateRoleHeader": {
-            "heading": "Create a role",
-            "description": "Name it and pick what its members can do. You can change both later."
-        },
+        "heading": "Create a role",
+        "description": "Name it and pick what its members can do. You can change both later.",
         "OrganizationRolesCreateRoleForm": {
             "nameLabel": "Name",
             "namePlaceholder": "e.g. Moderator",
             "createRole": "Create role",
             "roleCreated": "Role created"
+        }
+    },
+    "OrganizationSaleFieldPage": {
+        "title": "Sale field",
+        "notFoundTitle": "Field deleted",
+        "notFoundDescription": "Someone deleted this field meanwhile.",
+        "backToFields": "Back to sale fields",
+        "OrganizationSaleFieldForm": {
+            "oldSalesHint": "Sales that are already recorded stay as they are.",
+            "save": "Save",
+            "fieldSaved": "Field saved"
+        },
+        "OrganizationSaleFieldDeleteButton": {
+            "deleteField": "Delete field",
+            "deleteFieldTitle": "Delete {{fieldName}}?",
+            "deleteFieldDescription": "It disappears from \"Record a sale\". Sales that are already recorded keep what was filled in.",
+            "fieldDeleted": "{{fieldName}} was deleted"
+        }
+    },
+    "OrganizationSaleFieldsPage": {
+        "title": "Sale fields",
+        "addField": "Add a field",
+        "description": "Every sale has an amount and a team. Add anything else people should fill in, in the order they see it.",
+        "emptyTitle": "No extra fields yet",
+        "emptyDescription": "Add one, for example \"Customer\" or \"Invoice number\".",
+        "limitReached": "You have {{max}} fields, the most possible. Delete one to add another.",
+        "OrganizationSaleFieldsList": {
+            "cancel": "Cancel",
+            "saveOrder": "Save order",
+            "orderSaved": "Order saved"
+        },
+        "OrganizationSaleFieldCard": {
+            "required": "Required",
+            "moveUp": "Move {{fieldName}} up",
+            "moveDown": "Move {{fieldName}} down"
+        }
+    },
+    "OrganizationSaleFieldsCreateSaleFieldPage": {
+        "title": "New field",
+        "heading": "Add a field",
+        "description": "Everyone in the organization sees it when they record a sale.",
+        "OrganizationSaleFieldsCreateSaleFieldForm": {
+            "addField": "Add field",
+            "fieldAdded": "Field added"
+        }
+    },
+    "OrganizationSalesPage": {
+        "title": "{{organizationName}} Sales",
+        "saleOne": "sale",
+        "saleOther": "sales"
+    },
+    "OrganizationSettingsPage": {
+        "OrganizationSettingsHeader": {
+            "title": "Settings"
+        },
+        "OrganizationSettingsSegmentedControl": {
+            "you": "You",
+            "organization": "Organization",
+            "accessibilityLabel": "Settings section"
+        },
+        "OrganizationSettingsDetails": {
+            "title": "Details",
+            "name": "Name",
+            "link": "Link"
+        },
+        "OrganizationSettingsJoinCode": {
+            "title": "Join code",
+            "description": "Anyone with this code can ask to join. You decide who gets in.",
+            "copyAccessibilityLabel": "Join code {{joinCode}}. Copy",
+            "shareMessage": "Join {{organizationName}}: open the app, go to Organizations, tap \"Join with a code\" and enter {{joinCode}}"
+        },
+        "OrganizationSettingsRegenerateJoinCodeButton": {
+            "newCode": "New code",
+            "newCodeTitle": "Get a new join code?",
+            "newCodeDescription": "The old code stops working. Anyone who hasn't used it yet will need the new one.",
+            "newCodeCreated": "New join code ready"
+        },
+        "OrganizationSettingsManage": {
+            "title": "Manage",
+            "manageRoles": "Manage roles",
+            "manageRolesDescription": "A role decides what its members can do here.",
+            "manageSaleFields": "Manage sale fields",
+            "manageSaleFieldsDescription": "Choose what people fill in when they record a sale."
+        },
+        "OrganizationSettingsDangerZone": {
+            "description": "Deleting the organization closes it for every member. You can restore it for 30 days, then it's deleted for good.",
+            "deleteOrganization": "Delete organization",
+            "deleteOrganizationTitle": "Delete {{organizationName}}?",
+            "deleteOrganizationDescription": "Nobody can open it anymore. You can restore it for 30 days, then it's deleted for good.",
+            "organizationDeleted": "{{organizationName}} was deleted. You can restore it for 30 days."
+        },
+        "OrganizationSettingsYouDetails": {
+            "title": "Details",
+            "yourRole": "Your role",
+            "created": "Created"
+        },
+        "OrganizationSettingsYouLeave": {
+            "description": "If you leave, you lose access to this organization right away.",
+            "ownerCannotLeave": "You own this organization. To leave it, transfer ownership to another member first, on their page in Members."
+        },
+        "OrganizationSettingsYouPermissions": {
+            "title": "What you can do",
+            "everything": "Everything",
+            "ownerDescription": "You're the owner, so every action is open to you.",
+            "none": "Your role can see this organization, but can't change anything yet."
         }
     },
     "OrganizationSettingsEditOrganizationPage": {
@@ -519,15 +721,159 @@
             "nameSaved": "Name saved"
         }
     },
-    "ProfileDeleteAccountPage": {
-        "ProfileDeleteAccountHeader": {
-            "heading": "Delete your account",
-            "description": "Your account, your memberships in organizations, and your invitations and join requests are deleted for good. This can't be undone."
+    "OrganizationTeamAddMembersPage": {
+        "title": "Add members",
+        "personOne": "person",
+        "personOther": "people",
+        "noPermissionTitle": "You can't add people",
+        "noPermissionDescription": "Only the team's lead or the organization's owner can add people to it.",
+        "OrganizationTeamAddMembersHeader": {
+            "description": "People in your organization who aren't in this team yet.",
+            "searchPlaceholder": "Search by name"
         },
+        "OrganizationTeamAddMembersCard": {
+            "add": "Add",
+            "addPerson": "Add {{name}}",
+            "added": "{{name}} is in the team"
+        },
+        "OrganizationTeamAddMembersEmpty": {
+            "noResultsTitle": "No one found",
+            "noResultsDescription": "No one who can be added has a name starting with \"{{search}}\".",
+            "everyoneAddedTitle": "Everyone is in this team",
+            "everyoneAddedDescription": "There's no one left in the organization to add."
+        }
+    },
+    "OrganizationTeamMembersPage": {
+        "title": "Team members",
+        "addMembers": "Add members",
+        "OrganizationTeamMembersHeader": {
+            "searchPlaceholder": "Search by name"
+        },
+        "OrganizationTeamMembersEmpty": {
+            "noResultsTitle": "No one found",
+            "noResultsDescription": "No one in this team has a name starting with \"{{search}}\"."
+        },
+        "OrganizationTeamMemberActions": {
+            "makeLead": "Make team lead",
+            "remove": "Remove from team"
+        },
+        "OrganizationTeamMemberTransferLead": {
+            "title": "Make {{name}} the team lead?",
+            "description": "They'll manage this team and its members. The current lead stays in it as a normal member, and only the new lead or the owner can change this back.",
+            "confirm": "Make lead",
+            "transferred": "{{name}} now leads the team"
+        },
+        "OrganizationTeamMemberRemove": {
+            "title": "Remove {{name}} from this team?",
+            "description": "They stay in the organization, and can be added to the team again.",
+            "confirm": "Remove",
+            "removed": "{{name}} was removed from the team"
+        },
+        "memberOne": "member",
+        "memberOther": "members",
+        "OrganizationTeamMemberCard": {
+            "joined": "Joined {{date}}"
+        }
+    },
+    "OrganizationTeamPage": {
+        "edit": "Edit",
+        "editTeam": "Edit team",
+        "OrganizationTeamLinks": {
+            "viewMembers": "View all Team Members",
+            "settings": "Team settings"
+        },
+        "OrganizationTeamNotFound": {
+            "title": "This team isn't available",
+            "description": "It was deleted, or you're not in it anymore.",
+            "backToTeams": "Back to teams"
+        },
+        "OrganizationTeamSalesCard": {
+            "title": "Sales · Last 30 days"
+        }
+    },
+    "OrganizationTeamSalesPage": {
+        "title": "{{teamName}} Sales",
+        "titleWithoutName": "Team sales",
+        "saleOne": "sale",
+        "saleOther": "sales"
+    },
+    "OrganizationTeamSettingsPage": {
+        "title": "Team settings",
+        "noPermissionTitle": "Nothing to change here",
+        "noPermissionDescription": "Only people in this team or the organization's owner can open its settings.",
+        "OrganizationTeamSettingsDangerZone": {
+            "leaveDescription": "If you leave, only the team's lead or the organization's owner can add you again.",
+            "deleteDescription": "Deleting the team is permanent. Its members stay in the organization.",
+            "leadCannotLeave": "You lead this team. To leave it, make someone else the lead first, in View all Team Members on the team's page."
+        },
+        "OrganizationTeamSettingsLeaveButton": {
+            "leaveTeam": "Leave team",
+            "leaveTeamTitle": "Leave {{teamName}}?",
+            "leaveTeamDescription": "You'll stay in the organization. To come back, the team's lead or the organization's owner has to add you.",
+            "leftTeam": "You left {{teamName}}"
+        },
+        "OrganizationTeamSettingsDeleteButton": {
+            "deleteTeam": "Delete team",
+            "deleteTeamTitle": "Delete {{teamName}}?",
+            "deleteTeamDescription": "The team is deleted for everyone in it. This can't be undone.",
+            "teamDeleted": "{{teamName}} was deleted"
+        }
+    },
+    "OrganizationTeamsPage": {
+        "teamOne": "team",
+        "teamOther": "teams",
+        "OrganizationTeamsHeader": {
+            "title": "Teams"
+        },
+        "OrganizationTeamCard": {
+            "membersAndLead_one": "{{count}} member · Led by {{leadName}}",
+            "membersAndLead_other": "{{count}} members · Led by {{leadName}}"
+        },
+        "OrganizationTeamsEmpty": {
+            "title": "No teams yet",
+            "ownerDescription": "Group the people in your organization into teams, each with its own lead.",
+            "memberDescription": "When the owner creates a team, it shows up here.",
+            "notInTeamTitle": "You're not in a team yet",
+            "notInTeamDescription": "When you're added to a team, it shows up here.",
+            "createTeam": "Create team"
+        }
+    },
+    "OrganizationTeamEditTeamPage": {
+        "title": "Edit team",
+        "noPermissionTitle": "You can't edit this team",
+        "noPermissionDescription": "Only the team's lead or the organization's owner can edit it.",
+        "OrganizationTeamEditForm": {
+            "nameLabel": "Name",
+            "descriptionLabel": "Description (optional)",
+            "descriptionPlaceholder": "What is this team for?",
+            "save": "Save",
+            "teamSaved": "Team saved"
+        }
+    },
+    "OrganizationTeamsCreateTeamPage": {
+        "title": "New team",
+        "heading": "Create a team",
+        "description": "You'll be its lead. Once it's created, you can add people and hand the lead to someone else.",
+        "OrganizationTeamsCreateTeamForm": {
+            "nameLabel": "Name",
+            "namePlaceholder": "e.g. Marketing",
+            "descriptionLabel": "Description (optional)",
+            "descriptionPlaceholder": "What is this team for?",
+            "createTeam": "Create team",
+            "teamCreated": "Team created"
+        }
+    },
+    "ProfileDeleteAccountPage": {
+        "heading": "Delete your account",
+        "description": "Your account, your memberships in organizations, and your invitations and join requests are deleted for good. This can't be undone.",
         "ProfileDeleteAccountOwnedOrganizations": {
             "title": "First, hand over your organizations",
             "description": "You own these organizations. Transfer ownership to another member or delete each one, then come back.",
             "goToOrganizations": "Go to organizations"
+        },
+        "ProfileDeleteAccountLedTeams": {
+            "title": "Hand over the teams you lead",
+            "description": "Open each team and make someone else its lead, then come back. If nobody else is in it, add someone first, or ask the organization's owner to delete it."
         },
         "ProfileDeleteAccountArchivedWarning": {
             "title": "Deleted organizations go too",
@@ -609,6 +955,28 @@
             "safetyNote": "You can always sign in with a code sent to your email, so disconnecting Google never locks you out."
         }
     },
+    "RecordSalePage": {
+        "title": "Record a sale",
+        "heading": "Record a sale",
+        "description": "It's saved under your name.",
+        "noOrganizationsTitle": "You're not in an organization yet",
+        "noOrganizationsDescription": "Sales are recorded in an organization. Create one, or join one first.",
+        "openMyOrganizations": "Go to Organizations",
+        "RecordSaleForm": {
+            "organizationLabel": "Organization",
+            "organizationPlaceholder": "Pick an organization",
+            "teamLabel": "Team",
+            "teamPlaceholder": "Pick a team",
+            "amountLabel": "Amount",
+            "amountInCurrencyLabel": "Amount ({{currency}})",
+            "amountPlaceholder": "0.00",
+            "recordSale": "Record sale",
+            "saleRecorded": "Sale recorded"
+        },
+        "RecordSaleCustomField": {
+            "optionalLabel": "{{fieldName}} (optional)"
+        }
+    },
     "RegisterPage": {
         "haveAccount": "Already have an account?",
         "signIn": "Sign in",
@@ -656,7 +1024,8 @@
             "OWNER_CHANGE_NEEDS_TRANSFER": "Only an ownership transfer can change the owner.",
             "OWNERSHIP_TRANSFER_CONFLICT": "Something changed in the organization meanwhile. Refresh and try again.",
             "NOT_A_MEMBER_ANYMORE": "You're not a member of this organization anymore.",
-            "OWNER_CANNOT_LEAVE": "The owner can't leave. Transfer ownership to someone else first.",
+            "TEAM_LEAD_CANNOT_LEAVE": "You lead a team in this organization. Make someone else its lead first.",
+            "TEAM_LEAD_CANNOT_BE_REMOVED": "This person leads a team in this organization. Make someone else its lead first.",
             "CANNOT_RESTORE": "This organization was already restored, or its 30 days to restore it have passed.",
             "EMAIL_ALREADY_MEMBER": "Someone in this organization already uses this email.",
             "ROLE_NOT_FOUND": "This role doesn't exist anymore.",
@@ -664,8 +1033,27 @@
             "ROLE_IN_USE": "Members still have this role. Give them another role first."
         },
         "Profile": {
-            "OWNS_ORGANIZATIONS": "Transfer or delete the organizations you own first.",
+            "OWNS_ORGANIZATIONS_OR_LEADS_TEAMS": "First transfer or delete the organizations you own, and make someone else the lead of the teams you lead.",
             "DELETION_CODE_INVALID": "This code is wrong or has expired. Check it, or send a new code."
+        },
+        "Teams": {
+            "TEAM_NAME_TAKEN": "Another team already has this name.",
+            "TEAM_NOT_FOUND": "This team was deleted, or you're not in it anymore.",
+            "LEAD_OR_OWNER_ONLY": "Only the team's lead or the organization's owner can do this.",
+            "MEMBER_OR_TEAM_NOT_FOUND": "This person or team isn't in the organization anymore.",
+            "ALREADY_IN_TEAM": "This person is already in the team.",
+            "TEAM_MEMBER_NOT_FOUND": "This person isn't in the team anymore, or the team was deleted.",
+            "TEAM_CHANGED": "The team changed meanwhile. Refresh and try again.",
+            "LEAD_CANNOT_LEAVE": "You lead this team. Make someone else the lead first.",
+            "LEAD_CANNOT_BE_REMOVED": "This person leads the team. Make someone else the lead first."
+        },
+        "Sales": {
+            "TEAMS_OR_FIELDS_CHANGED": "Your teams or this organization's sale fields changed. Open this page again and check them.",
+            "SALE_NOT_FOUND": "This sale was already deleted.",
+            "FIELD_NOT_FOUND": "This field was deleted.",
+            "FIELD_NAME_TAKEN": "Another field already has this name.",
+            "FIELD_NAME_TAKEN_OR_TOO_MANY": "Another field already has this name, or there are 10 fields already.",
+            "FIELDS_CHANGED": "Someone changed the fields meanwhile. Check them and set the order again."
         }
     },
     "ValidationMessages": {
@@ -703,6 +1091,12 @@
         },
         "deleteUserAccountSchema": {
             "sixDigits": "Enter the 6-digit code from the email."
+        },
+        "recordSaleSchema": {
+            "amountFormat": "Enter an amount like 1250 or 12.50.",
+            "amountRange": "Must be more than 0 and at most 100,000,000.00.",
+            "onlyDigits": "Use only digits.",
+            "noDigits": "Don't use digits."
         },
         "signInWithCodeSchema": {
             "codeDigits": "Enter the {{length}}-digit code from the email."

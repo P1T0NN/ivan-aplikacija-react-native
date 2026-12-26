@@ -13,5 +13,4 @@ export const updateOrganizationRoleSchema = createOrganizationRoleSchema
     .partial()
     .extend({ organizationId: z.string(), roleId: z.string() });
 
-export type UpdateOrganizationRoleInputSchema = z.input<typeof updateOrganizationRoleSchema>;
 export type UpdateOrganizationRoleOutputSchema = z.output<typeof updateOrganizationRoleSchema>;

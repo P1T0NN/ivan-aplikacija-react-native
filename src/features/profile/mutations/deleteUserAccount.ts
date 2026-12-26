@@ -19,7 +19,7 @@ import type { DeleteUserAccountOutputSchema } from "@/features/profile/schemas/d
  * them (sessions, memberships, requests). Then the app signs out like signOut does: Better Auth clears the stored
  * session (its row is already gone, which sign-out accepts), the cache is emptied, and the root layout shows login.
  * Rust answers 204; 422 if the code is wrong, expired or was tried too often, 409 if the user became an owner
- * meanwhile, 429 when tried too often. Not optimistic: Rust checks the code.
+ * or a team's lead meanwhile, 429 when tried too often.
  */
 export const deleteUserAccount = appMutationOptions({
     mutationFn: async ({ code }: DeleteUserAccountOutputSchema) => {
@@ -29,7 +29,7 @@ export const deleteUserAccount = appMutationOptions({
         }).match(
             () => undefined,
             throwAppError({
-                409: "ErrorMessages.Profile.OWNS_ORGANIZATIONS",
+                409: "ErrorMessages.Profile.OWNS_ORGANIZATIONS_OR_LEADS_TEAMS",
                 422: "ErrorMessages.Profile.DELETION_CODE_INVALID",
             }),
         );
