@@ -110,7 +110,7 @@ Folders in parentheses only organize files: they're never part of the URL, so `r
 
     // TYPES
     import type { AppLanguage } from "@/lib/i18n/config";
-    import type { CursorPaginatedResult, OffsetPaginatedResult } from "@/features/pagination/types/paginationTypes";
+    import type { OffsetPaginatedResult } from "@/features/pagination/types/paginationTypes";
     ```
 
     Never `import { SUPPORTED_LANGUAGES, type AppLanguage } from "@/lib/i18n/config"`.
@@ -201,10 +201,9 @@ Folders in parentheses only organize files: they're never part of the URL, so `r
 - The sort or a filter above a list: `ChoiceSheetButton` (`components/ui/custom-components/choice-sheet-button/`), a small round button that shows the picked option and opens a `ChoiceList`.
 - Picking a period (first and last day): `DateRangePicker` (`components/ui/custom-components/date-range-picker/`), as sheet content. Days are strings like `"2026-12-25"` in the phone's time zone (`utils/toIsoDay`, `parseIsoDay`), never `new Date("2026-12-25")`, which is another day in some time zones.
 - Picking the app's language: `LanguageSelector` (`components/ui/custom-components/language-selector/`), as sheet content.
-- Links to websites: `ExternalLink` (`components/ui/custom-components/external-link/`), which opens them in an in-app browser instead of leaving the app.
+- Links to websites: `WebBrowser.openBrowserAsync` (`expo-web-browser`), which opens them in an in-app browser instead of leaving the app.
 - A value the user may want to paste elsewhere (a code, an email): `CopyButton` (`components/ui/custom-components/copy-button/`). It wraps what you show, copies `value` on tap and says "Copied" for a moment. Never call `expo-clipboard` yourself.
 - Sending something out of the app (a join code, a link): `ShareButton` (`components/ui/custom-components/share-button/`), with a translated `message`. Never call `Share.share` yourself.
-- Showing how much of something is used (a quota, a limit): `ProgressBar` (`components/ui/custom-components/progress-bar/`). It turns yellow, then red, as it fills.
 
 ## Validation
 
@@ -219,12 +218,12 @@ Two kinds of failure, never mixed. **Expected failures are values** (`Result` fr
 
 **Expected failures**
 
-- An expected failure is an `AppError` (`lib/neverthrow/appError.ts`): a plain object told apart by `type` (`network`, `http`, `parse`, `notFound`, `validation`, `unexpected`). Build it with its helper and return it: `return err(notFoundError("User not found"))`. Never `throw` an `AppError`.
+- An expected failure is an `AppError` (`lib/neverthrow/appError.ts`): a plain object told apart by `type` (`network`, `http`, `parse`). Build it with its helper and return it: `return err(networkError(cause))`. Never `throw` an `AppError`.
 - Add a member to the `AppError` union only when a new kind of failure needs different handling; otherwise reuse one.
 - A function that can fail in an expected way says so in its return type: `Result<User, AppError>`, or `ResultAsync<User, AppError>` when async. Success is `ok(value)`, or `ok()` for an action.
 - The caller handles the `Err`: pass it on (`if (result.isErr()) return err(result.error)`, or chain with `map` / `andThen`), or react to it by checking `result.error.type`. Never `_unsafeUnwrap` outside tests.
 - Wrap code that throws for an expected reason (a library's "wrong code" error, a parser): `ResultAsync.fromPromise` / `Result.fromThrowable`, mapping the thrown value to an `AppError`.
-- A query that finds nothing returns `null`; the caller decides whether that's a `notFound`.
+- A query that finds nothing returns `null`; the caller decides what that means.
 
 **Defects**
 
@@ -255,7 +254,7 @@ Never call `fetch` directly. Both helpers below return `ResultAsync<T, AppError>
 
 - `rustApiFetch` takes only the path: it adds `EXPO_PUBLIC_RUST_API_URL`, sends `body` as JSON and sets the headers. Never build a Rust URL by hand.
 - `rustApiFetch` is the same call in the app and on our server; it picks the `Authorization` header itself. In the app: the signed-in user's JWT (Better Auth's `jwt` plugin), from `getRustApiJwt` (`lib/betterAuth/client/`), reused until shortly before it expires (`RUST_API_JWT_LIFETIME_SECONDS` in `lib/betterAuth/config.ts`). On our server (API routes, Better Auth): `RUST_API_SECRET`, which Rust's `/internal/...` routes require. Never call `authClient.token()` yourself. A cached JWT belongs to one session, so sign-out (`signOut`) needs nothing beyond `authClient.signOut()` for it; it also clears the TanStack Query cache, so the next account never sees the previous user's data.
-- Every API path lives in `lib/api/apiConfig.ts`, never as a string literal at the call site: Rust server paths in `RUST_API_ROUTE_PATHS`, our own Expo API routes (`app/api/`) in `EXPO_API_ROUTE_PATHS`. Group them by feature (`RUST_API_ROUTE_PATHS.emails.sendSignInCode`). A new endpoint gets its entry there first, with only its method (`// GET`) above it. Who may call it and which status codes Rust answers go in the comment of its mutation or query, nowhere else.
+- Every API path lives in `lib/api/apiConfig.ts`, never as a string literal at the call site: `RUST_API_ROUTE_PATHS`. Group them by feature (`RUST_API_ROUTE_PATHS.emails.sendSignInCode`). A new endpoint gets its entry there first, with only its method (`// GET`) above it. Who may call it and which status codes Rust answers go in the comment of its mutation or query, nowhere else.
 - `fetchJson` needs an absolute URL: on iOS and Android there is no current site to resolve `/path` against.
 - TanStack Query needs thrown errors: inside a `queryFn`, unwrap with `.match((data) => data, throwAppError())`. A paginated list maps its page with `toOffsetPaginatedResult` (`features/pagination/utils/`), never by hand.
 - Inside a mutation's `mutationFn` (in its `appMutationOptions`), unwrap with `.match((data) => data, throwAppError({ 403: "ErrorMessages.Organizations.ACTION_NOT_ALLOWED", … }))` (`features/errors/utils/throwAppError.ts`). The mutation file already documents what each Rust status means there, so it also names the message for each status where the general one would mislead (404 "doesn't exist anymore" when it means "no organization has this code"). `getErrorMessageKey` and `useAppMutation` pick them up, so components never list error messages. `throwAppError()` with no keys keeps the general messages.

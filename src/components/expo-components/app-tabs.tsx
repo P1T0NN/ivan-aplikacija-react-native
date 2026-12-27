@@ -20,7 +20,9 @@ export default function AppTabs() {
         <NativeTabs
             backgroundColor={theme.background}
             indicatorColor={theme.muted}
-            labelStyle={{ selected: { color: theme.foreground } }}
+            // The open tab's icon, then its label. Without a color for the icon, iOS makes it blue.
+            tintColor={theme.primary}
+            labelStyle={{ selected: { color: theme.primary } }}
         >
             <NativeTabs.Trigger name="index">
                 <NativeTabs.Trigger.Label>{t("AppTabs.home")}</NativeTabs.Trigger.Label>

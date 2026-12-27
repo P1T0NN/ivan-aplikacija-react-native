@@ -5,6 +5,7 @@ import { View } from "react-native";
 import { SymbolView } from "expo-symbols";
 
 // LIBRARIES
+import { THEME } from "@/lib/theme";
 import { useTranslation } from "react-i18next";
 import Animated, { FadeInDown, useAnimatedStyle } from "react-native-reanimated";
 
@@ -12,6 +13,7 @@ import Animated, { FadeInDown, useAnimatedStyle } from "react-native-reanimated"
 import { Text } from "@/components/ui/text";
 
 // HOOKS
+import { useColorScheme } from "@/hooks/useColorScheme";
 import { useSpringIn } from "@/hooks/useSpringIn";
 
 // UTILS
@@ -41,9 +43,10 @@ const CARD_ENTERING = FadeInDown.delay(100).duration(400);
 
 // What first place wins this month, and for what: the most money or the most sales. Nothing without a prize, or on a past
 // month: Rust only sends the prize as it is now, and LeaderboardWinners shows the one that was won then.
-// A gold card whose gift swings into place.
+// A purple card whose gift swings into place.
 export function LeaderboardPrize({ leaderboard, contenderType }: LeaderboardPrizeProps) {
     const { t } = useTranslation();
+    const theme = THEME[useColorScheme()];
 
     const swingProgress = useSpringIn({ delay: 500, dampingRatio: 0.3 });
 
@@ -60,10 +63,10 @@ export function LeaderboardPrize({ leaderboard, contenderType }: LeaderboardPriz
 
     return (
         <Animated.View entering={CARD_ENTERING}>
-            <View className="flex-row items-center gap-4 rounded-3xl border border-amber-400/50 bg-amber-400/10 px-5 py-4">
+            <View className="flex-row items-center gap-4 rounded-3xl border border-primary/30 bg-primary/10 px-5 py-4">
                 <Animated.View style={swingStyle}>
-                    <View className="size-12 items-center justify-center rounded-2xl bg-amber-400">
-                        <SymbolView name={{ ios: "gift.fill", android: "redeem" }} size={24} tintColor="black" />
+                    <View className="size-12 items-center justify-center rounded-2xl bg-primary">
+                        <SymbolView name={{ ios: "gift.fill", android: "redeem" }} size={24} tintColor={theme.primaryForeground} />
                     </View>
                 </Animated.View>
 

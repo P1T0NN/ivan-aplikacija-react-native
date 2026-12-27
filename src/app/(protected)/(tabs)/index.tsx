@@ -1,27 +1,27 @@
-// REACT NATIVE IMPORTS
-import { View } from "react-native";
-
-// LIBRARIES
-import { useTranslation } from "react-i18next";
-
 // COMPONENTS
-import { Text } from "@/components/ui/text";
-import { RecordSaleButton } from "@/features/sales/components/record-sale-button/record-sale-button";
+import { HomeClimb } from "@/components/pages/(protected)/(tabs)/index/home-climb";
+import { HomeExampleProvider } from "@/components/pages/(protected)/(tabs)/index/home-example-provider";
+import { HomeHero } from "@/components/pages/(protected)/(tabs)/index/home-hero";
+import { HomeRoles } from "@/components/pages/(protected)/(tabs)/index/home-roles";
+import { HomeScrollView } from "@/components/pages/(protected)/(tabs)/index/home-scroll-view";
+import { HomeSell } from "@/components/pages/(protected)/(tabs)/index/home-sell";
+import { HomeStart } from "@/components/pages/(protected)/(tabs)/index/home-start";
+import { HomeTeamRace } from "@/components/pages/(protected)/(tabs)/index/home-team-race";
 
-// Placeholder for the Home tab until the real screen is built, with "Record a sale". Sign out is on the Profile tab.
+// The Home tab: explains the app by letting the user try it. They record sales in a made-up organization and see everything
+// react: the total, their place, their team's place, and the prize. All with the app's own components, and only on the phone:
+// it asks Rust for nothing.
 export default function HomePage() {
-    const { t } = useTranslation();
-
     return (
-        <View className="flex-1 items-center justify-center gap-6 bg-background px-6">
-            <View className="items-center gap-2">
-                <Text variant="h1">{t("HomePage.title")}</Text>
-                <Text variant="muted" className="text-center">
-                    {t("HomePage.description")}
-                </Text>
-            </View>
-
-            <RecordSaleButton />
-        </View>
+        <HomeExampleProvider>
+            <HomeScrollView>
+                <HomeHero />
+                <HomeSell />
+                <HomeClimb />
+                <HomeTeamRace />
+                <HomeRoles />
+                <HomeStart />
+            </HomeScrollView>
+        </HomeExampleProvider>
     );
 }

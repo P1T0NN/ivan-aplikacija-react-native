@@ -1,6 +1,6 @@
-// Gold, silver and bronze by rank. The same in dark mode, so text on them is always black. No medal after third place.
+// Gold, silver and bronze by rank. Darker in dark mode, so text on them is text-foreground. No medal after third place.
 export const LEADERBOARD_MEDALS: Record<number, { backgroundClass: string; borderClass: string } | undefined> = {
-    1: { backgroundClass: "bg-amber-400", borderClass: "border-amber-400" },
-    2: { backgroundClass: "bg-zinc-300", borderClass: "border-zinc-300" },
-    3: { backgroundClass: "bg-orange-400", borderClass: "border-orange-400" },
+    1: { backgroundClass: "bg-rank-1", borderClass: "border-rank-1" },
+    2: { backgroundClass: "bg-rank-2", borderClass: "border-rank-2" },
+    3: { backgroundClass: "bg-rank-3", borderClass: "border-rank-3" },
 };

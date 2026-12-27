@@ -5,6 +5,7 @@ import { View } from "react-native";
 import { SymbolView } from "expo-symbols";
 
 // LIBRARIES
+import { THEME } from "@/lib/theme";
 import { useTranslation } from "react-i18next";
 import Animated, { useAnimatedStyle } from "react-native-reanimated";
 
@@ -13,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
 
 // HOOKS
+import { useColorScheme } from "@/hooks/useColorScheme";
 import { useSpringIn } from "@/hooks/useSpringIn";
 
 // UTILS
@@ -42,6 +44,8 @@ const TROPHY_DELAY_MS = 250;
 // itself springs in.
 export function LeaderboardAwardCard({ award, hasMoreAwards, onClose }: LeaderboardAwardCardProps) {
     const { t, i18n } = useTranslation();
+
+    const theme = THEME[useColorScheme()];
 
     const cardProgress = useSpringIn();
     const trophyProgress = useSpringIn({ delay: TROPHY_DELAY_MS, dampingRatio: 0.4 });
@@ -94,7 +98,7 @@ export function LeaderboardAwardCard({ award, hasMoreAwards, onClose }: Leaderbo
                             <SymbolView
                                 name={{ ios: "trophy.fill", android: "emoji_events" }}
                                 size={48}
-                                tintColor="black"
+                                tintColor={theme.foreground}
                             />
                         </View>
                     </Animated.View>
@@ -120,7 +124,7 @@ export function LeaderboardAwardCard({ award, hasMoreAwards, onClose }: Leaderbo
                     </View>
 
                     {award.prize !== null && (
-                        <View className="w-full items-center gap-1 rounded-2xl border border-amber-400/50 bg-amber-400/10 px-4 py-4">
+                        <View className="w-full items-center gap-1 rounded-2xl border border-primary/30 bg-primary/10 px-4 py-4">
                             <Text variant="muted" className="text-xs font-semibold uppercase tracking-wide">
                                 {t("LeaderboardsFeature.LeaderboardAwardCard.yourPrize")}
                             </Text>

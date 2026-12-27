@@ -9,17 +9,5 @@ export type OffsetPaginatedResult<Item> = {
     totalItems?: number;
 };
 
-export type CursorPaginatedResult<Item> = {
-    mode: "cursor";
-    items: Item[];
-    limit: number;
-    // null means there is no next page. Don't infer it from items.length.
-    nextCursor: string | null;
-    // Only when requested.
-    totalItems?: number;
-    // false means the count reached its cap; show totalItems followed by "+".
-    totalItemsExact?: boolean;
-};
-
 // One slot of the page-number row: a page, or a gap ("…") between pages.
 export type PaginationItem = number | "ellipsis";

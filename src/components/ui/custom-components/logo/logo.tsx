@@ -10,7 +10,7 @@ import { COMPANY_DATA } from "@/config";
 // UTILS
 import { cn } from "@/utils/cn";
 
-// The company logo image. Rounded because it has a white background, which keeps it looking intentional in dark mode.
+// The company logo image, on a transparent background.
 export function Logo({ className }: { className?: string }) {
 	const { t } = useTranslation();
 
@@ -20,7 +20,7 @@ export function Logo({ className }: { className?: string }) {
 		<Image
 			source={COMPANY_DATA.LOGO}
 			accessibilityLabel={accessibilityLabelText}
-			className={cn("h-20 w-20 rounded-2xl", className)}
+			className={cn("h-20 w-20", className)}
 			resizeMode="contain"
 		/>
 	);

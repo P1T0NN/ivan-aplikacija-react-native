@@ -11,7 +11,7 @@ import { Text } from "@/components/ui/text";
 import { cn } from "@/utils/cn";
 
 type OrganizationYouIndicatorProps = {
-    // Blue instead of gray, where it has to stand out: on a gray card, or between other colors (a team's leaderboard).
+    // Purple instead of gray, where it has to stand out: on a gray card, or between other colors (a team's leaderboard).
     isHighlighted?: boolean;
 };
 
@@ -21,8 +21,8 @@ export function OrganizationYouIndicator({ isHighlighted = false }: Organization
     const { t } = useTranslation();
 
     return (
-        <View className={cn("rounded-full bg-muted px-2 py-0.5", isHighlighted && "bg-blue-600")}>
-            <Text className={cn("text-xs font-medium text-muted-foreground", isHighlighted && "text-white")}>
+        <View className={cn("rounded-full bg-muted px-2 py-0.5", isHighlighted && "bg-primary")}>
+            <Text className={cn("text-xs font-medium text-muted-foreground", isHighlighted && "text-primary-foreground")}>
                 {t("OrganizationsFeature.OrganizationYouIndicator.you")}
             </Text>
         </View>

@@ -1,5 +1,5 @@
 {
-  "name": "react-native-rust-starter",
+  "name": "impulso",
   "version": "1.0.0",
   "main": "expo-router/entry",
   "dependencies": {
@@ -12,7 +12,6 @@
     "@rn-primitives/avatar": "^1.5.2",
     "@rn-primitives/label": "^1.5.2",
     "@rn-primitives/portal": "^1.5.3",
-    "@rn-primitives/progress": "^1.5.2",
     "@rn-primitives/separator": "^1.5.2",
     "@rn-primitives/slot": "^1.5.2",
     "@tanstack/react-query": "^5.108.7",
@@ -23,7 +22,6 @@
     "expo-application": "~58.1.2",
     "expo-clipboard": "~58.0.4",
     "expo-constants": "~58.0.16",
-    "expo-device": "~58.0.5",
     "expo-font": "~58.0.12",
     "expo-glass-effect": "~58.0.6",
     "expo-image": "~58.0.19",
@@ -72,7 +70,6 @@
   },
   "scripts": {
     "start": "expo start",
-    "reset-project": "node ./scripts/reset-project.js",
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",

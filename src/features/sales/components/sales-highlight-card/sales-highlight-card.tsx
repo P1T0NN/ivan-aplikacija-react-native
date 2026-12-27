@@ -12,10 +12,6 @@ import { Text } from "@/components/ui/text";
 
 // HOOKS
 import { useColorScheme } from "@/hooks/useColorScheme";
-import { useCurrentOrganization } from "@/features/organizations/hooks/useCurrentOrganization";
-
-// UTILS
-import { getIdentityColors } from "@/utils/getIdentityColors";
 
 type SalesHighlightCardProps = {
     // Whose sales, e.g. "Your sales".
@@ -29,31 +25,22 @@ type SalesHighlightCardProps = {
     children: React.ReactNode;
 };
 
-// The look of every sum of sales in the app, so it stands out from the plain cards around it: the organization's own color
-// (like its avatar), soft circles in the corner, and an arrow when it opens the sales. SalesHighlightAmount and
-// SalesHighlightStats go inside.
+// The look of every sum of sales in the app, so it stands out from the plain cards around it: a tint of the theme's main
+// color, soft circles in the corner, and an arrow when it opens the sales. SalesHighlightAmount and SalesHighlightStats go
+// inside.
 export function SalesHighlightCard({ title, subtitle, onPress, action, children }: SalesHighlightCardProps) {
     const theme = THEME[useColorScheme()];
-    const { id: organizationId } = useCurrentOrganization();
-
-    // Inline `style`: the color is computed per organization, and NativeWind only knows fixed classes (see
-    // OrganizationAvatar). Text stays in the normal text color, readable on every tint.
-    const { tint, strong } = getIdentityColors(organizationId, theme);
-    const cardStyle = { backgroundColor: tint };
-    const accentStyle = { backgroundColor: strong };
 
     const content = (
         <>
             {/* Decoration: two soft circles in the corner, cut off by the card. */}
             <View
                 pointerEvents="none"
-                className="absolute -right-16 -top-20 size-56 rounded-full opacity-10"
-                style={accentStyle}
+                className="absolute -right-16 -top-20 size-56 rounded-full bg-primary/10"
             />
             <View
                 pointerEvents="none"
-                className="absolute -right-6 top-16 size-28 rounded-full opacity-10"
-                style={accentStyle}
+                className="absolute -right-6 top-16 size-28 rounded-full bg-primary/10"
             />
 
             {/* min-h: as high as the corner's arrow or button, so nothing moves when a button appears. */}
@@ -66,11 +53,11 @@ export function SalesHighlightCard({ title, subtitle, onPress, action, children 
                 {action}
 
                 {onPress && (
-                    <View className="size-10 items-center justify-center rounded-full" style={accentStyle}>
+                    <View className="size-10 items-center justify-center rounded-full bg-primary">
                         <SymbolView
                             name={{ ios: "arrow.up.right", android: "arrow_outward" }}
                             size={18}
-                            tintColor={theme.background}
+                            tintColor={theme.primaryForeground}
                         />
                     </View>
                 )}
@@ -82,9 +69,7 @@ export function SalesHighlightCard({ title, subtitle, onPress, action, children 
 
     if (!onPress) {
         return (
-            <View className="gap-5 overflow-hidden rounded-3xl p-6" style={cardStyle}>
-                {content}
-            </View>
+            <View className="gap-5 overflow-hidden rounded-3xl bg-primary/10 p-6">{content}</View>
         );
     }
 
@@ -92,8 +77,7 @@ export function SalesHighlightCard({ title, subtitle, onPress, action, children 
         <Pressable
             accessibilityRole="button"
             onPress={onPress}
-            className="gap-5 overflow-hidden rounded-3xl p-6 active:opacity-80"
-            style={cardStyle}
+            className="gap-5 overflow-hidden rounded-3xl bg-primary/10 p-6 active:opacity-80"
         >
             {content}
         </Pressable>

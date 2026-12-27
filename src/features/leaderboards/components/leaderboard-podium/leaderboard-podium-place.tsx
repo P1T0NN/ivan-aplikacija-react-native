@@ -109,7 +109,7 @@ export function LeaderboardPodiumPlace({
                             medal?.backgroundClass,
                         )}
                     >
-                        <Text className="text-4xl font-black text-black">{contender.rank}</Text>
+                        <Text className="text-4xl font-black">{contender.rank}</Text>
                     </View>
                 </View>
             </Animated.View>

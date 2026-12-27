@@ -3,14 +3,7 @@ import type { ParseKeys } from "i18next";
 import type { AppError } from "@/lib/neverthrow/appError";
 import type { HttpAppErrorWithMessageKeys } from "@/features/errors/types/errorsTypes";
 
-const APP_ERROR_TYPES = new Set<string>([
-    "network",
-    "http",
-    "parse",
-    "notFound",
-    "validation",
-    "unexpected",
-]);
+const APP_ERROR_TYPES = new Set<string>(["network", "http", "parse"]);
 
 function isAppError(error: unknown): error is AppError {
     return (
@@ -63,8 +56,7 @@ export function getErrorMessageKey(error: unknown): ParseKeys {
 
     if (status === 429) return "ErrorMessages.AppErrors.RATE_LIMITED";
     if (status === 401) return "ErrorMessages.AppErrors.SESSION_EXPIRED";
-    if (status === 404 || (isAppError(error) && error.type === "notFound"))
-        return "ErrorMessages.AppErrors.NOT_FOUND";
+    if (status === 404) return "ErrorMessages.AppErrors.NOT_FOUND";
 
     return "ErrorMessages.AppErrors.UNEXPECTED";
 }

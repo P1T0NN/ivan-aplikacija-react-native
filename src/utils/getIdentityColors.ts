@@ -24,6 +24,6 @@ export function getIdentityColors(id: string, theme: (typeof THEME)["light" | "d
 
     return {
         tint: mixHslColors(color, theme.background, 0.82),
-        strong: mixHslColors(color, theme.foreground, 0.35),
+        strong: mixHslColors(color, theme.foreground, 0.7),
     };
 }

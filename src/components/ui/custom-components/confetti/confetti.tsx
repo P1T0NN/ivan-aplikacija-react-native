@@ -6,12 +6,19 @@ import { View, useWindowDimensions } from "react-native";
 
 // LIBRARIES
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withTiming } from "react-native-reanimated";
+import { THEME } from "@/lib/theme";
+
+// HOOKS
+import { useColorScheme } from "@/hooks/useColorScheme";
+
+// Which of the theme's colors the pieces have.
+const PIECE_COLOR_KEYS = ["primary", "chart1", "chart2", "chart3", "rank1"] as const;
 
 type ConfettiPiece = {
     // From the left, as a part of the screen's width.
     left: number;
     size: number;
-    color: string;
+    colorKey: (typeof PIECE_COLOR_KEYS)[number];
     delay: number;
     duration: number;
     // How far it moves sideways while falling, in points.
@@ -20,15 +27,13 @@ type ConfettiPiece = {
     turn: number;
 };
 
-// Tailwind's amber-400, blue-500, pink-500, emerald-500 and violet-500.
-const PIECE_COLORS = ["#fbbf24", "#3b82f6", "#ec4899", "#10b981", "#8b5cf6"];
 const PIECE_COUNT = 40;
 
 // Random once, when the app starts: rendering has to give the same result every time.
 const PIECES: ConfettiPiece[] = Array.from({ length: PIECE_COUNT }, (_, index) => ({
     left: Math.random(),
     size: 7 + Math.random() * 6,
-    color: PIECE_COLORS[index % PIECE_COLORS.length],
+    colorKey: PIECE_COLOR_KEYS[index % PIECE_COLOR_KEYS.length],
     delay: Math.random() * 900,
     duration: 2200 + Math.random() * 1600,
     drift: (Math.random() - 0.5) * 120,
@@ -55,6 +60,7 @@ export function Confetti() {
 // One falling piece. It starts just above the screen and has faded out by the bottom.
 function ConfettiPieceView({ piece }: { piece: ConfettiPiece }) {
     const { width, height } = useWindowDimensions();
+    const theme = THEME[useColorScheme()];
 
     const progress = useSharedValue(0);
 
@@ -85,7 +91,7 @@ function ConfettiPieceView({ piece }: { piece: ConfettiPiece }) {
         width: piece.size,
         height: piece.size * 1.6,
         borderRadius: 2,
-        backgroundColor: piece.color,
+        backgroundColor: theme[piece.colorKey],
     } as const;
 
     return <Animated.View style={[pieceStyle, fallStyle]} />;

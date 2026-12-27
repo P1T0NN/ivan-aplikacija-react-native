@@ -1,7 +1,7 @@
 export const COMPANY_DATA = {
-    NAME: "Company Name",
-    // Placeholder: swap for the company logo (a square PNG works best, shown at 64x64).
-    LOGO: require("@/assets/images/icon.png"),
+    NAME: "Impulso",
+    // Transparent, so it works in light and dark mode. The app icon and splash screen are set in app.json.
+    LOGO: require("@/assets/logo/logo-transparent.png"),
     EMAIL: "companyname@gmail.com",
     // Placeholders: pages on the company's website, opened from Profile.
     HELP_URL: "https://example.com/help",

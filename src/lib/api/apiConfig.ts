@@ -207,7 +207,3 @@ export const RUST_API_ROUTE_PATHS = {
         markMyAwardsSeen: "/me/leaderboard-awards/seen",
     },
 } as const;
-
-/** Our own Expo API routes (`src/app/api/`), relative to EXPO_PUBLIC_BETTER_AUTH_URL. */
-// None yet besides Better Auth's own (/api/auth/*, which its client calls). Add each new route here first.
-export const EXPO_API_ROUTE_PATHS = {} as const;

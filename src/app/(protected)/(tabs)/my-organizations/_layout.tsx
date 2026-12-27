@@ -1,6 +1,9 @@
 // EXPO IMPORTS
 import { Stack } from "expo-router";
 
+// The list stays under a screen that's opened from somewhere else (the app's Home, with `withAnchor`), so "<" leads to it.
+export const unstable_settings = { anchor: "index" };
+
 // The Organizations tab's own stack: the list, and the screens pushed from it (create, join).
 // NativeTabs has no headers or pushed screens of its own, so each tab that needs them gets a Stack.
 export default function MyOrganizationsLayout() {

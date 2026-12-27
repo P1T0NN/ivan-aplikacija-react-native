@@ -6,11 +6,15 @@ import { SymbolView } from "expo-symbols";
 
 // LIBRARIES
 import { useTranslation } from "react-i18next";
+import { THEME } from "@/lib/theme";
 
 // COMPONENTS
 import { Badge } from "@/components/ui/badge";
 import { Text } from "@/components/ui/text";
 import { MyOrganizationCardRestoreButton } from "@/components/pages/(protected)/(tabs)/my-organizations/index/organization-card/my-organization-card-restore-button";
+
+// HOOKS
+import { useColorScheme } from "@/hooks/useColorScheme";
 
 // TYPES
 import type { MyOrganization } from "@/features/organizations/types/organizationsTypes";
@@ -27,6 +31,7 @@ export function MyOrganizationCardIsArchived({
     daysUntilDeletion,
 }: MyOrganizationCardIsArchivedProps) {
     const { t } = useTranslation();
+    const theme = THEME[useColorScheme()];
 
     const deletionLabel =
         daysUntilDeletion === 0
@@ -41,9 +46,10 @@ export function MyOrganizationCardIsArchived({
                 <SymbolView
                     name={{ ios: "clock.fill", android: "schedule" }}
                     size={12}
-                    tintColor="white"
+                    tintColor={theme.destructiveForeground}
                 />
-                <Text>{deletionLabel}</Text>
+                {/* Not the badge's own white: dark mode's red is light, so it needs dark text. */}
+                <Text className="text-destructive-foreground">{deletionLabel}</Text>
             </Badge>
 
             <MyOrganizationCardRestoreButton organization={organization} />

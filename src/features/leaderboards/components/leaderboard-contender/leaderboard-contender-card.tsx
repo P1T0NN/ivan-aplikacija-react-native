@@ -66,7 +66,7 @@ export function LeaderboardContenderCard({
                         medal?.backgroundClass,
                     )}
                 >
-                    <Text className={cn("text-base font-bold text-muted-foreground", medal && "text-black")}>
+                    <Text className={cn("text-base font-bold text-muted-foreground", medal && "text-foreground")}>
                         {rankLabel}
                     </Text>
                 </View>

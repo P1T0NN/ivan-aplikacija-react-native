@@ -42,6 +42,10 @@ module.exports = {
                     DEFAULT: "hsl(var(--card))",
                     foreground: "hsl(var(--card-foreground))",
                 },
+                success: "hsl(var(--success))",
+                "rank-1": "hsl(var(--rank-1))",
+                "rank-2": "hsl(var(--rank-2))",
+                "rank-3": "hsl(var(--rank-3))",
             },
             fontFamily: {
                 // Loaded in src/app/_layout.tsx. Only for the Google sign-in button (Google's branding rules).

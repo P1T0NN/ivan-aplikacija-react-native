@@ -64,7 +64,7 @@ export function SalesComparison({ sales, period }: SalesComparisonProps) {
                 <Text
                     className={cn(
                         "text-sm font-semibold",
-                        isUp && "text-green-700 dark:text-green-400",
+                        isUp && "text-success",
                         isDown && "text-destructive",
                     )}
                 >

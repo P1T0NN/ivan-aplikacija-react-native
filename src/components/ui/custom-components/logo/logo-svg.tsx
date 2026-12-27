@@ -112,7 +112,7 @@ export function LogoSvg({ size = 64, animation, label }: LogoSvgProps) {
 		<Svg
 			width={size}
 			height={size}
-			viewBox="104 105 400 400"
+			viewBox="97 98 414 414"
 			fill="none"
 			accessible={hasLabel}
 			accessibilityRole={accessibilityRole}

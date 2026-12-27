@@ -3,6 +3,7 @@ import { Pressable, View } from "react-native";
 
 // LIBRARIES
 import { useTranslation } from "react-i18next";
+import { authClient } from "@/lib/betterAuth/client/authClient";
 import { useAppMutation } from "@/lib/tanstackQuery/useAppMutation";
 
 // COMPONENTS
@@ -10,6 +11,7 @@ import { Text } from "@/components/ui/text";
 import { Spinner } from "@/components/ui/custom-components/spinner/spinner";
 import { ErrorMessage } from "@/features/errors/components/error-message/error-message";
 import { GoogleLogo } from "@/features/auth/components/google-sign-in-button/google-logo";
+import { SignInLoading } from "@/features/auth/components/sign-in-loading/sign-in-loading";
 
 // MUTATIONS
 import { signInWithGoogle } from "@/features/auth/mutations/signInWithGoogle";
@@ -30,6 +32,9 @@ type GoogleSignInButtonProps = {
  * - Padding: Android 12px | G | 10px | text | 12px. iOS 16px | G | 12px | text | 16px.
  * - Rectangular shape (Google allows rectangular or pill), same size and corners as the other buttons
  *   (`Button size="lg"`), so Google is as prominent as the email option.
+ *
+ * SignInLoading covers the screen from the tap until the app opens. Better Auth only loads the session after the browser
+ * closed, so without it the login page would show again for a moment.
  */
 export function GoogleSignInButton({ mode }: GoogleSignInButtonProps) {
     const { t } = useTranslation();
@@ -38,14 +43,21 @@ export function GoogleSignInButton({ mode }: GoogleSignInButtonProps) {
         successMessage: null,
     });
 
+    const { isPending: isSessionPending, error: sessionError } = authClient.useSession();
+
+    // Back from Google, signed in. Never stuck: if the session fails to load, it isn't pending anymore.
+    const hasSignedIn = signInWithGoogleMutation.data === true;
+    const isLoadingSession = hasSignedIn && isSessionPending;
+    const isSigningIn = signInWithGoogleMutation.isPending || isLoadingSession;
+    const hasSessionFailed = hasSignedIn && sessionError !== null;
+
     const buttonLabel =
         mode === "signIn"
             ? t("AuthFeature.GoogleSignInButton.continueWithGoogle")
             : t("AuthFeature.GoogleSignInButton.signUpWithGoogle");
 
-    const googleSignInErrorMessage = signInWithGoogleMutation.isError
-        ? t("ErrorMessages.Auth.GOOGLE_SIGN_IN_FAILED")
-        : null;
+    const googleSignInErrorMessage =
+        signInWithGoogleMutation.isError || hasSessionFailed ? t("ErrorMessages.Auth.GOOGLE_SIGN_IN_FAILED") : null;
 
     const handleSignInWithGoogle = () => {
         signInWithGoogleMutation.mutate();
@@ -56,15 +68,15 @@ export function GoogleSignInButton({ mode }: GoogleSignInButtonProps) {
             <Pressable
                 accessibilityRole="button"
                 accessibilityLabel={buttonLabel}
-                accessibilityState={{ busy: signInWithGoogleMutation.isPending }}
-                disabled={signInWithGoogleMutation.isPending}
+                accessibilityState={{ busy: isSigningIn }}
+                disabled={isSigningIn}
                 onPress={handleSignInWithGoogle}
                 className={cn(
                     "ios:gap-3 ios:px-4 h-11 flex-row items-center justify-center gap-[10px] rounded-md border border-[#747775] bg-[#FFFFFF] px-3 active:opacity-80 dark:border-[#8E918F] dark:bg-[#131314]",
-                    signInWithGoogleMutation.isPending && "opacity-60",
+                    isSigningIn && "opacity-60",
                 )}
             >
-                {signInWithGoogleMutation.isPending ? (
+                {isSigningIn ? (
                     <Spinner className="text-[#1F1F1F] dark:text-[#E3E3E3]" />
                 ) : (
                     <GoogleLogo />
@@ -75,6 +87,8 @@ export function GoogleSignInButton({ mode }: GoogleSignInButtonProps) {
             </Pressable>
 
             <ErrorMessage message={googleSignInErrorMessage} className="text-center" />
+
+            {isSigningIn && <SignInLoading step={isLoadingSession ? "session" : "browser"} />}
         </View>
     );
 }

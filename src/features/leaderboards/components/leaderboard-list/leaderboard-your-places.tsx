@@ -81,7 +81,7 @@ export function LeaderboardYourPlaces({
                                 >
                                     {titleLabel}
                                 </Text>
-                                <Text className="text-sm text-primary-foreground/70">{countLabel}</Text>
+                                <Text className="text-sm text-primary-foreground">{countLabel}</Text>
                             </View>
 
                             {isLoading ? (

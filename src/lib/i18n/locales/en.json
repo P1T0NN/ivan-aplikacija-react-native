@@ -82,6 +82,9 @@
             "continueWithGoogle": "Continue with Google",
             "signUpWithGoogle": "Sign up with Google"
         },
+        "SignInLoading": {
+            "signingIn": "Signing in"
+        },
         "SignInCodeForm": {
             "codeSent": "We sent a {{length}}-digit code to {{email}}. Enter it below. It works for {{minutes}} minutes.",
             "codeLabel": "Verification code",
@@ -151,6 +154,9 @@
     "SalesFeature": {
         "RecordSaleButton": {
             "recordSale": "Record a sale"
+        },
+        "SalesDailyChart": {
+            "today": "Today"
         },
         "SaleFieldFormFields": {
             "nameLabel": "Name",
@@ -392,8 +398,52 @@
         "saleCount_other": "{{count}} sales"
     },
     "HomePage": {
-        "title": "Home",
-        "description": "You're signed in."
+        "HomeHero": {
+            "greeting": "Hi, {{name}}",
+            "title": "Every sale moves you up.",
+            "description": "Record what you sell, watch the total grow, and be first when the month ends."
+        },
+        "HomeSell": {
+            "title": "Try it at Acme Labs",
+            "description": "You just joined this made-up organization. Go ahead and sell something, nothing is saved.",
+            "yourSales": "Sales",
+            "latestSales": "Latest sales"
+        },
+        "HomeSalePad": {
+            "hint": "Tap an amount to record a sale",
+            "recordSale": "Record a sale of {{amount}}"
+        },
+        "HomeClimb": {
+            "chaseTitle": "Now pass {{name}}",
+            "firstTitle": "You're in first place",
+            "description": "Every team has a leaderboard. This one ranks by number of sales, but it can also rank by money. It starts over each month, and first place can win a prize.",
+            "recordAnother": "Record another sale",
+            "endMonth": "Skip to the end of the month"
+        },
+        "HomeTeamRace": {
+            "title": "Teams race too",
+            "description": "Everything you sell also counts for your team, City stores. If there's a prize for the best team, its lead gets it."
+        },
+        "HomeRoles": {
+            "title": "Not everyone sees everything",
+            "description": "What someone can see and do depends on their role. Two roles are always there, and you can create as many more as you need. Tap one to see what it allows.",
+            "newRole": "New role",
+            "ownerDescription": "Whoever creates the organization is its owner. There's only one, and they can hand it over to another member.",
+            "memberDescription": "Everyone who joins starts with this role. Members record sales, and see their own sales and the teams they're in. You can allow them more.",
+            "managerDescription": "An example of a role you could create: someone who invites people and follows everyone's sales, but can't change the organization.",
+            "whereToFind": "In your organization, roles are in Settings, under Organization. The owner can create and change them, and so can anyone whose role includes \"Manage roles\"."
+        },
+        "HomeRolesNewRole": {
+            "description": "Create one for anything your organization needs, like a shift lead or an accountant. Try it: check what it should allow.",
+            "giveRole": "Then give it to people on their page in Members. If you change the role later, it changes for everyone who has it."
+        },
+        "HomeStart": {
+            "title": "Now for real",
+            "createOrganization": "Create organization",
+            "createDescription": "You'll be the owner, and can invite the rest.",
+            "joinWithCode": "Join with a code",
+            "joinDescription": "You get it from someone in the organization."
+        }
     },
     "LoginPage": {
         "noAccount": "Don't have an account?",
@@ -682,9 +732,6 @@
         },
         "OrganizationHomeSalesHero": {
             "period": "Last 30 days"
-        },
-        "OrganizationHomeSalesChart": {
-            "today": "Today"
         },
         "OrganizationHomeLatestSales": {
             "title": "Latest sales",

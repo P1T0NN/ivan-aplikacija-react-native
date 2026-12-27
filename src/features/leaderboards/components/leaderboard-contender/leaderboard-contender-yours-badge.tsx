@@ -15,7 +15,7 @@ type LeaderboardContenderYoursBadgeProps = {
     contender: LeaderboardContender;
 };
 
-// The blue tag above the user's own name ("You"), or above a team they're in ("Your team"). Nothing for the others.
+// The purple tag above the user's own name ("You"), or above a team they're in ("Your team"). Nothing for the others.
 export function LeaderboardContenderYoursBadge({ contender }: LeaderboardContenderYoursBadgeProps) {
     const { t } = useTranslation();
 
@@ -23,8 +23,8 @@ export function LeaderboardContenderYoursBadge({ contender }: LeaderboardContend
     if (contender.type === "member") return <OrganizationYouIndicator isHighlighted />;
 
     return (
-        <View className="rounded-full bg-blue-600 px-2 py-0.5">
-            <Text className="text-xs font-medium text-white">
+        <View className="rounded-full bg-primary px-2 py-0.5">
+            <Text className="text-xs font-medium text-primary-foreground">
                 {t("LeaderboardsFeature.LeaderboardContenderYoursBadge.yourTeam")}
             </Text>
         </View>

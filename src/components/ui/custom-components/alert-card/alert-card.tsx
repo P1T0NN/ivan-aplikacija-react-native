@@ -86,7 +86,7 @@ export function AlertCard({
                 <Text
                     className={cn(
                         "text-sm",
-                        isActionNeeded ? "text-primary-foreground/75" : "text-muted-foreground",
+                        isActionNeeded ? "text-primary-foreground" : "text-muted-foreground",
                     )}
                 >
                     {description}

@@ -21,7 +21,7 @@ type OrganizationHomeSalesHeroProps = {
     onPress: () => void;
 };
 
-// The big card on the organization's Home, in the organization's own color (like its avatar): what the sales of the last 30
+// The big card on the organization's Home, in a tint of the theme's main color: what the sales of the last 30
 // days add up to, compared with the 30 days before, a bar for each day, how many there are, and what one is worth on average.
 export function OrganizationHomeSalesHero({
     title,

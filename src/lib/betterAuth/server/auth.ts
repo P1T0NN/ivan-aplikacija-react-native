@@ -26,7 +26,7 @@ export const auth = betterAuth({
     // The app returns from browser sign-in (Google) through its deep link scheme (app.json "scheme").
     // `exp://` is Expo Go's scheme and is only trusted in development.
     trustedOrigins: [
-        "reactnativeruststarter://",
+        "impulso://",
         ...(isDevelopment ? ["exp://", "exp://**", "exp://192.168.*.*:*/**"] : []),
     ],
 

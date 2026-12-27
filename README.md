@@ -1,56 +1,26 @@
-# Welcome to your Expo app 👋
+# Impulso
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A mobile app for recording what your team sells, with teams, roles and monthly leaderboards. Built with Expo (React Native).
+The API is a separate Rust server; sign-in (Better Auth) runs in this project's own API routes (`src/app/api/`).
 
-## Get started
+## Start
 
-1. Install dependencies
+1. Install the packages: `bun install`
+2. Create `.env` with:
+   - `DATABASE_URL`
+   - `BETTER_AUTH_SECRET`
+   - `EXPO_PUBLIC_BETTER_AUTH_URL`: where the phone reaches this project's API routes
+   - `EXPO_PUBLIC_RUST_API_URL`: where the phone reaches the Rust server
+   - `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`
+   - `RUST_API_SECRET`: the same as the Rust server's
+3. Start the Rust server.
+4. Start the app: `bun run start`, or `bun run ngrok` to also open the tunnel a real phone and Google sign-in need.
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Before you commit
 
 ```bash
-npm run reset-project
+bunx tsc --noEmit
+bunx expo lint
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+The rules for this code are in [docs/CodingRules.md](docs/CodingRules.md).
