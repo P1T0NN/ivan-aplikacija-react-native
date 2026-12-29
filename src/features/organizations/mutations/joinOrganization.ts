@@ -18,7 +18,7 @@ import type { JoinOrganizationOutputSchema } from "@/features/organizations/sche
 /**
  * Asks to join the organization with this join code. Nothing joins yet: the organization's owner accepts or
  * declines the request, so the organization only shows in the list after that. Rust answers 201 with an empty body;
- * 404 if no organization has the code, 409 if the user is already a member or already asked.
+ * 404 if no organization has the code, 409 if the user is already a member or already asked, 423 if it's locked.
  * `mutate({ joinCode })` with the raw code: the schema trims and uppercases it.
  */
 export const joinOrganization = appMutationOptions({
@@ -34,6 +34,7 @@ export const joinOrganization = appMutationOptions({
             }),
         ),
     schema: joinOrganizationSchema,
+    staysOnOrganizationLocked: true,
     // The list's response carries hasPendingJoinRequest, which is now true: the pending card shows on the way back.
     invalidates: () => organizationsQueryKeys.myOrganizations(),
 });

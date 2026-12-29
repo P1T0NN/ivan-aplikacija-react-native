@@ -10,6 +10,9 @@ export type AppMutationOptions<TData, TVariables, TInput> = {
     schema?: z.ZodType<TVariables, TInput>;
     // Refetched once it succeeded; the mutation stays pending until the fresh data is on screen.
     invalidates?: (variables: TVariables) => QueryKey;
+    // For a mutation from outside the organization (joining it): if it's locked, only the message shows. Otherwise the user
+    // also goes back to their organizations (queryClient).
+    staysOnOrganizationLocked?: boolean;
 };
 
 /**

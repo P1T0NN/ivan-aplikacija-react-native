@@ -114,6 +114,17 @@ export const RUST_API_ROUTE_PATHS = {
         cancelMyOrganizationJoinRequest: (joinRequestId: string) =>
             `/me/join-requests/${encodeURIComponent(joinRequestId)}/cancel`,
     },
+    subscriptions: {
+        // GET
+        fetchOrganizationSubscription: (organizationId: string) =>
+            `/organizations/${encodeURIComponent(organizationId)}/subscription`,
+        // POST
+        createCheckoutSession: (organizationId: string) =>
+            `/organizations/${encodeURIComponent(organizationId)}/subscription/checkout`,
+        // POST
+        createBillingPortalSession: (organizationId: string) =>
+            `/organizations/${encodeURIComponent(organizationId)}/subscription/portal`,
+    },
     sales: {
         // GET
         fetchMySaleOrganizations: "/me/sale-organizations",

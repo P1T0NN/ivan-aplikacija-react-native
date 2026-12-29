@@ -1,6 +1,11 @@
 // TYPES
 import type { ORGANIZATION_CURRENCIES, ORGANIZATION_TIME_ZONES } from "@/features/organizations/config";
 import type { OffsetPaginatedResult } from "@/features/pagination/types/paginationTypes";
+import type {
+    LockReason,
+    LocksAtReason,
+    NewOrganizationAccess,
+} from "@/features/subscriptions/types/subscriptionsTypes";
 
 // The currency an organization records its sales in, picked when it's created.
 export type OrganizationCurrency = (typeof ORGANIZATION_CURRENCIES)[number];
@@ -22,6 +27,24 @@ export type MyOrganization = {
     // when it was archived, and when the server deletes it for good unless it's restored first.
     archivedAt: string | null;
     deletesAt: string | null;
+    // It isn't paid for, so nobody can open it, not even its owner. Never true for an archived one.
+    isLocked: boolean;
+    // Whom the other members can ask when it's locked.
+    ownerName: string | null;
+    // Only for the owner, always null for everyone else: why it's locked, and when and why an open one will lock unless
+    // they pay (locksAtReason is null exactly when locksAt is).
+    lockReason: LockReason | null;
+    locksAt: string | null;
+    locksAtReason: LocksAtReason | null;
+};
+
+// The body of POST /organizations (Rust's CreateOrganizationResponse).
+export type CreateOrganizationResponse = {
+    organizationId: string;
+    // True: it got no free trial, so it's locked until its owner pays.
+    needsPayment: boolean;
+    // When its free trial ends. null if it got none, or if payments are off.
+    trialEndsAt: string | null;
 };
 
 // What a role can allow, as Rust sends it (OrganizationPermission, snake_case).
@@ -72,14 +95,19 @@ export type FetchMyOrganizationsResponse = {
     hasPendingJoinRequest: boolean;
     // An organization invited the user's email and it can still be accepted (GET /me/invitations has one).
     hasPendingInvitation: boolean;
+    // What the next organization the user creates gets. Only a preview: creating it decides.
+    newOrganizationAccess: NewOrganizationAccess;
+    // How long a free trial lasts.
+    trialInDays: number;
 };
 
-// What fetchMyOrganizationsQuery returns: one page for LegendListOffset, plus the two pending flags, which are the
-// same on every page.
-export type MyOrganizationsPageResult = OffsetPaginatedResult<MyOrganization> & {
-    hasPendingJoinRequest: boolean;
-    hasPendingInvitation: boolean;
-};
+// What fetchMyOrganizationsQuery returns: one page for LegendListOffset, plus what is the same on every page: the two
+// pending flags, and what the next organization the user creates gets.
+export type MyOrganizationsPageResult = OffsetPaginatedResult<MyOrganization> &
+    Pick<
+        FetchMyOrganizationsResponse,
+        "hasPendingJoinRequest" | "hasPendingInvitation" | "newOrganizationAccess" | "trialInDays"
+    >;
 
 // One invitation sent to the user's email that they can still accept, in GET /me/invitations (Rust's
 // MyOrganizationInvitation). `id` is what accept and decline take.

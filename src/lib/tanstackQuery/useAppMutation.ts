@@ -19,7 +19,7 @@ import type { FieldErrors } from "@/lib/zod/getFieldErrors";
 // form). The request and the refetch come from the mutation's options.
 type AppMutationScreenOptions<TData, TVariables> = Omit<
     UseMutationOptions<TData, Error, TVariables>,
-    "mutationFn" | "onMutate"
+    "mutationFn" | "onMutate" | "meta"
 > & {
     // Toast shown once the mutation and its refetch are done, so it appears when the screen already shows the
     // change. Required, so no action finishes silently: the toast is the only feedback left when the user closed the
@@ -41,7 +41,12 @@ type AppMutationScreenOptions<TData, TVariables> = Omit<
  * Forms: `mutate` takes the raw values; failing fields go to `fieldErrors`, for each FormInput.
  */
 export function useAppMutation<TData, TVariables, TInput>(
-    { mutationFn, schema, invalidates }: AppMutationOptions<TData, TVariables, TInput>,
+    {
+        mutationFn,
+        schema,
+        invalidates,
+        staysOnOrganizationLocked = false,
+    }: AppMutationOptions<TData, TVariables, TInput>,
     { successMessage, ...screenOptions }: AppMutationScreenOptions<TData, TVariables>,
 ) {
     const { t } = useTranslation();
@@ -54,6 +59,8 @@ export function useAppMutation<TData, TVariables, TInput>(
     const mutation = useMutation({
         ...screenOptions,
         mutationFn,
+        // Read by queryClient, when the organization turns out to be locked.
+        meta: { staysOnOrganizationLocked },
         onSuccess: async (data, variables, onMutateResult, context) => {
             // Before the refetch, so the screen can navigate away first.
             await screenOptions.onSuccess?.(data, variables, onMutateResult, context);

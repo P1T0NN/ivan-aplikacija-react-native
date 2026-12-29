@@ -201,7 +201,7 @@ Folders in parentheses only organize files: they're never part of the URL, so `r
 - The sort or a filter above a list: `ChoiceSheetButton` (`components/ui/custom-components/choice-sheet-button/`), a small round button that shows the picked option and opens a `ChoiceList`.
 - Picking a period (first and last day): `DateRangePicker` (`components/ui/custom-components/date-range-picker/`), as sheet content. Days are strings like `"2026-12-25"` in the phone's time zone (`utils/toIsoDay`, `parseIsoDay`), never `new Date("2026-12-25")`, which is another day in some time zones.
 - Picking the app's language: `LanguageSelector` (`components/ui/custom-components/language-selector/`), as sheet content.
-- Links to websites: `WebBrowser.openBrowserAsync` (`expo-web-browser`), which opens them in an in-app browser instead of leaving the app.
+- Links to websites: `WebBrowser.openBrowserAsync` (`expo-web-browser`), which opens them in an in-app browser instead of leaving the app. Exception: Stripe's pages open in the phone's real browser (`Linking.openURL`), always through `StripePageButton` (`features/subscriptions/components/`), which asks Rust for a new link on every tap.
 - A value the user may want to paste elsewhere (a code, an email): `CopyButton` (`components/ui/custom-components/copy-button/`). It wraps what you show, copies `value` on tap and says "Copied" for a moment. Never call `expo-clipboard` yourself.
 - Sending something out of the app (a join code, a link): `ShareButton` (`components/ui/custom-components/share-button/`), with a translated `message`. Never call `Share.share` yourself.
 
@@ -240,6 +240,7 @@ Two kinds of failure, never mixed. **Expected failures are values** (`Result` fr
 
 - Never show an error's own text: it's English and meant for developers. `t(getErrorMessageKey(error))` (`features/errors/utils/`) picks the translated message for any error a query or mutation threw: an `AppError`, a Better Auth error (by its status) or a lost connection. A new kind of general message gets a key under `ErrorMessages.AppErrors` in `en.json` and a case in `getErrorMessageKey`.
 - Mutations: `useAppMutation` (`lib/tanstackQuery/`). It toasts every failure and returns `errorMessage` for inline display with `ErrorMessage`.
+- An organization can be locked (not paid for) while somebody uses it: any request about it then answers 423. `queryClient` (`lib/tanstackQuery/`) handles that for every query and mutation: back to the user's organizations, with a message, never saying it's about money. Never handle 423 in a screen. A mutation from outside the organization (joining it) sets `staysOnOrganizationLocked: true`, so only the message shows.
 - A query that failed to load: `<ErrorComponent query={query} />` (`features/errors/components/`), with the message and a retry.
 
 **HTTP requests**

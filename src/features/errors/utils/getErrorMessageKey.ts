@@ -57,6 +57,8 @@ export function getErrorMessageKey(error: unknown): ParseKeys {
     if (status === 429) return "ErrorMessages.AppErrors.RATE_LIMITED";
     if (status === 401) return "ErrorMessages.AppErrors.SESSION_EXPIRED";
     if (status === 404) return "ErrorMessages.AppErrors.NOT_FOUND";
+    // The same for the owner and everyone else: it doesn't say that it's about money.
+    if (status === 423) return "ErrorMessages.Organizations.ORGANIZATION_LOCKED";
 
     return "ErrorMessages.AppErrors.UNEXPECTED";
 }

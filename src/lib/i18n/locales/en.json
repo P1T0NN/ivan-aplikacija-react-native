@@ -291,6 +291,12 @@
             "teamDescription": "When the owner creates a team, it shows up here."
         }
     },
+    "SubscriptionsFeature": {
+        "StripePageButton": {
+            "checkingPayment": "Checking your payment",
+            "noPaymentYet": "We don't see a payment yet. If you just paid, check again in a few minutes."
+        }
+    },
     "AppTabs": {
         "home": "Home",
         "organizations": "Organizations",
@@ -397,6 +403,14 @@
         "saleCount_one": "{{count}} sale",
         "saleCount_other": "{{count}} sales"
     },
+    "SubscriptionsData": {
+        "paymentNeeded": "Payment needed",
+        "trialEnded": "Trial ended",
+        "paymentPastDue": "Payment past due",
+        "subscriptionEnded": "Subscription ended",
+        "pay": "Pay",
+        "renew": "Renew"
+    },
     "HomePage": {
         "HomeHero": {
             "greeting": "Hi, {{name}}",
@@ -468,6 +482,32 @@
             "deletesInDays_one": "Deletes in {{count}} day",
             "deletesInDays_other": "Deletes in {{count}} days"
         },
+        "MyOrganizationCardIsLocked": {
+            "description": "You can't view or edit this organization until it is paid for. Nothing was deleted."
+        },
+        "MyOrganizationCardIsPaused": {
+            "temporarilyUnavailable": "Temporarily unavailable",
+            "description": "This organization is paused. Contact {{ownerName}} to open it again. Your sales are saved.",
+            "descriptionWithoutName": "This organization is paused. Contact its owner to open it again. Your sales are saved."
+        },
+        "MyOrganizationCardLocksAt": {
+            "openUntil": "Open until {{date}}",
+            "trialDaysLeft_one": "Free trial · {{count}} day left",
+            "trialDaysLeft_other": "Free trial · {{count}} days left"
+        },
+        "MyOrganizationCardDeleteButton": {
+            "delete": "Delete",
+            "deleteTitle": "Delete {{organizationName}}?",
+            "deleteDescription": "You can restore it for 30 days, then it's deleted for good. If you restore it, it still has to be paid for before anyone can open it.",
+            "organizationDeleted": "{{organizationName}} was deleted. You can restore it for 30 days.",
+            "deleteSubscribedDescription": "You can restore it for 30 days, then it's deleted for good. Your subscription is cancelled too, so if you restore it, it has to be paid for again before anyone can open it."
+        },
+        "MyOrganizationCardLeaveButton": {
+            "leave": "Leave",
+            "leaveTitle": "Leave {{organizationName}}?",
+            "leaveDescription": "To come back, you'll need a new invitation or join request. If you lead a team here, the owner takes it over.",
+            "leftOrganization": "You left {{organizationName}}"
+        },
         "MyOrganizationsEmpty": {
             "title": "No organizations yet",
             "description": "Create your own organization, or join one with a code you got from its owner.",
@@ -508,7 +548,23 @@
         "timeZoneLabel": "Time zone",
         "timeZoneDescription": "Decides when each month starts and ends, for all members. If your city isn't listed, pick one with the same time. It can't be changed later.",
         "createOrganization": "Create organization",
-        "organizationCreated": "Organization created"
+        "startFreeTrial": "Start free trial",
+        "continueToPayment": "Continue to payment",
+        "organizationCreated": "Organization created",
+        "trialStarted": "Your free trial has started. It's free until {{date}}.",
+        "MyOrganizationsCreateOrganizationAccessNotice": {
+            "trialTitle_one": "{{count}} day free",
+            "trialTitle_other": "{{count}} days free",
+            "trialDescription": "No card needed. After that, pay monthly to keep it open. You won't be charged automatically.",
+            "needsPaymentTitle": "Needs a subscription",
+            "needsPaymentDescription": "Your free trial is already used. This organization opens once you pay for its monthly subscription."
+        },
+        "MyOrganizationsCreateOrganizationNeedsPayment": {
+            "title": "{{organizationName}} needs a subscription",
+            "description": "Your organization is created, but nobody can open it until it is paid for. You can also pay later, from your organizations.",
+            "later": "Later",
+            "organizationOpen": "{{organizationName}} is open now"
+        }
     },
     "MyOrganizationsInvitationsAndRequestsPage": {
         "title": "Invitations & requests",
@@ -608,7 +664,10 @@
             "transferOwnership": "Transfer ownership",
             "transferOwnershipTitle": "Make {{memberName}} the owner?",
             "transferOwnershipDescription": "They'll be able to do everything in this organization, including removing you. You'll get the default role, and only the new owner can give ownership back.",
-            "ownershipTransferred": "{{memberName}} is now the owner"
+            "ownershipTransferred": "{{memberName}} is now the owner",
+            "cardNotCharged": "Your card will no longer be charged.",
+            "newOwnerPays": "{{memberName}} has to pay with their own card, or the organization will be locked.",
+            "newOwnerPaysBefore": "{{memberName}} has to pay with their own card before {{date}}, or the organization will be locked."
         },
         "OrganizationMemberRemoveButton": {
             "removeMember": "Remove from organization",
@@ -878,12 +937,26 @@
             "manageSaleFields": "Manage sale fields",
             "manageSaleFieldsDescription": "Choose what people fill in when they record a sale."
         },
+        "OrganizationSettingsSubscription": {
+            "title": "Subscription",
+            "openUntil": "Open until {{date}}",
+            "trialDaysLeft_one": "Free trial · {{count}} day left",
+            "trialDaysLeft_other": "Free trial · {{count}} days left",
+            "trialDescription": "It's free until {{date}}. If you pay before then, you keep your free days and the first payment is taken when they end.",
+            "payDescription": "Every organization has its own monthly subscription. Pay to keep this one open.",
+            "manageBilling": "Manage billing",
+            "manageBillingDescription": "Change your card, see your invoices or cancel.",
+            "cancelledDescription": "You cancelled the subscription, so it ends on this date.",
+            "pastDueDescription": "Your last payment didn't go through. Change your card to keep this organization open."
+        },
         "OrganizationSettingsDangerZone": {
             "description": "Deleting the organization closes it for every member. You can restore it for 30 days, then it's deleted for good.",
             "deleteOrganization": "Delete organization",
             "deleteOrganizationTitle": "Delete {{organizationName}}?",
             "deleteOrganizationDescription": "Nobody can open it anymore. You can restore it for 30 days, then it's deleted for good.",
-            "organizationDeleted": "{{organizationName}} was deleted. You can restore it for 30 days."
+            "organizationDeleted": "{{organizationName}} was deleted. You can restore it for 30 days.",
+            "subscriptionPaused": "Your subscription is cancelled too. If you restore the organization before the paid month ends, it continues.",
+            "subscriptionEnded": "Your subscription is cancelled too."
         },
         "OrganizationSettingsYouDetails": {
             "title": "Details",
@@ -1237,7 +1310,8 @@
             "EMAIL_ALREADY_MEMBER": "Someone in this organization already uses this email.",
             "ROLE_NOT_FOUND": "This role doesn't exist anymore.",
             "ROLE_NAME_TAKEN": "Another role already has this name.",
-            "ROLE_IN_USE": "Members still have this role. Give them another role first."
+            "ROLE_IN_USE": "Members still have this role. Give them another role first.",
+            "ORGANIZATION_LOCKED": "This organization is temporarily unavailable."
         },
         "Profile": {
             "OWNS_ORGANIZATIONS_OR_LEADS_TEAMS": "First transfer or delete the organizations you own, and make someone else the lead of the teams you lead.",
@@ -1261,6 +1335,12 @@
             "FIELD_NAME_TAKEN": "Another field already has this name.",
             "FIELD_NAME_TAKEN_OR_TOO_MANY": "Another field already has this name, or there are 10 fields already.",
             "FIELDS_CHANGED": "Someone changed the fields meanwhile. Check them and set the order again."
+        },
+        "Subscriptions": {
+            "OWNER_ONLY": "Only the organization's owner can do this.",
+            "ALREADY_SUBSCRIBED_OR_FREE": "This organization already has a subscription, or doesn't need one. If you just paid, wait a moment.",
+            "NO_SUBSCRIPTION": "This organization has no subscription yet.",
+            "PAYMENTS_UNAVAILABLE": "Payments aren't available right now. Please try again later."
         }
     },
     "ValidationMessages": {

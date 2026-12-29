@@ -12,7 +12,7 @@ import { throwAppError } from "@/features/errors/utils/throwAppError";
 /**
  * The owner deletes the organization. It's archived: the owner can restore it for 30 days (it stays in their list,
  * dimmed), then Rust deletes it for good. Rust answers 204; 404 if the user isn't a member or it's already archived,
- * 403 if they aren't the owner. `mutate(organizationId)`.
+ * 403 if they aren't the owner. Works on a locked organization too. `mutate(organizationId)`.
  */
 export const archiveOrganization = appMutationOptions({
     mutationFn: (organizationId: string) =>

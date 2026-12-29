@@ -41,8 +41,8 @@ export default function MyOrganizationsPage() {
     return (
         // collapsable={false}: NativeTabs needs the scroll view as the screen's first native child.
         <View collapsable={false} className="flex-1">
-            {/* No recycleItems: an archived organization's card owns its "Restore" request, and a recycled card would carry
-            a running one over to another organization. */}
+            {/* No recycleItems: an archived or locked organization's card owns its requests ("Restore", "Pay", "Leave"), and a
+            recycled card would carry a running one over to another organization. */}
             <LegendListOffset
                 query={myOrganizationsQuery}
                 page={page}

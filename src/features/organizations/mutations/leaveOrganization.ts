@@ -12,6 +12,7 @@ import { throwAppError } from "@/features/errors/utils/throwAppError";
 /**
  * The signed-in user leaves the organization. Anyone may, except the owner, who must transfer ownership first, and
  * someone who leads a team in it, who must make someone else its lead first. `mutate(organizationId)`.
+ * Works on a locked organization too, also for a team lead: their teams go to the owner.
  * Rust answers 204; 404 if they're not a member anymore, 409 for a team lead or the owner. The message is about team
  * leads: the owner never gets the button.
  */
