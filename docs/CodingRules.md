@@ -168,7 +168,8 @@ Folders in parentheses only organize files: they're never part of the URL, so `r
 ## Platforms
 
 - iOS and Android only. No web code, no `.web.tsx` files.
-- `expo export --platform web` still runs, because it is how API routes deploy, and it loads `app/_layout.tsx` on the server. Code that runs on import and needs the device skips web with `Platform.OS`.
+- Never deploy with `expo export --platform web`: it loads every screen on the server, where some native libraries (`sonner-native`) crash. The one API route, Better Auth, is hosted by `scripts/authServer.ts` (`bun run auth:start`, on Render), which runs `lib/betterAuth/server/auth.ts` directly. So nothing that file imports may need the phone (`react-native`, `expo-…`).
+- On the PC, `bun run ngrok` serves the same API route through the Expo dev server.
 
 ## Styling
 

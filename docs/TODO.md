@@ -109,8 +109,21 @@ Good to know:
 - [ ] **18. Old organizations.** One from before payments has no Subscription section, no "Free trial", no "Open until", and nothing about money in
       its delete question.
 
+### Host sign-in (Better Auth) on Render
+
+- [ ] Push this project to GitHub.
+- [ ] Render > New > Web Service > this repo. Language **Node** (it has Bun). Build command: `bun install --frozen-lockfile`. Start
+      command: `bun run auth:start`. Health check path: `/api/auth/ok`.
+- [ ] Environment: the same variables as in `.env`, but `EXPO_PUBLIC_BETTER_AUTH_URL` is `https://auth.pulsoup.com` and
+      `EXPO_PUBLIC_RUST_API_URL` is `https://pulsoup-backend.onrender.com`. `BETTER_AUTH_SECRET` must stay the same as in `.env`
+      while both use the same database.
+- [ ] Custom domain `auth.pulsoup.com` in the service's settings, with the CNAME record it asks for.
+- [ ] Google Cloud: add the redirect `https://auth.pulsoup.com/api/auth/callback/google`.
+- [ ] `https://auth.pulsoup.com/api/auth/ok` shows `{"ok":true}`.
+- [ ] Only then: `BETTER_AUTH_URL` of the Rust backend on Render becomes `https://auth.pulsoup.com`.
+
 ### Later, before the release
 
 - [ ] Show the monthly price on the create screen ("14 days free" and "Needs a subscription"), once it's decided.
-- [ ] The website's button back to the app must open exactly `impulso://`. Try it in a development build: Expo Go can't open it.
+- [ ] The website's button back to the app must open exactly `pulsoup://`. Try it in a development build: Expo Go can't open it.
 - [ ] Everything under "Before going live" in the backend's `docs/TODO.md`.

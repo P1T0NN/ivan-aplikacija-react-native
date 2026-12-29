@@ -1,4 +1,4 @@
-# Impulso
+# PulsoUp
 
 A mobile app for recording what your team sells, with teams, roles and monthly leaderboards. Built with Expo (React Native).
 The API is a separate Rust server; sign-in (Better Auth) runs in this project's own API routes (`src/app/api/`).

@@ -26,7 +26,7 @@ export const auth = betterAuth({
     // The app returns from browser sign-in (Google) through its deep link scheme (app.json "scheme").
     // `exp://` is Expo Go's scheme and is only trusted in development.
     trustedOrigins: [
-        "impulso://",
+        "pulsoup://",
         ...(isDevelopment ? ["exp://", "exp://**", "exp://192.168.*.*:*/**"] : []),
     ],
 
@@ -58,6 +58,15 @@ export const auth = betterAuth({
         // on day two. 0 turns that age check off. The cost: someone holding a stolen, older session can use those too.
         // Accepted because they are already signed in as the user by then. Remove it to require a recent sign-in.
         freshAge: 0,
+    },
+
+    advanced: {
+        ipAddress: {
+            // Where the user's IP address comes from, for the limit on sign-in attempts and the Devices screen. Render is behind
+            // Cloudflare, which always sets this header itself, so nobody can send a made-up address. Without it, all users
+            // would share one limit. On the PC, ngrok sends the other one.
+            ipAddressHeaders: [isDevelopment ? "x-forwarded-for" : "cf-connecting-ip"],
+        },
     },
 
     plugins: [

@@ -3,7 +3,7 @@
   "configVersion": 0,
   "workspaces": {
     "": {
-      "name": "impulso",
+      "name": "pulsoup",
       "dependencies": {
         "@better-auth/expo": "^1.7.30",
         "@expo-google-fonts/google-sans": "^0.4.5",

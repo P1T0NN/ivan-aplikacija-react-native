@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "Impulso",
-    "slug": "impulso",
+    "name": "PulsoUp",
+    "slug": "pulsoup",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "impulso",
+    "scheme": "pulsoup",
     "userInterfaceStyle": "automatic",
     "android": {
       "adaptiveIcon": {

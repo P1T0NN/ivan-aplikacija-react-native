@@ -10,8 +10,8 @@ export const authClient = createAuthClient({
         // Keeps the session in the phone's secure storage and returns from browser sign-in
         // (Google) through the app's scheme. Must match "scheme" in app.json and the server's trustedOrigins.
         expoClient({
-            scheme: "impulso",
-            storagePrefix: "impulso",
+            scheme: "pulsoup",
+            storagePrefix: "pulsoup",
             storage: SecureStore,
         }),
         // Adds authClient.emailOtp.sendVerificationOtp and authClient.signIn.emailOtp: sign-in with an emailed code.

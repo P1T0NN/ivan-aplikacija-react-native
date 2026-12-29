@@ -1,5 +1,5 @@
 {
-  "name": "impulso",
+  "name": "pulsoup",
   "version": "1.0.0",
   "main": "expo-router/entry",
   "dependencies": {
@@ -75,7 +75,8 @@
     "web": "expo start --web",
     "lint": "expo lint",
     "start:devtools": "WITH_ROZENITE=true expo start",
-    "ngrok": "bun scripts/ngrok.ts"
+    "ngrok": "bun scripts/ngrok.ts",
+    "auth:start": "NODE_ENV=production bun scripts/authServer.ts"
   },
   "private": true
 }
